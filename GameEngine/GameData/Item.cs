@@ -11,6 +11,8 @@ public class Item : IIdentifiable
 
     public int Id { get; set; }
 
+    public int OriginalRoomId { get; set; } = Constants.ROOM_ID_UNSET;
+
     /// <summary>
     /// Gets or sets whether the <c>Item</c> is a treasure.
     /// <para>

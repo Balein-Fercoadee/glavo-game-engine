@@ -191,6 +191,13 @@ public class GameDatabase : BaseGameObject
             Messages = loadedDatabase.Messages;
             Rooms = loadedDatabase.Rooms;
             Words = loadedDatabase.Words;
+
+            foreach (var item in Items)
+            {
+                item.OriginalRoomId = Rooms
+                    .FirstOrDefault(room => room.ContainedItemIds.Contains(item.Id))?.Id
+                    ?? Constants.ROOM_ID_UNSET;
+            }
         }
     }
 }

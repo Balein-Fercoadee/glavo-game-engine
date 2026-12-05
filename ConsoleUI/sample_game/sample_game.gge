@@ -3,51 +3,17 @@
   "Description": "A small game to demo what can be done using GGE.",
   "StartingRoomId": 0,
   "TreasureRoomId": 1,
-  "Items": [
-    {
-      "Id": 0,
-      "CanTake": false,
-      "IsTreasure": false,
-      "Description": "The sign reads: Find the *golden egg* and place it in the treasure room in order to win!",
-      "Name": "wooden sign",
-      "ShortName": "sign"
-    },
-    {
-      "Id": 1,
-      "CanTake": true,
-      "IsTreasure": true,
-      "Description": "A brilliany, gold egg. It would make one heck of an omlette!",
-      "Name": "golden egg",
-      "ShortName": "egg"
-    },
-    {
-      "Id": 2,
-      "CanTake": false,
-      "IsTreasure": false,
-      "Description": "A larger than average alder tree. It looks climbable.",
-      "Name": "tall alder tree",
-      "ShortName": "tree"
-    },
-    {
-      "Id": 3,
-      "CanTake": false,
-      "IsTreasure": false,
-      "Description": "A seemingly magical message that reads:\nYOU HAVE FOUND THE TREASURE ROOM!",
-      "Name": "glowing message",
-      "ShortName": "message"
-    }
-  ],
-  "Messages": [],
   "Actions": [
     {
-      "Description": "Allow the tree item to be climbed into a Room only if the player is in the same room as the tree.",
       "Id": 0,
+      "Description": "Allow the tree item to be climbed into a Room only if the player is in the same room as the tree.",
       "TriggerNounId": 18,
       "TriggerVerbId": 19,
       "Commands": [
         {
           "Command": 4,
-          "ObjectId": 3
+          "ObjectId": 3,
+          "Parameter2": -1
         }
       ],
       "Conditions": [
@@ -58,6 +24,45 @@
       ]
     }
   ],
+  "Items": [
+    {
+      "CanTake": false,
+      "Id": 0,
+      "OriginalRoomId": 0,
+      "IsTreasure": false,
+      "Description": "The sign reads: Find the *golden egg* and place it in the treasure room in order to win!",
+      "Name": "wooden sign",
+      "ShortName": "sign"
+    },
+    {
+      "CanTake": true,
+      "Id": 1,
+      "OriginalRoomId": 3,
+      "IsTreasure": true,
+      "Description": "A brilliany, gold egg. It would make one heck of an omlette!",
+      "Name": "golden egg",
+      "ShortName": "egg"
+    },
+    {
+      "CanTake": false,
+      "Id": 2,
+      "OriginalRoomId": 2,
+      "IsTreasure": false,
+      "Description": "A larger than average alder tree. It looks climbable.",
+      "Name": "tall alder tree",
+      "ShortName": "tree"
+    },
+    {
+      "CanTake": false,
+      "Id": 3,
+      "OriginalRoomId": 1,
+      "IsTreasure": false,
+      "Description": "A seemingly magical message that reads:\nYOU HAVE FOUND THE TREASURE ROOM!",
+      "Name": "glowing message",
+      "ShortName": "message"
+    }
+  ],
+  "Messages": [],
   "Rooms": [
     {
       "Id": 0,
@@ -65,12 +70,12 @@
         0
       ],
       "Description": "An open field with knee-high grass.",
+      "ExitIdDown": -1,
       "ExitIdEast": -1,
       "ExitIdNorth": 2,
       "ExitIdSouth": -1,
-      "ExitIdWest": -1,
       "ExitIdUp": -1,
-      "ExitIdDown": -1,
+      "ExitIdWest": -1,
       "Name": "Open field"
     },
     {
@@ -79,12 +84,12 @@
         3
       ],
       "Description": "A dimly lit cave that looks surprisingly tidy.",
+      "ExitIdDown": -1,
       "ExitIdEast": -1,
       "ExitIdNorth": -1,
       "ExitIdSouth": -1,
-      "ExitIdWest": 4,
       "ExitIdUp": -1,
-      "ExitIdDown": -1,
+      "ExitIdWest": 4,
       "Name": "A small cave"
     },
     {
@@ -93,12 +98,12 @@
         2
       ],
       "Description": "A fairly large opening in the forest.",
+      "ExitIdDown": -1,
       "ExitIdEast": 4,
       "ExitIdNorth": -1,
       "ExitIdSouth": 0,
-      "ExitIdWest": -1,
       "ExitIdUp": -1,
-      "ExitIdDown": -1,
+      "ExitIdWest": -1,
       "Name": "An open glade"
     },
     {
@@ -107,182 +112,182 @@
         1
       ],
       "Description": "The top of an alder tree. You can see a clearing with a cave to the east.",
-      "ExitIdEast": 4,
+      "ExitIdDown": 2,
+      "ExitIdEast": -1,
       "ExitIdNorth": -1,
       "ExitIdSouth": -1,
-      "ExitIdWest": -1,
       "ExitIdUp": -1,
-      "ExitIdDown": 2,
+      "ExitIdWest": -1,
       "Name": "Top of a tree"
     },
     {
       "Id": 4,
       "ContainedItemIds": [],
       "Description": "A mostly barren clearing. There is a cave here.",
+      "ExitIdDown": -1,
       "ExitIdEast": 1,
       "ExitIdNorth": -1,
       "ExitIdSouth": -1,
-      "ExitIdWest": 2,
       "ExitIdUp": -1,
-      "ExitIdDown": -1,
+      "ExitIdWest": 2,
       "Name": "A small clearing"
     }
   ],
   "Words": [
     {
+      "Id": 0,
       "Aliases": [
         "enter"
       ],
-      "Id": 0,
       "Name": "go",
       "WordType": 2
     },
     {
+      "Id": 1,
       "Aliases": [
         "l",
         "examine",
         "read"
       ],
-      "Id": 1,
       "Name": "look",
       "WordType": 2
     },
     {
+      "Id": 2,
       "Aliases": [
         "n"
       ],
-      "Id": 2,
       "Name": "north",
       "WordType": 1
     },
     {
+      "Id": 3,
       "Aliases": [
         "s"
       ],
-      "Id": 3,
       "Name": "south",
       "WordType": 1
     },
     {
+      "Id": 4,
       "Aliases": [
         "e"
       ],
-      "Id": 4,
       "Name": "east",
       "WordType": 1
     },
     {
+      "Id": 5,
       "Aliases": [
         "w"
       ],
-      "Id": 5,
       "Name": "west",
       "WordType": 1
     },
-      {
+    {
+      "Id": 6,
       "Aliases": [
         "u"
       ],
-      "Id": 6,
       "Name": "up",
       "WordType": 1
     },
     {
+      "Id": 7,
       "Aliases": [
         "d"
       ],
-      "Id": 7,
       "Name": "down",
       "WordType": 1
     },
     {
+      "Id": 8,
       "Aliases": [
         "i",
         "inv"
       ],
-      "Id": 8,
       "Name": "inventory",
       "WordType": 1
     },
     {
+      "Id": 9,
       "Aliases": [
         "h"
       ],
-      "Id": 9,
       "Name": "help",
       "WordType": 2
     },
     {
+      "Id": 10,
       "Aliases": [
         "q"
       ],
-      "Id": 10,
       "Name": "quit",
       "WordType": 2
     },
     {
+      "Id": 11,
       "Aliases": [
         "get"
       ],
-      "Id": 11,
       "Name": "take",
       "WordType": 2
     },
     {
+      "Id": 12,
       "Aliases": [
         "leave"
       ],
-      "Id": 12,
       "Name": "drop",
       "WordType": 2
     },
     {
+      "Id": 13,
       "Aliases": [
         "everything"
       ],
-      "Id": 13,
       "Name": "all",
       "WordType": 1
     },
     {
-      "Aliases": [],
       "Id": 14,
+      "Aliases": [],
       "Name": "score",
       "WordType": 2
     },
     {
-      "Aliases": [],
       "Id": 15,
+      "Aliases": [],
       "Name": "any",
       "WordType": 1
     },
     {
-        "Aliases": [],
-        "Id": 16,
-        "Name": "sign",
-        "WordType": 1
-    },
-    {
-        "Aliases": [],
-        "Id": 17,
-        "Name": "egg",
-        "WordType": 1
-    },
-    {
+      "Id": 16,
       "Aliases": [],
+      "Name": "sign",
+      "WordType": 1
+    },
+    {
+      "Id": 17,
+      "Aliases": [],
+      "Name": "egg",
+      "WordType": 1
+    },
+    {
       "Id": 18,
+      "Aliases": [],
       "Name": "tree",
       "WordType": 1
     },
     {
-      "Aliases": [],
       "Id": 19,
+      "Aliases": [],
       "Name": "climb",
       "WordType": 2
     },
     {
-      "Aliases": [],
       "Id": 20,
+      "Aliases": [],
       "Name": "message",
       "WordType": 1
     }
