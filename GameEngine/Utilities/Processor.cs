@@ -16,6 +16,13 @@ internal static class Processor
             ["quit"] = ActionCommands.ProcessQuit
         };
 
+    /// <summary>
+    /// Takes the provided verb and noun and processes the corresponding actions in the game state.
+    /// </summary>
+    /// <param name="verb">The verb word to process.</param>
+    /// <param name="noun">The noun word to process, if any.</param>
+    /// <param name="gameState">The current game state.</param>
+    /// <returns>True if the game should quit, otherwise false.</returns>
     public static bool ProcessWords(Word? verb, Word? noun, GameState gameState)
     {
         if (verb == null)
@@ -439,7 +446,7 @@ internal static class Processor
         Console.Write($"You have stored {storedTreasures} out of {countTreasures} treasures in the treasure room.\nYou have a score of {percentComplete * 100:F0} %.\n");
         if (percentComplete == 1)
         {
-            Console.Write("CONGRATULATIONS!!! YOU WIN!!!\n");
+            Console.Write("CONGRATULATIONS!!! YOU WIN!!!\n\n");
             quitGame = true;
         }
 

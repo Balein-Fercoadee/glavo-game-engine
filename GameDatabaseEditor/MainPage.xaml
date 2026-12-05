@@ -3,7 +3,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:GameDatabaseEditor"
              xmlns:converters="clr-namespace:GameDatabaseEditor.Converters"
+             xmlns:gameData="clr-namespace:GameEngine.GameData;assembly=GameEngine"
              x:Class="GameDatabaseEditor.MainPage"
+             x:DataType="gameData:GameDatabase"
              Title="Glavo Game Engine Database Editor" Height="450" Width="800">
     <ContentPage.Resources>
         <local:ObjectExistanceToBoolConverter x:Key="objectToBool" />
@@ -48,40 +50,40 @@
             </Grid.RowDefinitions>
 
             <Label Grid.Row="0" Grid.Column="0" Text="Database/Game Name:" />
-            <Border Grid.Row="0" Grid.Column="1" Stroke="{Binding Text.Length, Converter={StaticResource idToColor}, ConverterParameter='length', Source={x:Reference entName}, Mode=OneWay}">
+            <Border Grid.Row="0" Grid.Column="1" Stroke="{Binding Text.Length, Converter={StaticResource idToColor}, ConverterParameter='length', Source={x:Reference entName}, Mode=OneWay, x:DataType=Entry}">
                 <Entry x:Name="entName" Text="{Binding Name, Mode=TwoWay}" WidthRequest="200" />
             </Border>
             
             <Label Grid.Row="1" Grid.Column="0" Text="Database/Game Description:" />
-            <Border Grid.Row="1" Grid.Column="1" Stroke="{Binding Text.Length, Converter={StaticResource idToColor}, ConverterParameter='length', Source={x:Reference entDescription}, Mode=OneWay}">
+            <Border Grid.Row="1" Grid.Column="1" Stroke="{Binding Text.Length, Converter={StaticResource idToColor}, ConverterParameter='length', Source={x:Reference entDescription}, Mode=OneWay, x:DataType=Entry}">
                 <Entry x:Name="entDescription" Text="{Binding Description, Mode=TwoWay}" WidthRequest="200" />
             </Border>
             
             <Label Grid.Row="2" Grid.Column="0" Text="Starting Room ID:" />
-            <Border Grid.Row="2" Grid.Column="1" Stroke="{Binding SelectedIndex, Converter={StaticResource idToColor}, Source={x:Reference pckStartingRoomId}, Mode=OneWay}">
+            <Border Grid.Row="2" Grid.Column="1" Stroke="{Binding SelectedIndex, Converter={StaticResource idToColor}, Source={x:Reference pckStartingRoomId}, Mode=OneWay, x:DataType=Picker}">
                 <Picker x:Name="pckStartingRoomId"
                         ItemsSource="{Binding Rooms}"
-                        SelectedItem="{Binding StartingRoomId, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckStartingRoomId}}, Mode=TwoWay}"
+                        SelectedItem="{Binding StartingRoomId, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckStartingRoomId}, x:DataType=Picker}, Mode=TwoWay}"
                         WidthRequest="200">
                     <Picker.ItemDisplayBinding>
                         <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}" TargetNullValue="">
-                            <Binding Path="Id" />
-                            <Binding Path="Name" />
+                            <Binding Path="Id" x:DataType="gameData:Room" />
+                            <Binding Path="Name" x:DataType="gameData:Room" />
                         </MultiBinding>
                     </Picker.ItemDisplayBinding>
                 </Picker>
             </Border>
 
             <Label Grid.Row="3" Grid.Column="0" Text="Treasure Room ID:" />
-            <Border Grid.Row="3" Grid.Column="1" Stroke="{Binding SelectedIndex, Converter={StaticResource idToColor}, Source={x:Reference pckTreasureRoomId}, Mode=OneWay}">
+            <Border Grid.Row="3" Grid.Column="1" Stroke="{Binding SelectedIndex, Converter={StaticResource idToColor}, Source={x:Reference pckTreasureRoomId}, Mode=OneWay, x:DataType=Picker}">
                 <Picker x:Name="pckTreasureRoomId"
                         ItemsSource="{Binding Rooms}"
-                        SelectedItem="{Binding TreasureRoomId, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckTreasureRoomId}}, Mode=TwoWay}"
+                        SelectedItem="{Binding TreasureRoomId, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckTreasureRoomId}, x:DataType=Picker}, Mode=TwoWay}"
                         WidthRequest="200">
                     <Picker.ItemDisplayBinding>
                         <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}" TargetNullValue="">
-                            <Binding Path="Id" />
-                            <Binding Path="Name" />
+                            <Binding Path="Id" x:DataType="gameData:Room" />
+                            <Binding Path="Name" x:DataType="gameData:Room" />
                         </MultiBinding>
                     </Picker.ItemDisplayBinding>
                 </Picker>
@@ -119,7 +121,7 @@
             <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3">
                 <CollectionView x:Name="lstRooms" ItemsSource="{Binding Rooms}" SelectionMode="Single" >
                     <CollectionView.ItemTemplate>
-                        <DataTemplate>
+                        <DataTemplate x:DataType="gameData:Room">
                             <Label>
                                 <Label.GestureRecognizers>
                                     <TapGestureRecognizer NumberOfTapsRequired="2" Tapped="Room_DoubleTapped" />
@@ -137,11 +139,11 @@
             </Border>
 
             <Button Grid.Row="2" Grid.Column="0" x:Name="btnEditRoom"
-                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstRooms}}"
+                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstRooms}, x:DataType=CollectionView}"
                     Text="Edit Room"
                     Clicked="btnEditRoom_Clicked" />
             <Button Grid.Row="2" Grid.Column="2" x:Name="btnRemoveRoom"
-                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstRooms}}"
+                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstRooms}, x:DataType=CollectionView}"
                     Text="Remove Room"
                     Clicked="btnRemoveRoom_Clicked" />
         </Grid>
@@ -164,7 +166,7 @@
             <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3">
                 <CollectionView x:Name="lstWords" ItemsSource="{Binding Words}" SelectionMode="Single">
                     <CollectionView.ItemTemplate>
-                        <DataTemplate>
+                        <DataTemplate x:DataType="gameData:Word">
                             <Label Style="{StaticResource sacredWordHighlight}">
                                 <Label.Text>
                                     <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}">
@@ -179,10 +181,10 @@
             </Border>
 
             <Button Grid.Row="2" Grid.Column="0" x:Name="btnEditWord"
-                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, ConverterParameter='word', Source={x:Reference lstWords}}"
+                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, ConverterParameter='word', Source={x:Reference lstWords}, x:DataType=CollectionView}"
                     Text="Edit Word" />
             <Button Grid.Row="2" Grid.Column="2" x:Name="btnRemoveWord"
-                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, ConverterParameter='word', Source={x:Reference lstWords}}"
+                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, ConverterParameter='word', Source={x:Reference lstWords}, x:DataType=CollectionView}"
                     Text="Remove Word" />
         </Grid>
 
@@ -204,7 +206,7 @@
             <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3">
                 <CollectionView x:Name="lstItems" ItemsSource="{Binding Items}" SelectionMode="Single">
                     <CollectionView.ItemTemplate>
-                        <DataTemplate>
+                        <DataTemplate x:DataType="gameData:Item">
                             <Label Style="{StaticResource treasureItem}">
                                 <Label.Text>
                                     <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}">
@@ -219,10 +221,10 @@
             </Border>
 
             <Button Grid.Row="2" Grid.Column="0" x:Name="btnEditItem"
-                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstItems}}"
+                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstItems}, x:DataType=CollectionView}"
                     Text="Edit Item" />
             <Button Grid.Row="2" Grid.Column="2" x:Name="btnRemoveItem"
-                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstItems}}"
+                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstItems}, x:DataType=CollectionView}"
                     Text="Remove Item" />
         </Grid>
 
@@ -244,7 +246,7 @@
             <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3">
                 <CollectionView x:Name="lstMessages" ItemsSource="{Binding Messages}" SelectionMode="Single">
                     <CollectionView.ItemTemplate>
-                        <DataTemplate>
+                        <DataTemplate x:DataType="gameData:Message">
                             <Label>
                                 <Label.Text>
                                     <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}">
@@ -259,10 +261,10 @@
             </Border>
 
             <Button Grid.Row="2" Grid.Column="0" x:Name="btnEditMessage"
-                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstMessages}}"
+                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstMessages}, x:DataType=CollectionView}"
                     Text="Edit Message" />
             <Button Grid.Row="2" Grid.Column="2" x:Name="btnRemoveMessage"
-                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstMessages}}"
+                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstMessages}, x:DataType=CollectionView}"
                     Text="Remove Message" />
         </Grid>
 
@@ -284,7 +286,7 @@
             <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3">
                 <CollectionView x:Name="lstActions" ItemsSource="{Binding Actions}" SelectionMode="Single">
                     <CollectionView.ItemTemplate>
-                        <DataTemplate>
+                        <DataTemplate x:DataType="gameData:Action">
                             <Label>
                                 <Label.Text>
                                     <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}">
@@ -299,10 +301,10 @@
             </Border>
 
             <Button Grid.Row="2" Grid.Column="0" x:Name="btnEditAction"
-                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstActions}}"
+                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstActions}, x:DataType=CollectionView}"
                     Text="Edit Action" />
             <Button Grid.Row="2" Grid.Column="2" x:Name="btnRemoveAction"
-                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstActions}}"
+                    IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstActions}, x:DataType=CollectionView}"
                     Text="Remove Action" />
         </Grid>
     </Grid>
