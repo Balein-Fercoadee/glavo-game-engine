@@ -614,6 +614,72 @@ public class ProcessorTests
     }
 
     [TestMethod]
+    public void ExpandedConditionsAndCommandsProcessThroughActions()
+    {
+        var gameState = SetupTestingGameState();
+        gameState.PlayerData.CurrentRoomId = 2;
+        gameState.PlayerData.Counter = 3;
+        gameState.GameData.Actions.Clear();
+        gameState.GameData.Actions.Add(new GameEngine.GameData.Action
+        {
+            TriggerVerbId = 20,
+            TriggerNounId = 21,
+            Conditions =
+            [
+                new ActionCondition { Condition = ActionConditions.PlayerInRoom, ObjectId = 2 },
+                new ActionCondition { Condition = ActionConditions.CounterIsGreaterThan, ObjectId = 2 },
+                new ActionCondition { Condition = ActionConditions.FlagIsClear, ObjectId = 7 },
+                new ActionCondition { Condition = ActionConditions.Parameter, ObjectId = 2 }
+            ],
+            Commands =
+            [
+                new ActionCommand { Command = ActionCommands.IncrementCounter, ObjectId = 2 },
+                new ActionCommand { Command = ActionCommands.SetFlag, ObjectId = 7 }
+            ]
+        });
+
+        Processor.ProcessWords(
+            ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
+            ObjectFinder.GetWord(gameState.GameData.Words, "tree"),
+            gameState);
+
+        Assert.AreEqual(5, gameState.PlayerData.Counter);
+        Assert.IsTrue(gameState.PlayerData.Flags.Contains(7));
+    }
+
+    [TestMethod]
+    public void ContinuedActionRunsFollowingAutomaticEntry()
+    {
+        var gameState = SetupTestingGameState();
+        gameState.GameData.Actions.Clear();
+        gameState.GameData.Actions.Add(new GameEngine.GameData.Action
+        {
+            TriggerVerbId = 20,
+            TriggerNounId = -1,
+            Commands =
+            [
+                new ActionCommand { Command = ActionCommands.ContinueActions }
+            ]
+        });
+        gameState.GameData.Actions.Add(new GameEngine.GameData.Action
+        {
+            TriggerVerbId = 0,
+            TriggerNounId = 0,
+            Commands =
+            [
+                new ActionCommand { Command = ActionCommands.IncrementCounter, ObjectId = 1 }
+            ]
+        });
+
+        Processor.ProcessWords(
+            ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
+            null,
+            gameState);
+
+        Assert.AreEqual(1, gameState.PlayerData.Counter);
+    }
+
+    [TestMethod]
     public void ActionDoesNotRunWhenPlayerLacksRequiredItem()
     {
         var gameState = SetupTestingGameState();

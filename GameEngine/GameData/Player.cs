@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
 namespace GameEngine.GameData;
@@ -33,11 +34,25 @@ internal class Player
     [JsonInclude]
     public List<int> VisitedRoomIds { get; set; }
 
+    [JsonInclude]
+    public HashSet<int> Flags { get; set; }
+
+    public int Counter { get; set; }
+
+    [JsonInclude]
+    public List<int> AlternateCounters { get; set; }
+
+    [JsonInclude]
+    public List<int> AlternateRooms { get; set; }
+
     public Player()
     {
         CurrentRoomId = Constants.ROOM_ID_UNSET;
         ItemInventory = new List<int>();
         VisitedRoomIds = new List<int>();
+        Flags = new HashSet<int>();
+        AlternateCounters = new List<int>(new int[9]);
+        AlternateRooms = Enumerable.Repeat(Constants.ROOM_ID_UNSET, 6).ToList();
     }
 
     private void AddVisitedRoom(int visitedRoomId)

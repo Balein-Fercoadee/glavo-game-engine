@@ -4,98 +4,310 @@ namespace GameEngine.Utilities;
 
 internal static class Processor
 {
+    private static readonly IReadOnlyDictionary<string, ActionCommands> BuiltInActions =
+        new Dictionary<string, ActionCommands>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["drop"] = ActionCommands.ProcessDrop,
+            ["go"] = ActionCommands.ProcessGo,
+            ["help"] = ActionCommands.ProcessHelp,
+            ["look"] = ActionCommands.ProcessLook,
+            ["score"] = ActionCommands.ProcessScore,
+            ["take"] = ActionCommands.ProcessTake,
+            ["quit"] = ActionCommands.ProcessQuit
+        };
+
     public static bool ProcessWords(Word? verb, Word? noun, GameState gameState)
     {
+        if (verb == null)
+        {
+            Console.WriteLine("You don't know how to do that!");
+            return false;
+        }
+
+        return ProcessActions(verb, noun, gameState);
+    }
+
+    private static bool ProcessActions(Word verb, Word? noun, GameState gameState)
+    {
+        var gameData = gameState.GameData;
+        var player = gameState.PlayerData;
         bool quitGame = false;
 
-        if (verb != null)
+        if (BuiltInActions.TryGetValue(verb.Name, out var builtInCommand))
         {
-            switch (verb.Name)
-            {
-                case "drop":
-                    ProcessDrop(noun, gameState.GameData, gameState.PlayerData);
-                    break;
-                case "go":
-                    ProcessGo(noun, gameState.GameData, gameState.PlayerData);
-                    break;
-                case "help":
-                    Console.WriteLine(MessageFormatter.Help());
-                    break;
-                case "look":
-                    ProcessLook(noun, gameState.GameData, gameState.PlayerData);
-                    break;
-                case "score":
-                    quitGame = ProcessScore(gameState.GameData);
-                    break;
-                case "take":
-                    ProcessTake(noun, gameState.GameData, gameState.PlayerData);
-                    break;
-                case "quit":
-                    Console.Write("Such a quiter. BOOOOOOOO!\n");
-                    ProcessScore(gameState.GameData);
-                    quitGame = true;
-                    break;
-                default:
-                    break;
-            }
-            // Process actions
-            ProcessActions(verb, noun, gameState.GameData, gameState.PlayerData);
+            quitGame = ExecuteCommand(
+                new ActionCommand { Command = builtInCommand },
+                noun,
+                gameState);
         }
-        else
+
+        bool continuingActions = false;
+        foreach (var action in gameData.Actions)
         {
-            // A known verb wasn't found
-            Console.WriteLine("You don't know how to do that!");
+            bool isContinuation = action.TriggerVerbId == 0 && action.TriggerNounId == 0;
+            if (continuingActions && !isContinuation)
+                continuingActions = false;
+
+            bool nounMatches = action.TriggerNounId == Constants.WORD_ID_UNSET
+                || action.TriggerNounId == 0
+                || action.TriggerNounId == (noun?.Id ?? Constants.WORD_ID_UNSET);
+
+            bool matchesInput = action.TriggerVerbId == verb.Id && nounMatches;
+            if (!matchesInput && !(continuingActions && isContinuation))
+                continue;
+
+            bool conditionsMet = action.Conditions.All(condition =>
+                EvaluateCondition(condition, gameData, player));
+
+            if (conditionsMet)
+            {
+                foreach (var command in action.Commands)
+                {
+                    quitGame |= ExecuteCommand(command, noun, gameState);
+                }
+                continuingActions = action.Commands.Any(command =>
+                    command.Command == ActionCommands.ContinueActions);
+            }
         }
 
         return quitGame;
     }
 
-    private static void ProcessActions(Word verb, Word? noun, GameDatabase gameData, Player player)
+    private static bool EvaluateCondition(ActionCondition condition, GameDatabase gameData, Player player)
     {
-        foreach (var action in gameData.Actions)
+        Room currentRoom = ObjectFinder.GetRoom(gameData.Rooms, player.CurrentRoomId);
+        bool hasItem = player.ItemInventory.Contains(condition.ObjectId);
+        bool itemInRoom = currentRoom.ContainedItemIds.Contains(condition.ObjectId);
+        int itemRoomId = gameData.Rooms
+            .FirstOrDefault(room => room.ContainedItemIds.Contains(condition.ObjectId))?.Id
+            ?? Constants.ROOM_ID_UNSET;
+
+        return condition.Condition switch
         {
-            // The action's verb and noun match what the player entered
-            if (noun != null && action.TriggerVerbId == verb.Id && action.TriggerNounId == noun.Id)
-            {
-                // Check the conditions
-                Room currentRoom = ObjectFinder.GetRoom(gameData.Rooms, player.CurrentRoomId);
-                bool conditionsMet = true;
+            ActionConditions.Parameter => true,
+            ActionConditions.PlayerHasItem => hasItem,
+            ActionConditions.PlayerInRoomWithItem => itemInRoom,
+            ActionConditions.PlayerHasItemOrItemInRoom => hasItem || itemInRoom,
+            ActionConditions.PlayerInRoom => player.CurrentRoomId == condition.ObjectId,
+            ActionConditions.PlayerNotInRoomWithItem => !itemInRoom,
+            ActionConditions.PlayerDoesNotHaveItem => !hasItem,
+            ActionConditions.PlayerNotInRoom => player.CurrentRoomId != condition.ObjectId,
+            ActionConditions.FlagIsSet => player.Flags.Contains(condition.ObjectId),
+            ActionConditions.FlagIsClear => !player.Flags.Contains(condition.ObjectId),
+            ActionConditions.PlayerHasAnyItems => player.ItemInventory.Count > 0,
+            ActionConditions.PlayerHasNoItems => player.ItemInventory.Count == 0,
+            ActionConditions.ItemIsUnavailable => !hasItem && !itemInRoom,
+            ActionConditions.ItemIsNotInStoreRoom => itemRoomId != 0,
+            ActionConditions.ItemIsInStoreRoom => itemRoomId == 0,
+            ActionConditions.CounterIsLessThanOrEqualTo => player.Counter <= condition.ObjectId,
+            ActionConditions.CounterIsGreaterThan => player.Counter > condition.ObjectId,
+            ActionConditions.ItemIsInOriginalRoom =>
+                ObjectFinder.GetItem(gameData.Items, condition.ObjectId)?.OriginalRoomId == itemRoomId
+                && itemRoomId != Constants.ROOM_ID_UNSET,
+            ActionConditions.ItemIsNotInOriginalRoom =>
+                ObjectFinder.GetItem(gameData.Items, condition.ObjectId)?.OriginalRoomId != itemRoomId
+                || itemRoomId == Constants.ROOM_ID_UNSET,
+            ActionConditions.CounterIsEqualTo => player.Counter == condition.ObjectId,
+            _ => true
+        };
+    }
 
-                foreach (var condition in action.Conditions)
-                {
-                    switch (condition.Condition)
-                    {
-                        case ActionConditions.PlayerHasItem:
-                            conditionsMet &= player.ItemInventory.Contains(condition.ObjectId);
-                            break;
-                        case ActionConditions.PlayerInRoomWithItem:
-                            conditionsMet &= currentRoom.ContainedItemIds.Contains(condition.ObjectId);
-                            break;
-                    }
-                }
+    private static bool ExecuteCommand(ActionCommand command, Word? noun, GameState gameState)
+    {
+        var gameData = gameState.GameData;
+        var player = gameState.PlayerData;
+        Room currentRoom = ObjectFinder.GetRoom(gameData.Rooms, player.CurrentRoomId);
 
-                // Execute the commands
-                if (conditionsMet)
+        switch (command.Command)
+        {
+            case ActionCommands.DisplayMessage:
+                var message = ObjectFinder.GetMessage(gameData.Messages, command.ObjectId);
+                if (message != null)
+                    Console.WriteLine(message.Text);
+                break;
+            case ActionCommands.PutItemInRoom:
+                if (!currentRoom.ContainedItemIds.Contains(command.ObjectId))
+                    currentRoom.ContainedItemIds.Add(command.ObjectId);
+                break;
+            case ActionCommands.RemoveItemFromRoom:
+                currentRoom.ContainedItemIds.Remove(command.ObjectId);
+                break;
+            case ActionCommands.MoveToRoom:
+                player.CurrentRoomId = command.ObjectId;
+                ProcessLook(null, gameData, player);
+                break;
+            case ActionCommands.GoToRoom:
+                player.CurrentRoomId = command.ObjectId;
+                break;
+            case ActionCommands.ProcessDrop:
+                ProcessDrop(noun, gameData, player);
+                break;
+            case ActionCommands.ProcessGo:
+                ProcessGo(noun, gameData, player);
+                break;
+            case ActionCommands.ProcessHelp:
+                Console.WriteLine(MessageFormatter.Help());
+                break;
+            case ActionCommands.ProcessLook:
+                ProcessLook(noun, gameData, player);
+                break;
+            case ActionCommands.ProcessScore:
+                return ProcessScore(gameData);
+            case ActionCommands.ProcessTake:
+                ProcessTake(noun, gameData, player);
+                break;
+            case ActionCommands.ProcessQuit:
+                Console.Write("Such a quiter. BOOOOOOOO!\n");
+                ProcessScore(gameData);
+                return true;
+            case ActionCommands.GetItem:
+            case ActionCommands.AlwaysGetItem:
+                if (!player.ItemInventory.Contains(command.ObjectId))
+                    MoveItemToRoom(command.ObjectId, Constants.ROOM_ID_UNSET, gameData, player);
+                break;
+            case ActionCommands.DropItem:
+                MoveItemToRoom(command.ObjectId, currentRoom.Id, gameData, player);
+                break;
+            case ActionCommands.MoveItemToStoreRoom:
+            case ActionCommands.MoveItemToStoreRoomAndSuppressDescription:
+                MoveItemToRoom(command.ObjectId, 0, gameData, player);
+                break;
+            case ActionCommands.SetFlag:
+                player.Flags.Add(command.ObjectId);
+                break;
+            case ActionCommands.ClearFlag:
+                player.Flags.Remove(command.ObjectId);
+                break;
+            case ActionCommands.SetFlagZero:
+                player.Flags.Add(0);
+                break;
+            case ActionCommands.ClearFlagZero:
+                player.Flags.Remove(0);
+                break;
+            case ActionCommands.SetDarkness:
+                player.Flags.Add(15);
+                break;
+            case ActionCommands.ClearDarkness:
+                player.Flags.Remove(15);
+                break;
+            case ActionCommands.DisplayRoom:
+            case ActionCommands.DisplayRoomAlternate:
+                ProcessLook(null, gameData, player);
+                break;
+            case ActionCommands.DisplayScore:
+                return ProcessScore(gameData);
+            case ActionCommands.DisplayInventory:
+                Console.WriteLine(MessageFormatter.Inventory(player, gameData));
+                break;
+            case ActionCommands.DecrementCounter:
+                player.Counter--;
+                break;
+            case ActionCommands.DisplayCounter:
+                Console.WriteLine(player.Counter);
+                break;
+            case ActionCommands.SetCounter:
+                player.Counter = command.ObjectId;
+                break;
+            case ActionCommands.IncrementCounter:
+                player.Counter += command.ObjectId;
+                break;
+            case ActionCommands.SubtractFromCounter:
+                player.Counter -= command.ObjectId;
+                break;
+            case ActionCommands.Die:
+                player.Flags.Remove(15);
+                ProcessLook(null, gameData, player);
+                return true;
+            case ActionCommands.MoveItemToRoom:
+                MoveItemToRoom(command.ObjectId, command.Parameter2, gameData, player);
+                break;
+            case ActionCommands.ExchangeItemRooms:
+                ExchangeItemLocations(command.ObjectId, command.Parameter2, gameData, player);
+                break;
+            case ActionCommands.PutItemWhereOtherItemIs:
+                MoveItemToRoom(command.Parameter2, GetItemLocation(command.ObjectId, gameData, player), gameData, player);
+                break;
+            case ActionCommands.ExchangeRoomWithStore:
+                int storedRoomId = player.AlternateRooms[0];
+                player.AlternateRooms[0] = player.CurrentRoomId;
+                player.CurrentRoomId = storedRoomId;
+                break;
+            case ActionCommands.ExchangeRoomRegister:
+                int roomRegister = command.ObjectId;
+                if (roomRegister >= 0 && roomRegister < player.AlternateRooms.Count)
                 {
-                    foreach (var command in action.Commands)
-                    {
-                        switch (command.Command)
-                        {
-                            case ActionCommands.DisplayMessage:
-                                var msg = ObjectFinder.GetMessage(gameData.Messages, command.ObjectId);
-#pragma warning disable CS8602 // Dereference of a possibly null reference.
-                                Console.WriteLine(msg.Text);
-#pragma warning restore CS8602 // Dereference of a possibly null reference.
-                                break;
-                            case ActionCommands.MoveToRoom:
-                                player.CurrentRoomId = command.ObjectId;
-                                ProcessLook(null, gameData, player);
-                                break;
-                        }
-                    }
+                    int previousRoomId = player.AlternateRooms[roomRegister];
+                    player.AlternateRooms[roomRegister] = player.CurrentRoomId;
+                    player.CurrentRoomId = previousRoomId;
                 }
-            }
+                break;
+            case ActionCommands.ExchangeCounter:
+                int counterRegister = command.ObjectId;
+                if (counterRegister >= 0 && counterRegister < player.AlternateCounters.Count)
+                {
+                    int previousCounter = player.AlternateCounters[counterRegister];
+                    player.AlternateCounters[counterRegister] = player.Counter;
+                    player.Counter = previousCounter;
+                }
+                break;
+            case ActionCommands.RefillLight:
+                player.Flags.Remove(16);
+                if (gameData.Items.Any(item => item.Id == 9) && !player.ItemInventory.Contains(9))
+                    player.ItemInventory.Add(9);
+                break;
+            case ActionCommands.ClearScreen:
+                break;
+            case ActionCommands.SaveGame:
+                throw new NotSupportedException("The SAVE action requires a configured save destination.");
+            case ActionCommands.ContinueActions:
+                break;
+            case ActionCommands.Delay:
+                Thread.Sleep(TimeSpan.FromSeconds(1));
+                break;
+            case ActionCommands.SayNoun:
+                Console.Write(noun?.Name);
+                break;
+            case ActionCommands.SayNounAndNewLine:
+                Console.WriteLine(noun?.Name);
+                break;
+            case ActionCommands.NewLine:
+                Console.WriteLine();
+                break;
+            case ActionCommands.Finish:
+                return true;
         }
+
+        return false;
+    }
+
+    private static void MoveItemToRoom(int itemId, int roomId, GameDatabase gameData, Player player)
+    {
+        player.ItemInventory.Remove(itemId);
+        foreach (var room in gameData.Rooms)
+            room.ContainedItemIds.Remove(itemId);
+
+        if (roomId == Constants.ROOM_ID_UNSET)
+            player.ItemInventory.Add(itemId);
+        else
+            ObjectFinder.GetRoom(gameData.Rooms, roomId).ContainedItemIds.Add(itemId);
+    }
+
+    private static int GetItemLocation(int itemId, GameDatabase gameData, Player player)
+    {
+        if (player.ItemInventory.Contains(itemId))
+            return Constants.ROOM_ID_UNSET;
+
+        return gameData.Rooms
+            .FirstOrDefault(room => room.ContainedItemIds.Contains(itemId))?.Id
+            ?? Constants.ROOM_ID_UNSET;
+    }
+
+    private static void ExchangeItemLocations(int firstItemId, int secondItemId, GameDatabase gameData, Player player)
+    {
+        int firstLocation = GetItemLocation(firstItemId, gameData, player);
+        int secondLocation = GetItemLocation(secondItemId, gameData, player);
+        MoveItemToRoom(firstItemId, secondLocation, gameData, player);
+        MoveItemToRoom(secondItemId, firstLocation, gameData, player);
     }
 
     private static void ProcessDrop(Word? noun, GameDatabase gameData, Player player)
