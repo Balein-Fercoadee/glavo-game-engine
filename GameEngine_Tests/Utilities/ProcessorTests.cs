@@ -437,7 +437,7 @@ public class ProcessorTests
         bool quit;
 
         string expectedOutput = "You have stored 1 out of 1 treasures in the treasure room.\nYou have a score of 100 %.\n";
-        expectedOutput += "CONGRATULATIONS!!! YOU WIN!!!";
+        expectedOutput += "CONGRATULATIONS!!! YOU WIN!!!\n";
 
         string actualOutput;
         using (StringWriter sw = new StringWriter())
