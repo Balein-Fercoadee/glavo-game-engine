@@ -37,6 +37,8 @@ glavo-game-engine.exe
 
 With no options, the Console UI loads `sample_game/sample_game.gge`.
 
+The original treasure hunt can be completed by climbing the tree and bringing the egg to the treasure room. For an optional action demonstration, examine and `shake tree`, then take the feather and `offer feather` in the treasure room. Shaking requires the tree nearby and the feather in its branches. If you have already taken the feather from the treetop, drop it there first. Offering it requires carrying it to the treasure room after shaking it loose.
+
 To load a different game database, use `--gamefile`:
 
 ```bash
