@@ -15,10 +15,21 @@ namespace GameEngine;
 public class Engine
 {
     private bool _outputDebugStatements;
+    private readonly IGameOutput _output;
+    private readonly Processor _processor;
 
-    public Engine()
+    public Engine() : this(new ConsoleGameOutput())
     {
+    }
 
+    /// <summary>
+    /// Creates an engine that writes its output to the provided output surface.
+    /// </summary>
+    /// <param name="output">The output surface for game messages.</param>
+    public Engine(IGameOutput output)
+    {
+        _output = output ?? throw new ArgumentNullException(nameof(output));
+        _processor = new Processor(_output);
     }
 
     /// <summary>
@@ -34,13 +45,13 @@ public class Engine
         }
 
         // Show the engine intro text.
-        Console.WriteLine(Constants.LOADING_TEXT);
+        _output.WriteLine(Constants.LOADING_TEXT);
 
         var setupReturn = EngineSetup.StartSetup(args);
 
         if (!setupReturn.SetupSuccessful)
         {
-            Console.WriteLine(MessageFormatter.Error(setupReturn.ErrorMessages));
+            _output.WriteLine(MessageFormatter.Error(setupReturn.ErrorMessages));
             return 1;
         }
 
@@ -51,19 +62,19 @@ public class Engine
         // If there's no save file, load the game data. Otherwise, load the save.
         if (string.IsNullOrWhiteSpace(setupReturn.SaveFilePath))
         {
-            gameState.GameData.Load(string.Empty, setupReturn.GameDatabaseFilePath, _outputDebugStatements);
+            gameState.GameData.Load(string.Empty, setupReturn.GameDatabaseFilePath, _outputDebugStatements, _output);
             gameState.PlayerData.CurrentRoomId = gameState.GameData.StartingRoomId;
         }
         else
         {
-            gameState.Load(string.Empty, setupReturn.SaveFilePath, _outputDebugStatements);
+            gameState.Load(string.Empty, setupReturn.SaveFilePath, _outputDebugStatements, _output);
         }
 
         // Show the game name & description
-        Console.Write(MessageFormatter.GameLoaded(gameState.GameData));
+        _output.Write(MessageFormatter.GameLoaded(gameState.GameData));
 
         // Force a Look to start the game.
-        Console.WriteLine(MessageFormatter.Look(gameState.PlayerData.CurrentRoomId, gameState.GameData, gameState.PlayerData, true));
+        _output.WriteLine(MessageFormatter.Look(gameState.PlayerData.CurrentRoomId, gameState.GameData, gameState.PlayerData, true));
         // Game Loop
         while (true)
         {
@@ -77,7 +88,7 @@ public class Engine
             string cleanedInput = InputFormatter.CleanPlayerInput(playerInput);
             (Word? verb, Word? noun) = Parser.GetWordsFromInput(cleanedInput, gameState.GameData.Words);
 
-            bool quitGame = Processor.ProcessWords(verb, noun, gameState);
+            bool quitGame = _processor.ProcessWords(verb, noun, gameState);
 
             if (quitGame)
                 break;

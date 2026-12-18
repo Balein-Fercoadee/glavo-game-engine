@@ -118,18 +118,9 @@ public class SampleGameTests
 
     private static (bool Quit, string Output) Run(GameState state, string input)
     {
-        var originalOutput = Console.Out;
-        using var output = new StringWriter();
-        try
-        {
-            Console.SetOut(output);
-            var (verb, noun) = Parser.GetWordsFromInput(InputFormatter.CleanPlayerInput(input), state.GameData.Words);
-            bool quit = Processor.ProcessWords(verb, noun, state);
-            return (quit, output.ToString().Trim());
-        }
-        finally
-        {
-            Console.SetOut(originalOutput);
-        }
+        var output = new RecordingGameOutput();
+        var (verb, noun) = Parser.GetWordsFromInput(InputFormatter.CleanPlayerInput(input), state.GameData.Words);
+        bool quit = new Processor(output).ProcessWords(verb, noun, state);
+        return (quit, output.Text.Trim());
     }
 }
