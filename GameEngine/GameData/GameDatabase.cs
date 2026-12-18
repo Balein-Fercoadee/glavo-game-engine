@@ -146,7 +146,8 @@ public class GameDatabase : BaseGameObject
     /// <param name="saveDirectory">The directory to save file.</param>
     /// <param name="databaseFileName">The file name for the database.</param>
     /// <param name="debug">Whether to write the serialized database to the console.</param>
-    public void Save(string saveDirectory, string databaseFileName, bool debug = false)
+    /// <param name="output">The output surface for debug statements. Defaults to the console.</param>
+    public void Save(string saveDirectory, string databaseFileName, bool debug = false, IGameOutput? output = null)
     {
         var options = new JsonSerializerOptions { WriteIndented = true };
         string gameDatabaseJson = JsonSerializer.Serialize(this, options);
@@ -154,13 +155,13 @@ public class GameDatabase : BaseGameObject
 
         if (debug)
         {
-            Console.WriteLine(gameDatabaseJson);
+            (output ?? new ConsoleGameOutput()).WriteLine(gameDatabaseJson);
         }
 
         File.WriteAllText(fileFullPath, gameDatabaseJson);
     }
 
-    public void Load(string saveDirectory, string databaseFileName, bool debug = false)
+    public void Load(string saveDirectory, string databaseFileName, bool debug = false, IGameOutput? output = null)
     {
         string fileFullPath = Path.Join(saveDirectory, databaseFileName);
         string gameDatabaseJson = File.ReadAllText(fileFullPath);
@@ -168,15 +169,16 @@ public class GameDatabase : BaseGameObject
 
         if (loadedDatabase != null && debug)
         {
-            Console.WriteLine();
-            Console.WriteLine($"Game Database Name: {loadedDatabase.Name}");
-            Console.WriteLine($"  Game Description: {loadedDatabase.Description}");
-            Console.WriteLine($"  Starting Room Id: {loadedDatabase.StartingRoomId}");
-            Console.WriteLine($"      # of Actions: {loadedDatabase.Actions.Count}");
-            Console.WriteLine($"        # of Items: {loadedDatabase.Items.Count}");
-            Console.WriteLine($"     # of Messages: {loadedDatabase.Messages.Count}");
-            Console.WriteLine($"        # of Rooms: {loadedDatabase.Rooms.Count}");
-            Console.WriteLine($"        # of Words: {loadedDatabase.Words.Count}");
+            output ??= new ConsoleGameOutput();
+            output.WriteLine();
+            output.WriteLine($"Game Database Name: {loadedDatabase.Name}");
+            output.WriteLine($"  Game Description: {loadedDatabase.Description}");
+            output.WriteLine($"  Starting Room Id: {loadedDatabase.StartingRoomId}");
+            output.WriteLine($"      # of Actions: {loadedDatabase.Actions.Count}");
+            output.WriteLine($"        # of Items: {loadedDatabase.Items.Count}");
+            output.WriteLine($"     # of Messages: {loadedDatabase.Messages.Count}");
+            output.WriteLine($"        # of Rooms: {loadedDatabase.Rooms.Count}");
+            output.WriteLine($"        # of Words: {loadedDatabase.Words.Count}");
         }
 
         if (loadedDatabase != null)
