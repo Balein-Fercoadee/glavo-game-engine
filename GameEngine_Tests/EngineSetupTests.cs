@@ -53,29 +53,12 @@ public class EngineSetupTests
     }
 
     [TestMethod]
-    public void ArgsWithGoodSaveFileLocation()
+    public void ArgsWithUnexpectedExtraArgument()
     {
         string gameLocation = @"test_data/fake_game.gge";
-        string saveLocation = @"test_data/fake_save.gges";
         string[] args = new string[2];
         args[0] = gameLocation;
-        args[1] = saveLocation;
-
-        var result = EngineSetup.StartSetup(args);
-        Assert.IsTrue(result.SetupSuccessful);
-        Assert.AreEqual(gameLocation, result.GameDatabaseFilePath);
-        Assert.AreEqual(saveLocation, result.SaveFilePath);
-        Assert.IsTrue(result.ErrorMessages.Count == 0);
-    }
-
-    [TestMethod]
-    public void ArgsWithBadSaveFileLocation()
-    {
-        string gameLocation = @"test_data/fake_game.gge";
-        string saveLocation = @"test_data/bad_save.gges";
-        string[] args = new string[2];
-        args[0] = gameLocation;
-        args[1] = saveLocation;
+        args[1] = "stray_argument";
 
         var result = EngineSetup.StartSetup(args);
         Assert.IsTrue(!result.SetupSuccessful);
@@ -86,24 +69,6 @@ public class EngineSetupTests
     public void ArgsWithDebugFlag()
     {
         string gameLocation = @"test_data/fake_game.gge";
-        string saveLocation = @"test_data/fake_save.gges";
-        string[] args = new string[3];
-        args[0] = gameLocation;
-        args[1] = saveLocation;
-        args[2] = "-d";
-
-        var result = EngineSetup.StartSetup(args);
-        Assert.IsTrue(result.SetupSuccessful);
-        Assert.AreEqual(gameLocation, result.GameDatabaseFilePath);
-        Assert.AreEqual(saveLocation, result.SaveFilePath);
-        Assert.IsTrue(result.OutputDebugStatements);
-        Assert.IsTrue(result.ErrorMessages.Count == 0);
-    }
-
-    [TestMethod]
-    public void ArgsWithDebugFlagWithoutSaveFile()
-    {
-        string gameLocation = @"test_data/fake_game.gge";
         string[] args = new string[2];
         args[0] = gameLocation;
         args[1] = "-d";
@@ -111,7 +76,6 @@ public class EngineSetupTests
         var result = EngineSetup.StartSetup(args);
         Assert.IsTrue(result.SetupSuccessful);
         Assert.AreEqual(gameLocation, result.GameDatabaseFilePath);
-        Assert.AreEqual(string.Empty, result.SaveFilePath);
         Assert.IsTrue(result.OutputDebugStatements);
         Assert.IsTrue(result.ErrorMessages.Count == 0);
     }
@@ -120,11 +84,9 @@ public class EngineSetupTests
     public void ArgsWithBadFlag()
     {
         string gameLocation = @"test_data/fake_game.gge";
-        string saveLocation = @"test_data/fake_save.gges";
-        string[] args = new string[3];
+        string[] args = new string[2];
         args[0] = gameLocation;
-        args[1] = saveLocation;
-        args[2] = "-!";
+        args[1] = "-!";
 
         var result = EngineSetup.StartSetup(args);
         Assert.IsTrue(!result.SetupSuccessful);

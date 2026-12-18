@@ -54,14 +54,9 @@ internal class EngineSetup
                                 break;
                         }
                     }
-                    else if (string.IsNullOrWhiteSpace(setupReturn.SaveFilePath))
+                    else
                     {
-                        setupReturn.SaveFilePath = arg;
-
-                        if (!File.Exists(setupReturn.SaveFilePath))
-                        {
-                            setupReturn.ErrorMessages.Add($"Invalid [save_name] file/path: {setupReturn.SaveFilePath}");
-                        }
+                        setupReturn.ErrorMessages.Add($"Unexpected argument: {arg}");
                     }
                 }
             }
@@ -82,12 +77,10 @@ internal class EngineSetupReturn
     public string GameDatabaseFilePath { get; set; }
     public bool OutputDebugStatements { get; set; }
     public bool SetupSuccessful { get; set; }
-    public string SaveFilePath { get; set; }
 
     public EngineSetupReturn()
     {
         ErrorMessages = new List<string>();
         GameDatabaseFilePath = string.Empty;
-        SaveFilePath = string.Empty;
     }
 }

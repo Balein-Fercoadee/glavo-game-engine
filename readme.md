@@ -45,14 +45,7 @@ To load a different game database, use `--gamefile`:
 glavo-game-engine.exe --gamefile <game_db_path>
 ```
 
-To load a saved game, also provide `--saveFile`:
-
-```bash
-glavo-game-engine.exe --gamefile <game_db_path> --saveFile <save_file_path>
-```
-
 - `--gamefile` (optional): The relative or full path to the game database. Defaults to `sample_game/sample_game.gge`.
-- `--saveFile` (optional): The relative or full path to the save file to load.
 - `--help` (or `-h`): Display command-line usage information.
 
 ## Creating or editing a game database

@@ -1,6 +1,4 @@
-using System.Text.Json;
 using GameEngine;
-using GameEngine.GameData;
 
 namespace GameEngine_Tests;
 
@@ -40,33 +38,6 @@ public class EngineTests
         // The prompt goes to the real console (redirected here), not through IGameOutput.
         StringAssert.Contains(promptWriter.ToString(), Constants.INPUT_PROMPT);
         StringAssert.Contains(output.Text, "Such a quiter. BOOOOOOOO!");
-    }
-
-    [TestMethod]
-    public void GameLoopRestoresSavedGameState()
-    {
-        // Build a save file from a freshly loaded sample game with the player moved to room 3.
-        string savePath = Path.Combine(Path.GetTempPath(), $"engine_test_save_{Guid.NewGuid():N}.gges");
-        try
-        {
-            var state = new GameState();
-            state.GameData.Load("", SampleGamePath);
-            state.PlayerData.CurrentRoomId = 3;
-            // GameState has no Save method; serialize it the way GameState.Load reads it.
-            File.WriteAllText(savePath, JsonSerializer.Serialize(state));
-
-            var output = new RecordingGameOutput();
-            int exitCode = RunGameLoop(output, new[] { SampleGamePath, savePath }, new[] { "quit" });
-
-            Assert.AreEqual(0, exitCode);
-            // Room 3's description should appear in the forced initial Look.
-            string roomThreeDescription = state.GameData.Rooms.Single(r => r.Id == 3).Description;
-            StringAssert.Contains(output.Text, roomThreeDescription);
-        }
-        finally
-        {
-            File.Delete(savePath);
-        }
     }
 
     /// <summary>

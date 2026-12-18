@@ -16,25 +16,14 @@ class Program()
             DefaultValueFactory = parseResult => "sample_game/sample_game.gge"
 
         };
-        Option<string> saveFileOption = new("--saveFile")
-        {
-            Description = "Save file to load.",
-            Required = false,
-            DefaultValueFactory = defaultValue => ""
-        };
         RootCommand rootCommand = new("Glavo Game Engine");
         rootCommand.Options.Add(fileOption);
-        rootCommand.Options.Add(saveFileOption);
 
         rootCommand.SetAction(parseResult =>
         {
             string gameFilePath = parseResult.GetValue(fileOption) ?? "sample_game/sample_game.gge";
-            string saveFilePath = parseResult.GetValue(saveFileOption) ?? string.Empty;
-            string[] engineArgs = string.IsNullOrWhiteSpace(saveFilePath)
-                ? [gameFilePath]
-                : [gameFilePath, saveFilePath];
 
-            return new Engine().GameLoop(engineArgs);
+            return new Engine().GameLoop([gameFilePath]);
         });
 
 

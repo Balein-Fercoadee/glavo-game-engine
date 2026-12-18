@@ -59,16 +59,8 @@ public class Engine
         _outputDebugStatements = setupReturn.OutputDebugStatements;
 
         GameState gameState = new GameState();
-        // If there's no save file, load the game data. Otherwise, load the save.
-        if (string.IsNullOrWhiteSpace(setupReturn.SaveFilePath))
-        {
-            gameState.GameData.Load(string.Empty, setupReturn.GameDatabaseFilePath, _outputDebugStatements, _output);
-            gameState.PlayerData.CurrentRoomId = gameState.GameData.StartingRoomId;
-        }
-        else
-        {
-            gameState.Load(string.Empty, setupReturn.SaveFilePath, _outputDebugStatements, _output);
-        }
+        gameState.GameData.Load(string.Empty, setupReturn.GameDatabaseFilePath, _outputDebugStatements, _output);
+        gameState.PlayerData.CurrentRoomId = gameState.GameData.StartingRoomId;
 
         // Show the game name & description
         _output.Write(MessageFormatter.GameLoaded(gameState.GameData));
