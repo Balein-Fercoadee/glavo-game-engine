@@ -1,0 +1,1854 @@
+{
+  "Name": "GGE Regression Quest",
+  "Description": "A game that exercises every GGE feature (except saving). Collect the three treasures and store them in the treasure vault to win. Beware the pit: fall into darkness and you are done for!",
+  "StartingRoomId": 0,
+  "TreasureRoomId": 7,
+  "Actions": [
+    {
+      "Id": 0,
+      "Description": "Opening narration chained through ContinueActions.",
+      "TriggerVerbId": 25,
+      "TriggerNounId": -1,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 0
+        },
+        {
+          "Command": 73
+        }
+      ],
+      "Conditions": []
+    },
+    {
+      "Id": 1,
+      "Description": "Continuation of the opening narration.",
+      "TriggerVerbId": 0,
+      "TriggerNounId": 0,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 1
+        },
+        {
+          "Command": 86
+        }
+      ],
+      "Conditions": []
+    },
+    {
+      "Id": 2,
+      "Description": "The lever must be in the control room to be pulled.",
+      "TriggerVerbId": 26,
+      "TriggerNounId": 22,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 2
+        },
+        {
+          "Command": 58,
+          "ObjectId": 2
+        },
+        {
+          "Command": 82,
+          "ObjectId": 1
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 2,
+          "ObjectId": 7
+        },
+        {
+          "Condition": 9,
+          "ObjectId": 2
+        }
+      ]
+    },
+    {
+      "Id": 4,
+      "Description": "The lever is already set.",
+      "TriggerVerbId": 26,
+      "TriggerNounId": 22,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 4
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 2,
+          "ObjectId": 7
+        },
+        {
+          "Condition": 8,
+          "ObjectId": 2
+        }
+      ]
+    },
+    {
+      "Id": 5,
+      "Description": "The lever is not here.",
+      "TriggerVerbId": 26,
+      "TriggerNounId": 22,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 5
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 5,
+          "ObjectId": 7
+        }
+      ]
+    },
+    {
+      "Id": 9,
+      "Description": "The fuel depot refills the lamp.",
+      "TriggerVerbId": 27,
+      "TriggerNounId": 24,
+      "Commands": [
+        {
+          "Command": 69
+        },
+        {
+          "Command": 1,
+          "ObjectId": 9
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 2,
+          "ObjectId": 9
+        }
+      ]
+    },
+    {
+      "Id": 10,
+      "Description": "The fuel depot is not here.",
+      "TriggerVerbId": 27,
+      "TriggerNounId": 24,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 10
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 5,
+          "ObjectId": 9
+        }
+      ]
+    },
+    {
+      "Id": 11,
+      "Description": "The key hides under the rug once, then stays put.",
+      "TriggerVerbId": 28,
+      "TriggerNounId": 21,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 11
+        },
+        {
+          "Command": 62,
+          "ObjectId": 4,
+          "Parameter2": 4
+        },
+        {
+          "Command": 58,
+          "ObjectId": 3
+        },
+        {
+          "Command": 82,
+          "ObjectId": 1
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 2,
+          "ObjectId": 10
+        },
+        {
+          "Condition": 9,
+          "ObjectId": 3
+        },
+        {
+          "Condition": 17,
+          "ObjectId": 4
+        }
+      ]
+    },
+    {
+      "Id": 12,
+      "Description": "The rug has already been searched.",
+      "TriggerVerbId": 28,
+      "TriggerNounId": 21,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 12
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 2,
+          "ObjectId": 10
+        },
+        {
+          "Condition": 8,
+          "ObjectId": 3
+        }
+      ]
+    },
+    {
+      "Id": 13,
+      "Description": "The rug is not here.",
+      "TriggerVerbId": 28,
+      "TriggerNounId": 21,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 13
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 5,
+          "ObjectId": 10
+        }
+      ]
+    },
+    {
+      "Id": 14,
+      "Description": "The secret passage needs the key and an open vault door.",
+      "TriggerVerbId": 30,
+      "TriggerNounId": 23,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 14
+        },
+        {
+          "Command": 4,
+          "ObjectId": 7
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 2,
+          "ObjectId": 13
+        },
+        {
+          "Condition": 1,
+          "ObjectId": 4
+        },
+        {
+          "Condition": 8,
+          "ObjectId": 2
+        }
+      ]
+    },
+    {
+      "Id": 15,
+      "Description": "The secret passage will not budge without the key.",
+      "TriggerVerbId": 30,
+      "TriggerNounId": 23,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 15
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 2,
+          "ObjectId": 13
+        },
+        {
+          "Condition": 6,
+          "ObjectId": 4
+        }
+      ]
+    },
+    {
+      "Id": 16,
+      "Description": "The secret passage will not open until the vault door is open.",
+      "TriggerVerbId": 30,
+      "TriggerNounId": 23,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 16
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 2,
+          "ObjectId": 13
+        },
+        {
+          "Condition": 1,
+          "ObjectId": 4
+        },
+        {
+          "Condition": 9,
+          "ObjectId": 2
+        }
+      ]
+    },
+    {
+      "Id": 17,
+      "Description": "There is no secret passage here.",
+      "TriggerVerbId": 30,
+      "TriggerNounId": 23,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 16
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 5,
+          "ObjectId": 13
+        }
+      ]
+    },
+    {
+      "Id": 18,
+      "Description": "The trapdoor drops the careless traveler into the dark cave.",
+      "TriggerVerbId": 32,
+      "TriggerNounId": 33,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 18
+        },
+        {
+          "Command": 4,
+          "ObjectId": 3
+        },
+        {
+          "Command": 56
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 4,
+          "ObjectId": 2
+        }
+      ]
+    },
+    {
+      "Id": 19,
+      "Description": "The echo chamber repeats what the player says.",
+      "TriggerVerbId": 34,
+      "TriggerNounId": 35,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 19
+        },
+        {
+          "Command": 85,
+          "ObjectId": -1
+        },
+        {
+          "Command": 78
+        },
+        {
+          "Command": 86
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 4,
+          "ObjectId": 4
+        }
+      ]
+    },
+    {
+      "Id": 20,
+      "Description": "The echo chamber is silent anywhere else.",
+      "TriggerVerbId": 34,
+      "TriggerNounId": 35,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 20
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 7,
+          "ObjectId": 4
+        }
+      ]
+    },
+    {
+      "Id": 21,
+      "Description": "The pedestal accepts one treasure per visit.",
+      "TriggerVerbId": 36,
+      "TriggerNounId": 17,
+      "Commands": [
+        {
+          "Command": 53,
+          "ObjectId": 6
+        },
+        {
+          "Command": 82,
+          "ObjectId": 1
+        },
+        {
+          "Command": 1,
+          "ObjectId": 19
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 4,
+          "ObjectId": 1
+        },
+        {
+          "Condition": 1,
+          "ObjectId": 6
+        }
+      ]
+    },
+    {
+      "Id": 22,
+      "Description": "The pedestal is empty-handed.",
+      "TriggerVerbId": 36,
+      "TriggerNounId": 37,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 20
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 4,
+          "ObjectId": 1
+        },
+        {
+          "Condition": 11,
+          "ObjectId": -1
+        }
+      ]
+    },
+    {
+      "Id": 23,
+      "Description": "The hidden alcove appears once the counter reaches three.",
+      "TriggerVerbId": 38,
+      "TriggerNounId": 39,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 21
+        },
+        {
+          "Command": 62,
+          "ObjectId": 11,
+          "Parameter2": 6
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 2,
+          "ObjectId": 14
+        },
+        {
+          "Condition": 16,
+          "ObjectId": 2
+        }
+      ]
+    },
+    {
+      "Id": 24,
+      "Description": "The statue is unmoved before the counter reaches three.",
+      "TriggerVerbId": 38,
+      "TriggerNounId": 39,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 22
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 2,
+          "ObjectId": 14
+        },
+        {
+          "Condition": 15,
+          "ObjectId": 2
+        }
+      ]
+    },
+    {
+      "Id": 25,
+      "Description": "The statue stands elsewhere.",
+      "TriggerVerbId": 38,
+      "TriggerNounId": 39,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 23
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 5,
+          "ObjectId": 14
+        }
+      ]
+    },
+    {
+      "Id": 26,
+      "Description": "The well bucket swaps places with the mirror in the grove.",
+      "TriggerVerbId": 40,
+      "TriggerNounId": 41,
+      "Commands": [
+        {
+          "Command": 72,
+          "ObjectId": 15,
+          "Parameter2": 16
+        },
+        {
+          "Command": 1,
+          "ObjectId": 24
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 4,
+          "ObjectId": 4
+        }
+      ]
+    },
+    {
+      "Id": 27,
+      "Description": "The old well is not here.",
+      "TriggerVerbId": 40,
+      "TriggerNounId": 41,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 25
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 5,
+          "ObjectId": 15
+        }
+      ]
+    },
+    {
+      "Id": 28,
+      "Description": "The mirror shows the player their reflection.",
+      "TriggerVerbId": 42,
+      "TriggerNounId": 43,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 26
+        },
+        {
+          "Command": 84,
+          "ObjectId": -1
+        },
+        {
+          "Command": 78
+        },
+        {
+          "Command": 86
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 2,
+          "ObjectId": 16
+        }
+      ]
+    },
+    {
+      "Id": 29,
+      "Description": "There is no mirror here.",
+      "TriggerVerbId": 42,
+      "TriggerNounId": 43,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 27
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 5,
+          "ObjectId": 16
+        }
+      ]
+    },
+    {
+      "Id": 30,
+      "Description": "The gong sounds where it hangs.",
+      "TriggerVerbId": 44,
+      "TriggerNounId": 45,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 28
+        },
+        {
+          "Command": 86
+        },
+        {
+          "Command": 66
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 2,
+          "ObjectId": 17
+        }
+      ]
+    },
+    {
+      "Id": 31,
+      "Description": "There is no gong here.",
+      "TriggerVerbId": 44,
+      "TriggerNounId": 45,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 29
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 5,
+          "ObjectId": 17
+        }
+      ]
+    },
+    {
+      "Id": 32,
+      "Description": "The teleporter needs the crystal and sends the traveler to the shrine.",
+      "TriggerVerbId": 46,
+      "TriggerNounId": 47,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 30
+        },
+        {
+          "Command": 54,
+          "ObjectId": 8
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 2,
+          "ObjectId": 18
+        },
+        {
+          "Condition": 1,
+          "ObjectId": 11
+        }
+      ]
+    },
+    {
+      "Id": 33,
+      "Description": "The teleporter hums without the crystal.",
+      "TriggerVerbId": 46,
+      "TriggerNounId": 47,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 31
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 2,
+          "ObjectId": 18
+        },
+        {
+          "Condition": 6,
+          "ObjectId": 11
+        }
+      ]
+    },
+    {
+      "Id": 34,
+      "Description": "The teleporter pad is elsewhere.",
+      "TriggerVerbId": 46,
+      "TriggerNounId": 47,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 32
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 5,
+          "ObjectId": 18
+        }
+      ]
+    },
+    {
+      "Id": 35,
+      "Description": "The shrine returns the crystal to its place beside the teleporter.",
+      "TriggerVerbId": 48,
+      "TriggerNounId": 47,
+      "Commands": [
+        {
+          "Command": 75,
+          "ObjectId": 11,
+          "Parameter2": 18
+        },
+        {
+          "Command": 1,
+          "ObjectId": 33
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 4,
+          "ObjectId": 8
+        },
+        {
+          "Condition": 1,
+          "ObjectId": 11
+        }
+      ]
+    },
+    {
+      "Id": 36,
+      "Description": "The shrine asks for the crystal.",
+      "TriggerVerbId": 48,
+      "TriggerNounId": 47,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 34
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 4,
+          "ObjectId": 8
+        },
+        {
+          "Condition": 6,
+          "ObjectId": 11
+        }
+      ]
+    },
+    {
+      "Id": 37,
+      "Description": "The shrine is elsewhere.",
+      "TriggerVerbId": 48,
+      "TriggerNounId": 47,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 35
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 5,
+          "ObjectId": 19
+        }
+      ]
+    },
+    {
+      "Id": 39,
+      "Description": "The finale needs all three treasures.",
+      "TriggerVerbId": 49,
+      "TriggerNounId": 50,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 37
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 4,
+          "ObjectId": 7
+        },
+        {
+          "Condition": 6,
+          "ObjectId": 6
+        }
+      ]
+    },
+    {
+      "Id": 40,
+      "Description": "The finale happens nowhere else.",
+      "TriggerVerbId": 49,
+      "TriggerNounId": 50,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 38
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 7,
+          "ObjectId": 7
+        }
+      ]
+    },
+    {
+      "Id": 38,
+      "Description": "The victory moment ends the game.",
+      "TriggerVerbId": 49,
+      "TriggerNounId": 50,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 36
+        },
+        {
+          "Command": 65
+        },
+        {
+          "Command": 63
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 4,
+          "ObjectId": 7
+        },
+        {
+          "Condition": 1,
+          "ObjectId": 6
+        },
+        {
+          "Condition": 1,
+          "ObjectId": 8
+        },
+        {
+          "Condition": 1,
+          "ObjectId": 11
+        }
+      ]
+    },
+    {
+      "Id": 42,
+      "Description": "Place the chalice on the pedestal.",
+      "TriggerVerbId": 36,
+      "TriggerNounId": 18,
+      "Commands": [
+        {
+          "Command": 53,
+          "ObjectId": 8
+        },
+        {
+          "Command": 82,
+          "ObjectId": 1
+        },
+        {
+          "Command": 1,
+          "ObjectId": 19
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 4,
+          "ObjectId": 1
+        },
+        {
+          "Condition": 1,
+          "ObjectId": 8
+        }
+      ]
+    },
+    {
+      "Id": 43,
+      "Description": "Place the amulet on the pedestal.",
+      "TriggerVerbId": 36,
+      "TriggerNounId": 19,
+      "Commands": [
+        {
+          "Command": 53,
+          "ObjectId": 11
+        },
+        {
+          "Command": 82,
+          "ObjectId": 1
+        },
+        {
+          "Command": 1,
+          "ObjectId": 19
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 4,
+          "ObjectId": 1
+        },
+        {
+          "Condition": 1,
+          "ObjectId": 11
+        }
+      ]
+    },
+    {
+      "Id": 6,
+      "Description": "Darkness falls when the player enters the dark cave without a light.",
+      "TriggerVerbId": 59,
+      "TriggerNounId": -1,
+      "Commands": [
+        {
+          "Command": 56
+        },
+        {
+          "Command": 1,
+          "ObjectId": 6
+        },
+        {
+          "Command": 64
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 4,
+          "ObjectId": 3
+        },
+        {
+          "Condition": 6,
+          "ObjectId": 9
+        },
+        {
+          "Condition": 9,
+          "ObjectId": 15
+        }
+      ]
+    },
+    {
+      "Id": 7,
+      "Description": "Falling into the pit without a lamp ends the game.",
+      "TriggerVerbId": 59,
+      "TriggerNounId": -1,
+      "Commands": [
+        {
+          "Command": 1,
+          "ObjectId": 7
+        },
+        {
+          "Command": 61
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 4,
+          "ObjectId": 3
+        },
+        {
+          "Condition": 8,
+          "ObjectId": 15
+        },
+        {
+          "Condition": 6,
+          "ObjectId": 9
+        }
+      ]
+    },
+    {
+      "Id": 8,
+      "Description": "The lamp keeps the darkness at bay.",
+      "TriggerVerbId": 59,
+      "TriggerNounId": -1,
+      "Commands": [
+        {
+          "Command": 57
+        },
+        {
+          "Command": 1,
+          "ObjectId": 8
+        }
+      ],
+      "Conditions": [
+        {
+          "Condition": 4,
+          "ObjectId": 3
+        },
+        {
+          "Condition": 1,
+          "ObjectId": 9
+        },
+        {
+          "Condition": 9,
+          "ObjectId": 15
+        }
+      ]
+    }
+  ],
+  "Items": [
+    {
+      "CanTake": false,
+      "Id": 0,
+      "OriginalRoomId": 0,
+      "IsTreasure": false,
+      "Description": "A weathered notice board. It reads: 'Collect the *golden goblet*, the *silver chalice* and the *crystal amulet*, and store them in the treasure vault to win.'",
+      "Name": "notice board",
+      "ShortName": "sign"
+    },
+    {
+      "CanTake": true,
+      "Id": 4,
+      "OriginalRoomId": 0,
+      "IsTreasure": false,
+      "Description": "A small brass key on a leather thong. It looks like it opens something important.",
+      "Name": "brass key",
+      "ShortName": "key"
+    },
+    {
+      "CanTake": false,
+      "Id": 5,
+      "OriginalRoomId": 1,
+      "IsTreasure": false,
+      "Description": "An ancient stone pedestal. It would make a fine place to rest a treasure.",
+      "Name": "stone pedestal",
+      "ShortName": "pedestal"
+    },
+    {
+      "CanTake": true,
+      "Id": 6,
+      "OriginalRoomId": 1,
+      "IsTreasure": true,
+      "Description": "A gleaming golden goblet. Fancy!",
+      "Name": "golden goblet",
+      "ShortName": "goblet"
+    },
+    {
+      "CanTake": false,
+      "Id": 7,
+      "OriginalRoomId": 2,
+      "IsTreasure": false,
+      "Description": "A heavy iron lever, currently down.",
+      "Name": "iron lever",
+      "ShortName": "lever"
+    },
+    {
+      "CanTake": true,
+      "Id": 8,
+      "OriginalRoomId": 2,
+      "IsTreasure": true,
+      "Description": "A polished silver chalice etched with runes.",
+      "Name": "silver chalice",
+      "ShortName": "chalice"
+    },
+    {
+      "CanTake": true,
+      "Id": 9,
+      "OriginalRoomId": 3,
+      "IsTreasure": false,
+      "Description": "A sturdy oil lamp filled to the brim. It burns steadily even in the deepest dark.",
+      "Name": "oil lamp",
+      "ShortName": "lamp"
+    },
+    {
+      "CanTake": false,
+      "Id": 10,
+      "OriginalRoomId": 4,
+      "IsTreasure": false,
+      "Description": "A dusty old rug. Something might be underneath it.",
+      "Name": "dusty rug",
+      "ShortName": "rug"
+    },
+    {
+      "CanTake": true,
+      "Id": 11,
+      "OriginalRoomId": 5,
+      "IsTreasure": true,
+      "Description": "A shimmering crystal amulet humming with quiet power.",
+      "Name": "crystal amulet",
+      "ShortName": "amulet"
+    },
+    {
+      "CanTake": false,
+      "Id": 12,
+      "OriginalRoomId": 5,
+      "IsTreasure": false,
+      "Description": "A stone altar with a shallow groove worn into its top.",
+      "Name": "stone altar",
+      "ShortName": "altar"
+    },
+    {
+      "CanTake": false,
+      "Id": 13,
+      "OriginalRoomId": 6,
+      "IsTreasure": false,
+      "Description": "A carved stone door with a keyhole shaped like a star.",
+      "Name": "secret door",
+      "ShortName": "door"
+    },
+    {
+      "CanTake": false,
+      "Id": 14,
+      "OriginalRoomId": 6,
+      "IsTreasure": false,
+      "Description": "A marble statue of a hooded guardian. Its eyes seem to watch you.",
+      "Name": "marble statue",
+      "ShortName": "statue"
+    },
+    {
+      "CanTake": false,
+      "Id": 15,
+      "OriginalRoomId": 4,
+      "IsTreasure": false,
+      "Description": "A deep old well. A rope disappears into the dark.",
+      "Name": "old well",
+      "ShortName": "well"
+    },
+    {
+      "CanTake": true,
+      "Id": 16,
+      "OriginalRoomId": 1,
+      "IsTreasure": false,
+      "Description": "A tin lantern with a weak flame. Better than nothing.",
+      "Name": "iron lantern",
+      "ShortName": "lantern"
+    },
+    {
+      "CanTake": false,
+      "Id": 17,
+      "OriginalRoomId": 2,
+      "IsTreasure": false,
+      "Description": "A huge bronze gong mounted on a wooden frame.",
+      "Name": "bronze gong",
+      "ShortName": "gong"
+    },
+    {
+      "CanTake": false,
+      "Id": 18,
+      "OriginalRoomId": 5,
+      "IsTreasure": false,
+      "Description": "A circular pad inlaid with glowing stones. It hums when touched.",
+      "Name": "teleporter pad",
+      "ShortName": "pad"
+    },
+    {
+      "CanTake": false,
+      "Id": 19,
+      "OriginalRoomId": 8,
+      "IsTreasure": false,
+      "Description": "A quiet shrine dedicated to the goddess of lost things.",
+      "Name": "quiet shrine",
+      "ShortName": "shrine"
+    },
+    {
+      "CanTake": false,
+      "Id": 20,
+      "OriginalRoomId": 7,
+      "IsTreasure": false,
+      "Description": "A grand golden vault door, wide open.",
+      "Name": "vault door",
+      "ShortName": "vault"
+    }
+  ],
+  "Messages": [
+    {
+      "Id": 0,
+      "Text": "Welcome, traveler, to the Regression Quest!"
+    },
+    {
+      "Id": 1,
+      "Text": "Three treasures lie scattered across the land. Store them all in the treasure vault to win."
+    },
+    {
+      "Id": 2,
+      "Text": "You pull the lever. Somewhere far away, a vault door grinds open."
+    },
+    {
+      "Id": 3,
+      "Text": "The vault door swings open in the treasure vault!"
+    },
+    {
+      "Id": 4,
+      "Text": "The lever is already up."
+    },
+    {
+      "Id": 5,
+      "Text": "There is no lever here."
+    },
+    {
+      "Id": 6,
+      "Text": "It is pitch black! You are likely to be eaten by a grue."
+    },
+    {
+      "Id": 7,
+      "Text": "You stumble in the darkness and fall into the pit!"
+    },
+    {
+      "Id": 8,
+      "Text": "Your lamp lights the way. The grue skitters away."
+    },
+    {
+      "Id": 9,
+      "Text": "You refill the lamp. It burns bright again."
+    },
+    {
+      "Id": 10,
+      "Text": "There is no fuel depot here."
+    },
+    {
+      "Id": 11,
+      "Text": "You lift the rug and find a small brass key!"
+    },
+    {
+      "Id": 12,
+      "Text": "You have already searched under the rug."
+    },
+    {
+      "Id": 13,
+      "Text": "There is no rug here."
+    },
+    {
+      "Id": 14,
+      "Text": "The secret door creaks open and you slip inside..."
+    },
+    {
+      "Id": 15,
+      "Text": "The door is locked. You need the brass key."
+    },
+    {
+      "Id": 16,
+      "Text": "The door will not open until the vault door is open."
+    },
+    {
+      "Id": 17,
+      "Text": "There is no secret door here."
+    },
+    {
+      "Id": 18,
+      "Text": "You open the trapdoor and tumble down into the dark cave!"
+    },
+    {
+      "Id": 19,
+      "Text": "The echo chamber answers:"
+    },
+    {
+      "Id": 20,
+      "Text": "The echo chamber is silent. There is nothing here to say."
+    },
+    {
+      "Id": 21,
+      "Text": "The statue steps aside, revealing a hidden alcove with a crystal amulet!"
+    },
+    {
+      "Id": 22,
+      "Text": "The statue does not move. Perhaps more treasures are needed."
+    },
+    {
+      "Id": 23,
+      "Text": "There is no statue here."
+    },
+    {
+      "Id": 24,
+      "Text": "You swap the bucket and the mirror. One goes up, one comes down."
+    },
+    {
+      "Id": 25,
+      "Text": "There is no well here."
+    },
+    {
+      "Id": 26,
+      "Text": "The mirror shows a weary but determined adventurer saying:"
+    },
+    {
+      "Id": 27,
+      "Text": "There is no mirror here."
+    },
+    {
+      "Id": 28,
+      "Text": "GONGGGG! The sound rolls through the chamber."
+    },
+    {
+      "Id": 29,
+      "Text": "There is no gong here."
+    },
+    {
+      "Id": 30,
+      "Text": "The teleporter flares with light!"
+    },
+    {
+      "Id": 31,
+      "Text": "The teleporter hums, but it needs the crystal amulet."
+    },
+    {
+      "Id": 32,
+      "Text": "There is no teleporter pad here."
+    },
+    {
+      "Id": 33,
+      "Text": "The shrine glows softly and the crystal returns to your side."
+    },
+    {
+      "Id": 34,
+      "Text": "The shrine waits for the crystal amulet."
+    },
+    {
+      "Id": 35,
+      "Text": "There is no shrine here."
+    },
+    {
+      "Id": 36,
+      "Text": "You raise the treasures to the vault's light. The quest is complete!"
+    },
+    {
+      "Id": 37,
+      "Text": "The finale demands all three treasures: goblet, chalice and amulet."
+    },
+    {
+      "Id": 38,
+      "Text": "The finale happens nowhere else."
+    }
+  ],
+  "Rooms": [
+    {
+      "Id": 0,
+      "ContainedItemIds": [
+        0,
+        4
+      ],
+      "Description": "You stand before the mossy gate of the Regression Quest. A notice board stands nearby.",
+      "ExitIdDown": -1,
+      "ExitIdEast": 1,
+      "ExitIdNorth": -1,
+      "ExitIdSouth": -1,
+      "ExitIdUp": -1,
+      "ExitIdWest": -1,
+      "Name": "Mossy gate"
+    },
+    {
+      "Id": 1,
+      "ContainedItemIds": [
+        5,
+        6,
+        16
+      ],
+      "Description": "A sunlit grove where a stone pedestal holds a gleaming goblet. A dusty mirror leans against a tree.",
+      "ExitIdDown": -1,
+      "ExitIdEast": 2,
+      "ExitIdNorth": -1,
+      "ExitIdSouth": -1,
+      "ExitIdUp": -1,
+      "ExitIdWest": 0,
+      "Name": "Sunlit grove"
+    },
+    {
+      "Id": 2,
+      "ContainedItemIds": [
+        7,
+        8,
+        17
+      ],
+      "Description": "A cramped control room. An iron lever and a huge bronze gong fill the space. A silver chalice rests on a shelf.",
+      "ExitIdDown": -1,
+      "ExitIdEast": 4,
+      "ExitIdNorth": -1,
+      "ExitIdSouth": -1,
+      "ExitIdUp": -1,
+      "ExitIdWest": 1,
+      "Name": "Control room"
+    },
+    {
+      "Id": 3,
+      "ContainedItemIds": [
+        9
+      ],
+      "Description": "A yawning cave with no visible exits. The darkness is total.",
+      "ExitIdDown": -1,
+      "ExitIdEast": -1,
+      "ExitIdNorth": -1,
+      "ExitIdSouth": -1,
+      "ExitIdUp": -1,
+      "ExitIdWest": -1,
+      "Name": "Dark cave"
+    },
+    {
+      "Id": 4,
+      "ContainedItemIds": [
+        10,
+        15
+      ],
+      "Description": "A cozy storage room. A dusty rug covers something, and an old well squats in the corner.",
+      "ExitIdDown": -1,
+      "ExitIdEast": 6,
+      "ExitIdNorth": -1,
+      "ExitIdSouth": -1,
+      "ExitIdUp": -1,
+      "ExitIdWest": 2,
+      "Name": "Storage room"
+    },
+    {
+      "Id": 5,
+      "ContainedItemIds": [
+        11,
+        12,
+        18
+      ],
+      "Description": "A round chamber holding a stone altar and a circular teleporter pad. A crystal amulet glimmers on the altar.",
+      "ExitIdDown": -1,
+      "ExitIdEast": -1,
+      "ExitIdNorth": -1,
+      "ExitIdSouth": -1,
+      "ExitIdUp": -1,
+      "ExitIdWest": 4,
+      "Name": "Round chamber"
+    },
+    {
+      "Id": 6,
+      "ContainedItemIds": [
+        13,
+        14
+      ],
+      "Description": "A narrow gallery. A carved secret door blocks the east wall; a marble statue keeps watch.",
+      "ExitIdDown": -1,
+      "ExitIdEast": -1,
+      "ExitIdNorth": -1,
+      "ExitIdSouth": -1,
+      "ExitIdUp": -1,
+      "ExitIdWest": 4,
+      "Name": "Gallery"
+    },
+    {
+      "Id": 7,
+      "ContainedItemIds": [
+        20
+      ],
+      "Description": "The treasure vault! Place your treasures here to score. A grand golden vault door stands guard.",
+      "ExitIdDown": -1,
+      "ExitIdEast": -1,
+      "ExitIdNorth": -1,
+      "ExitIdSouth": -1,
+      "ExitIdUp": -1,
+      "ExitIdWest": -1,
+      "Name": "Treasure vault"
+    },
+    {
+      "Id": 8,
+      "ContainedItemIds": [
+        19
+      ],
+      "Description": "A candlelit shrine to the goddess of lost things. It feels peaceful here.",
+      "ExitIdDown": -1,
+      "ExitIdEast": -1,
+      "ExitIdNorth": -1,
+      "ExitIdSouth": -1,
+      "ExitIdUp": -1,
+      "ExitIdWest": -1,
+      "Name": "Quiet shrine"
+    }
+  ],
+  "Words": [
+    {
+      "Id": 0,
+      "Aliases": [
+        "enter"
+      ],
+      "Name": "go",
+      "WordType": 2
+    },
+    {
+      "Id": 1,
+      "Aliases": [
+        "l",
+        "examine",
+        "read"
+      ],
+      "Name": "look",
+      "WordType": 2
+    },
+    {
+      "Id": 2,
+      "Aliases": [
+        "n"
+      ],
+      "Name": "north",
+      "WordType": 1
+    },
+    {
+      "Id": 3,
+      "Aliases": [
+        "s"
+      ],
+      "Name": "south",
+      "WordType": 1
+    },
+    {
+      "Id": 4,
+      "Aliases": [
+        "e"
+      ],
+      "Name": "east",
+      "WordType": 1
+    },
+    {
+      "Id": 5,
+      "Aliases": [
+        "w"
+      ],
+      "Name": "west",
+      "WordType": 1
+    },
+    {
+      "Id": 6,
+      "Aliases": [
+        "u"
+      ],
+      "Name": "up",
+      "WordType": 1
+    },
+    {
+      "Id": 7,
+      "Aliases": [
+        "d"
+      ],
+      "Name": "down",
+      "WordType": 1
+    },
+    {
+      "Id": 8,
+      "Aliases": [
+        "i",
+        "inv"
+      ],
+      "Name": "inventory",
+      "WordType": 1
+    },
+    {
+      "Id": 9,
+      "Aliases": [
+        "h"
+      ],
+      "Name": "help",
+      "WordType": 2
+    },
+    {
+      "Id": 10,
+      "Aliases": [
+        "q"
+      ],
+      "Name": "quit",
+      "WordType": 2
+    },
+    {
+      "Id": 11,
+      "Aliases": [
+        "get"
+      ],
+      "Name": "take",
+      "WordType": 2
+    },
+    {
+      "Id": 12,
+      "Aliases": [
+        "leave"
+      ],
+      "Name": "drop",
+      "WordType": 2
+    },
+    {
+      "Id": 13,
+      "Aliases": [
+        "everything"
+      ],
+      "Name": "all",
+      "WordType": 1
+    },
+    {
+      "Id": 14,
+      "Aliases": [],
+      "Name": "score",
+      "WordType": 2
+    },
+    {
+      "Id": 15,
+      "Aliases": [],
+      "Name": "any",
+      "WordType": 1
+    },
+    {
+      "Id": 16,
+      "Aliases": [],
+      "Name": "sign",
+      "WordType": 1
+    },
+    {
+      "Id": 17,
+      "Aliases": [],
+      "Name": "goblet",
+      "WordType": 1
+    },
+    {
+      "Id": 18,
+      "Aliases": [],
+      "Name": "chalice",
+      "WordType": 1
+    },
+    {
+      "Id": 19,
+      "Aliases": [],
+      "Name": "amulet",
+      "WordType": 1
+    },
+    {
+      "Id": 20,
+      "Aliases": [],
+      "Name": "key",
+      "WordType": 1
+    },
+    {
+      "Id": 21,
+      "Aliases": [],
+      "Name": "rug",
+      "WordType": 1
+    },
+    {
+      "Id": 22,
+      "Aliases": [],
+      "Name": "lever",
+      "WordType": 1
+    },
+    {
+      "Id": 23,
+      "Aliases": [],
+      "Name": "door",
+      "WordType": 1
+    },
+    {
+      "Id": 24,
+      "Aliases": [],
+      "Name": "depot",
+      "WordType": 1
+    },
+    {
+      "Id": 25,
+      "Aliases": [],
+      "Name": "wait",
+      "WordType": 2
+    },
+    {
+      "Id": 26,
+      "Aliases": [],
+      "Name": "pull",
+      "WordType": 2
+    },
+    {
+      "Id": 27,
+      "Aliases": [],
+      "Name": "refill",
+      "WordType": 2
+    },
+    {
+      "Id": 28,
+      "Aliases": [],
+      "Name": "search",
+      "WordType": 2
+    },
+    {
+      "Id": 29,
+      "Aliases": [],
+      "Name": "under",
+      "WordType": 1
+    },
+    {
+      "Id": 30,
+      "Aliases": [],
+      "Name": "open",
+      "WordType": 2
+    },
+    {
+      "Id": 31,
+      "Aliases": [],
+      "Name": "secret",
+      "WordType": 1
+    },
+    {
+      "Id": 32,
+      "Aliases": [],
+      "Name": "trap",
+      "WordType": 2
+    },
+    {
+      "Id": 33,
+      "Aliases": [],
+      "Name": "trapdoor",
+      "WordType": 1
+    },
+    {
+      "Id": 34,
+      "Aliases": [],
+      "Name": "echo",
+      "WordType": 2
+    },
+    {
+      "Id": 35,
+      "Aliases": [],
+      "Name": "hello",
+      "WordType": 1
+    },
+    {
+      "Id": 36,
+      "Aliases": [],
+      "Name": "place",
+      "WordType": 2
+    },
+    {
+      "Id": 37,
+      "Aliases": [],
+      "Name": "treasure",
+      "WordType": 1
+    },
+    {
+      "Id": 38,
+      "Aliases": [],
+      "Name": "push",
+      "WordType": 2
+    },
+    {
+      "Id": 39,
+      "Aliases": [],
+      "Name": "statue",
+      "WordType": 1
+    },
+    {
+      "Id": 40,
+      "Aliases": [],
+      "Name": "swap",
+      "WordType": 2
+    },
+    {
+      "Id": 41,
+      "Aliases": [],
+      "Name": "bucket",
+      "WordType": 1
+    },
+    {
+      "Id": 42,
+      "Aliases": [],
+      "Name": "mirror",
+      "WordType": 2
+    },
+    {
+      "Id": 43,
+      "Aliases": [],
+      "Name": "self",
+      "WordType": 1
+    },
+    {
+      "Id": 44,
+      "Aliases": [],
+      "Name": "strike",
+      "WordType": 2
+    },
+    {
+      "Id": 45,
+      "Aliases": [],
+      "Name": "gong",
+      "WordType": 1
+    },
+    {
+      "Id": 46,
+      "Aliases": [],
+      "Name": "use",
+      "WordType": 2
+    },
+    {
+      "Id": 47,
+      "Aliases": [],
+      "Name": "pad",
+      "WordType": 1
+    },
+    {
+      "Id": 48,
+      "Aliases": [],
+      "Name": "pray",
+      "WordType": 2
+    },
+    {
+      "Id": 49,
+      "Aliases": [],
+      "Name": "celebrate",
+      "WordType": 2
+    },
+    {
+      "Id": 50,
+      "Aliases": [],
+      "Name": "victory",
+      "WordType": 1
+    },
+    {
+      "Id": 51,
+      "Aliases": [],
+      "Name": "lamp",
+      "WordType": 1
+    },
+    {
+      "Id": 52,
+      "Aliases": [],
+      "Name": "lantern",
+      "WordType": 1
+    },
+    {
+      "Id": 53,
+      "Aliases": [],
+      "Name": "well",
+      "WordType": 1
+    },
+    {
+      "Id": 54,
+      "Aliases": [],
+      "Name": "pedestal",
+      "WordType": 1
+    },
+    {
+      "Id": 55,
+      "Aliases": [],
+      "Name": "altar",
+      "WordType": 1
+    },
+    {
+      "Id": 56,
+      "Aliases": [],
+      "Name": "vault",
+      "WordType": 1
+    },
+    {
+      "Id": 57,
+      "Aliases": [],
+      "Name": "shrine",
+      "WordType": 1
+    },
+    {
+      "Id": 58,
+      "Aliases": [],
+      "Name": "statuette",
+      "WordType": 1
+    },
+    {
+      "Id": 59,
+      "Aliases": [],
+      "Name": "feel",
+      "WordType": 2
+    }
+  ]
+}

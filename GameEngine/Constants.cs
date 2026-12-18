@@ -11,11 +11,10 @@ public static class Constants
     public const string HELP_STANDARD_DIRECTIONS = "north (n), south (s), east (e), west (w), up (u), down (d)";
     public const string HELP_STANDARD_MISC = "inventory (i, inv)";
 
-    public const string LOADING_HELP_TEXT = "usage: glavo-game-engine <game_db_name> [save_game] [-d]\n" +
-    "Arguments:\n" +
-    "  <gamename>  Required. The full path and file name of the game to load.\n" +
-    " [save_game]  The full path and file name of the saved game to load.\n" +
-    "        [-d]  Outputs debug statements during game load and gameplay.";
+    public const string LOADING_HELP_TEXT = "usage: glavo-game-engine [--gamefile <path>] [--saveFile <path>]\n" +
+    "Options:\n" +
+    "  --gamefile   The path to the game database to load. Defaults to sample_game/sample_game.gge.\n" +
+    "  --saveFile   The path to a saved game to load.";
     public const string LOADING_TEXT = "Glavo Game Engine\n" +
     "=================\n" +
     "A text-based game engine.\n" +

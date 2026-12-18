@@ -1,0 +1,3 @@
+  GameEngine -> C:\repos\glavo-game-engine\GameEngine\bin\Debug\net10.0\GameEngine.dll
+C:\repos\glavo-game-engine\GameEngine_Tests\SecretDoorDebug.cs(40,41): error CS0535: 'SecretDoorDebug.RecordingGameOutput' does not implement interface member 'IGameOutput.Write(string?)' [C:\repos\glavo-game-engine\GameEngine_Tests\GameEngine_Tests.csproj]
+C:\repos\glavo-game-engine\GameEngine_Tests\SecretDoorDebug.cs(40,41): error CS0535: 'SecretDoorDebug.RecordingGameOutput' does not implement interface member 'IGameOutput.WriteLine(string?)' [C:\repos\glavo-game-engine\GameEngine_Tests\GameEngine_Tests.csproj]
