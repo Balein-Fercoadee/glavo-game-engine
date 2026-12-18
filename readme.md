@@ -191,3 +191,7 @@ The Glavo Game Engine is licensed under the [MIT License](LICENSE).
 The Glavo Game Engine is a spiritual port of the SAGA (Scott Adams Graphics Adventures) engine; the file formats are fundamentally different. My intent is to create a C#-first port of the engine that defined text-based games. Partially as an exercise and partially as a homage to someone who steered me towards a lifelong love of computing.
 
 Please support him by visiting [Scott Adams's site](https://www.msadams.com/).
+
+## AI Disclaimer
+
+Recently, I started running an LLM locally to help run my home. I found that it has enabled me to get programming projects and goals done too! What that means is that there will be check-ins created by Copilot going forward (18-Dec-2026). I promise I'm aware of all the changes it's doing!
