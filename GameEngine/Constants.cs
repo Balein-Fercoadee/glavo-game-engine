@@ -19,7 +19,13 @@ public static class Constants
     public const string LOADING_TEXT = "Glavo Game Engine\n" +
     "=================\n" +
     "A text-based game engine.\n" +
-    "Release 1.0, (c)2024.";
+    "Release {0}, (c)2024-2026.";
+
+    /// <summary>
+    /// Gets the loading text with the engine assembly's version inserted.
+    /// </summary>
+    public static string GetLoadingText() =>
+        string.Format(LOADING_TEXT, typeof(Constants).Assembly.GetName().Version?.ToString(3) ?? "unknown");
 
     public const int WORD_ID_UNSET = -1;
 
