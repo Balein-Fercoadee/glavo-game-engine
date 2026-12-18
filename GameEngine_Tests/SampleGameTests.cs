@@ -124,7 +124,7 @@ public class SampleGameTests
         {
             Console.SetOut(output);
             var (verb, noun) = Parser.GetWordsFromInput(InputFormatter.CleanPlayerInput(input), state.GameData.Words);
-            bool quit = Processor.ProcessWords(verb, noun, state);
+            bool quit = new Processor().ProcessWords(verb, noun, state);
             return (quit, output.ToString().Trim());
         }
         finally

@@ -22,7 +22,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, noun, gameState);
+            quit = new Processor().ProcessWords(verb, noun, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -47,7 +47,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, noun, gameState);
+            quit = new Processor().ProcessWords(verb, noun, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -70,7 +70,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, noun, gameState);
+            quit = new Processor().ProcessWords(verb, noun, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -94,7 +94,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, noun, gameState);
+            quit = new Processor().ProcessWords(verb, noun, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -116,7 +116,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, null, gameState);
+            quit = new Processor().ProcessWords(verb, null, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -140,7 +140,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, null, gameState);
+            quit = new Processor().ProcessWords(verb, null, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -167,7 +167,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, noun, gameState);
+            quit = new Processor().ProcessWords(verb, noun, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -212,7 +212,7 @@ public class ProcessorTests
         }
 
         var output = CaptureOutput(() =>
-            Processor.ProcessWords(
+            new Processor().ProcessWords(
                 ObjectFinder.GetWord(gameState.GameData.Words, "go"),
                 ObjectFinder.GetWord(gameState.GameData.Words, direction),
                 gameState));
@@ -227,7 +227,7 @@ public class ProcessorTests
     {
         var gameState = SetupTestingGameState();
         var output = CaptureOutput(() =>
-            Processor.ProcessWords(
+            new Processor().ProcessWords(
                 ObjectFinder.GetWord(gameState.GameData.Words, "go"),
                 new Word { Name = "northeast" },
                 gameState));
@@ -250,7 +250,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, null, gameState);
+            quit = new Processor().ProcessWords(verb, null, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -274,7 +274,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, null, gameState);
+            quit = new Processor().ProcessWords(verb, null, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -297,7 +297,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, noun, gameState);
+            quit = new Processor().ProcessWords(verb, noun, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -323,7 +323,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, noun, gameState);
+            quit = new Processor().ProcessWords(verb, noun, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -348,7 +348,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, noun, gameState);
+            quit = new Processor().ProcessWords(verb, noun, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -371,7 +371,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, noun, gameState);
+            quit = new Processor().ProcessWords(verb, noun, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -394,7 +394,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, noun, gameState);
+            quit = new Processor().ProcessWords(verb, noun, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -417,7 +417,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, null, gameState);
+            quit = new Processor().ProcessWords(verb, null, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -443,7 +443,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, null, gameState);
+            quit = new Processor().ProcessWords(verb, null, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -465,7 +465,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, null, gameState);
+            quit = new Processor().ProcessWords(verb, null, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -492,7 +492,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, null, gameState);
+            quit = new Processor().ProcessWords(verb, null, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -516,7 +516,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, null, gameState);
+            quit = new Processor().ProcessWords(verb, null, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -539,7 +539,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, noun, gameState);
+            quit = new Processor().ProcessWords(verb, noun, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -562,7 +562,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, noun, gameState);
+            quit = new Processor().ProcessWords(verb, noun, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -585,7 +585,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, noun, gameState);
+            quit = new Processor().ProcessWords(verb, noun, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -610,7 +610,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, noun, gameState);
+            quit = new Processor().ProcessWords(verb, noun, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -632,7 +632,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(verb, null, gameState);
+            quit = new Processor().ProcessWords(verb, null, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -655,7 +655,7 @@ public class ProcessorTests
         });
 
         var output = CaptureOutput(() =>
-            Processor.ProcessWords(
+            new Processor().ProcessWords(
                 ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
                 ObjectFinder.GetWord(gameState.GameData.Words, "tree"),
                 gameState));
@@ -689,7 +689,7 @@ public class ProcessorTests
             ]
         });
 
-        Processor.ProcessWords(
+        new Processor().ProcessWords(
             ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
             ObjectFinder.GetWord(gameState.GameData.Words, "tree"),
             gameState);
@@ -722,7 +722,7 @@ public class ProcessorTests
             ]
         });
 
-        Processor.ProcessWords(
+        new Processor().ProcessWords(
             ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
             null,
             gameState);
@@ -1019,7 +1019,7 @@ public class ProcessorTests
             Commands = [new ActionCommand { Command = ActionCommands.SetFlag, ObjectId = 42 }]
         });
 
-        var output = CaptureOutput(() => Processor.ProcessWords(
+        var output = CaptureOutput(() => new Processor().ProcessWords(
             ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
             includeNoun ? ObjectFinder.GetWord(gameState.GameData.Words, "tree") : null,
             gameState));
@@ -1051,7 +1051,7 @@ public class ProcessorTests
             Commands = [new ActionCommand { Command = ActionCommands.SetFlag, ObjectId = 42 }]
         });
 
-        CaptureOutput(() => Processor.ProcessWords(
+        CaptureOutput(() => new Processor().ProcessWords(
             ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
             ObjectFinder.GetWord(gameState.GameData.Words, "tree"),
             gameState));
@@ -1123,7 +1123,7 @@ public class ProcessorTests
         });
 
         var output = CaptureOutput(() =>
-            Processor.ProcessWords(
+            new Processor().ProcessWords(
                 ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
                 ObjectFinder.GetWord(gameState.GameData.Words, "tree"),
                 gameState));
@@ -1138,7 +1138,7 @@ public class ProcessorTests
         var gameState = SetupTestingGameState();
 
         var output = CaptureOutput(() =>
-            Processor.ProcessWords(
+            new Processor().ProcessWords(
                 ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
                 ObjectFinder.GetWord(gameState.GameData.Words, "tree"),
                 gameState));
@@ -1167,7 +1167,7 @@ public class ProcessorTests
         });
 
         var output = CaptureOutput(() =>
-            Processor.ProcessWords(
+            new Processor().ProcessWords(
                 ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
                 ObjectFinder.GetWord(gameState.GameData.Words, "tree"),
                 gameState));
@@ -1204,7 +1204,7 @@ public class ProcessorTests
         });
 
         var output = CaptureOutput(() =>
-            Processor.ProcessWords(
+            new Processor().ProcessWords(
                 ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
                 ObjectFinder.GetWord(gameState.GameData.Words, "tree"),
                 gameState));
@@ -1232,7 +1232,7 @@ public class ProcessorTests
         });
 
         var output = CaptureOutput(() =>
-            Processor.ProcessWords(
+            new Processor().ProcessWords(
                 ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
                 ObjectFinder.GetWord(gameState.GameData.Words, "tree"),
                 gameState));
@@ -1248,7 +1248,7 @@ public class ProcessorTests
         gameState.PlayerData.CurrentRoomId = 2;
 
         var output = CaptureOutput(() =>
-            Processor.ProcessWords(
+            new Processor().ProcessWords(
                 ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
                 ObjectFinder.GetWord(gameState.GameData.Words, "stump"),
                 gameState));
@@ -1262,7 +1262,7 @@ public class ProcessorTests
     {
         var gameState = SetupTestingGameState();
         var output = CaptureOutput(() =>
-            Processor.ProcessWords(new Word { Name = "unknown" }, null, gameState));
+            new Processor().ProcessWords(new Word { Name = "unknown" }, null, gameState));
 
         Assert.IsFalse(output.Result);
         Assert.AreEqual(string.Empty, output.Text);
@@ -1279,7 +1279,7 @@ public class ProcessorTests
         using (StringWriter sw = new StringWriter())
         {
             Console.SetOut(sw);
-            quit = Processor.ProcessWords(null, null, gameState);
+            quit = new Processor().ProcessWords(null, null, gameState);
             sw.Flush();
 
             actualOutput = CleanConsoleOutput(sw.ToString());
@@ -1338,7 +1338,7 @@ public class ProcessorTests
             action.Conditions.Add(condition);
         gameState.GameData.Actions.Add(action);
 
-        return CaptureOutput(() => Processor.ProcessWords(
+        return CaptureOutput(() => new Processor().ProcessWords(
             ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
             ObjectFinder.GetWord(gameState.GameData.Words, "tree"),
             gameState));

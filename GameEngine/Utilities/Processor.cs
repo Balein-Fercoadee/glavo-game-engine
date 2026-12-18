@@ -2,8 +2,14 @@ using GameEngine.GameData;
 
 namespace GameEngine.Utilities;
 
-internal static class Processor
+/// <summary>
+/// Processes parsed player input (verb/noun pairs) against the game state,
+/// executing built-in commands and database-defined actions.
+/// </summary>
+internal class Processor
 {
+    private readonly IGameOutput _output;
+
     private static readonly IReadOnlyDictionary<string, ActionCommands> BuiltInActions =
         new Dictionary<string, ActionCommands>(StringComparer.OrdinalIgnoreCase)
         {
@@ -17,24 +23,40 @@ internal static class Processor
         };
 
     /// <summary>
+    /// Creates a processor that writes its output to the console.
+    /// </summary>
+    public Processor() : this(new ConsoleGameOutput())
+    {
+    }
+
+    /// <summary>
+    /// Creates a processor that writes its output to the provided output surface.
+    /// </summary>
+    /// <param name="output">The output surface for game messages.</param>
+    public Processor(IGameOutput output)
+    {
+        _output = output ?? throw new ArgumentNullException(nameof(output));
+    }
+
+    /// <summary>
     /// Takes the provided verb and noun and processes the corresponding actions in the game state.
     /// </summary>
     /// <param name="verb">The verb word to process.</param>
     /// <param name="noun">The noun word to process, if any.</param>
     /// <param name="gameState">The current game state.</param>
     /// <returns>True if the game should quit, otherwise false.</returns>
-    public static bool ProcessWords(Word? verb, Word? noun, GameState gameState)
+    public bool ProcessWords(Word? verb, Word? noun, GameState gameState)
     {
         if (verb == null)
         {
-            Console.WriteLine("You don't know how to do that!");
+            _output.WriteLine("You don't know how to do that!");
             return false;
         }
 
         return ProcessActions(verb, noun, gameState);
     }
 
-    private static bool ProcessActions(Word verb, Word? noun, GameState gameState)
+    private bool ProcessActions(Word verb, Word? noun, GameState gameState)
     {
         var gameData = gameState.GameData;
         var player = gameState.PlayerData;
@@ -119,7 +141,7 @@ internal static class Processor
         };
     }
 
-    private static bool ExecuteCommand(ActionCommand command, Word? noun, GameState gameState)
+    private bool ExecuteCommand(ActionCommand command, Word? noun, GameState gameState)
     {
         var gameData = gameState.GameData;
         var player = gameState.PlayerData;
@@ -130,7 +152,7 @@ internal static class Processor
             case ActionCommands.DisplayMessage:
                 var message = ObjectFinder.GetMessage(gameData.Messages, command.ObjectId);
                 if (message != null)
-                    Console.WriteLine(message.Text);
+                    _output.WriteLine(message.Text);
                 break;
             case ActionCommands.PutItemInRoom:
                 if (!currentRoom.ContainedItemIds.Contains(command.ObjectId))
@@ -153,7 +175,7 @@ internal static class Processor
                 ProcessGo(noun, gameData, player);
                 break;
             case ActionCommands.ProcessHelp:
-                Console.WriteLine(MessageFormatter.Help());
+                _output.WriteLine(MessageFormatter.Help());
                 break;
             case ActionCommands.ProcessLook:
                 ProcessLook(noun, gameData, player);
@@ -164,7 +186,7 @@ internal static class Processor
                 ProcessTake(noun, gameData, player);
                 break;
             case ActionCommands.ProcessQuit:
-                Console.Write("Such a quiter. BOOOOOOOO!\n");
+                _output.Write("Such a quiter. BOOOOOOOO!\n");
                 ProcessScore(gameData);
                 return true;
             case ActionCommands.GetItem:
@@ -204,13 +226,13 @@ internal static class Processor
             case ActionCommands.DisplayScore:
                 return ProcessScore(gameData);
             case ActionCommands.DisplayInventory:
-                Console.WriteLine(MessageFormatter.Inventory(player, gameData));
+                _output.WriteLine(MessageFormatter.Inventory(player, gameData));
                 break;
             case ActionCommands.DecrementCounter:
                 player.Counter--;
                 break;
             case ActionCommands.DisplayCounter:
-                Console.WriteLine(player.Counter);
+                _output.WriteLine(player.Counter.ToString());
                 break;
             case ActionCommands.SetCounter:
                 player.Counter = command.ObjectId;
@@ -272,13 +294,13 @@ internal static class Processor
                 Thread.Sleep(TimeSpan.FromSeconds(1));
                 break;
             case ActionCommands.SayNoun:
-                Console.Write(noun?.Name);
+                _output.Write(noun?.Name);
                 break;
             case ActionCommands.SayNounAndNewLine:
-                Console.WriteLine(noun?.Name);
+                _output.WriteLine(noun?.Name);
                 break;
             case ActionCommands.NewLine:
-                Console.WriteLine();
+                _output.WriteLine();
                 break;
             case ActionCommands.Finish:
                 return true;
@@ -317,11 +339,11 @@ internal static class Processor
         MoveItemToRoom(secondItemId, firstLocation, gameData, player);
     }
 
-    private static void ProcessDrop(Word? noun, GameDatabase gameData, Player player)
+    private void ProcessDrop(Word? noun, GameDatabase gameData, Player player)
     {
         if (noun == null)
         {
-            Console.WriteLine("Drop what??");
+            _output.WriteLine("Drop what??");
         }
         else
         {
@@ -334,7 +356,7 @@ internal static class Processor
                     {
                         currentRoom.ContainedItemIds.Add(itemId);
                         player.ItemInventory.Remove(itemId);
-                        Console.WriteLine("You dropped all carried items into the room!");
+                        _output.WriteLine("You dropped all carried items into the room!");
                     }
                     break;
                 default:
@@ -344,18 +366,18 @@ internal static class Processor
                     {
                         currentRoom.ContainedItemIds.Add(carriedItem.Id);
                         player.ItemInventory.Remove(carriedItem.Id);
-                        Console.WriteLine($"You dropped: {carriedItem.Name}");
+                        _output.WriteLine($"You dropped: {carriedItem.Name}");
                     }
                     else
                     {
-                        Console.Write("You're not carrying that item!\n");
+                        _output.Write("You're not carrying that item!\n");
                     }
                     break;
             }
         }
     }
 
-    private static void ProcessGo(Word? noun, GameDatabase gameData, Player player)
+    private void ProcessGo(Word? noun, GameDatabase gameData, Player player)
     {
         if (noun != null)
         {
@@ -385,30 +407,30 @@ internal static class Processor
 
             if (roomId != Constants.ROOM_ID_UNSET)
             {
-                Console.Write(MessageFormatter.Look(roomId, gameData, player) + "\n");
+                _output.Write(MessageFormatter.Look(roomId, gameData, player) + "\n");
                 player.CurrentRoomId = roomId;
             }
             else
             {
-                Console.Write("You can't go in that direction!!\n");
+                _output.Write("You can't go in that direction!!\n");
             }
         }
         else
         {
-            Console.Write("Go where??\n");
+            _output.Write("Go where??\n");
         }
     }
 
-    private static void ProcessLook(Word? noun, GameDatabase gameData, Player player)
+    private void ProcessLook(Word? noun, GameDatabase gameData, Player player)
     {
         if (noun == null) // look with no noun means to look at the room.
-            Console.Write(MessageFormatter.Look(player.CurrentRoomId, gameData, player, true) + "\n");
+            _output.Write(MessageFormatter.Look(player.CurrentRoomId, gameData, player, true) + "\n");
         else
         {
             switch (noun.Name)
             {
                 case "inventory":
-                    Console.Write(MessageFormatter.Inventory(player, gameData) + "\n");
+                    _output.Write(MessageFormatter.Inventory(player, gameData) + "\n");
                     break;
                 default:
                     // assume that we're looking at an item either in inventory or in the room
@@ -424,11 +446,11 @@ internal static class Processor
 
                     if (lookedItem != null)
                     {
-                        Console.Write($"{lookedItem.Name}: {lookedItem.Description}\n");
+                        _output.Write($"{lookedItem.Name}: {lookedItem.Description}\n");
                     }
                     else
                     {
-                        Console.Write("You don't see that here!\n");
+                        _output.Write("You don't see that here!\n");
                     }
 
                     break;
@@ -436,7 +458,7 @@ internal static class Processor
         }
     }
 
-    private static bool ProcessScore(GameDatabase gameData)
+    private bool ProcessScore(GameDatabase gameData)
     {
         bool quitGame = false;
         Room treasureRoom = ObjectFinder.GetRoom(gameData.Rooms, gameData.TreasureRoomId);
@@ -445,27 +467,27 @@ internal static class Processor
 
         if (countTreasures == 0)
         {
-            Console.Write("This game has no treasures to score.\n");
+            _output.Write("This game has no treasures to score.\n");
             return false;
         }
 
         float percentComplete = (float)storedTreasures / countTreasures;
-        Console.Write($"You have stored {storedTreasures} out of {countTreasures} treasures in the treasure room.\nYou have a score of {percentComplete * 100:F0} %.\n");
+        _output.Write($"You have stored {storedTreasures} out of {countTreasures} treasures in the treasure room.\nYou have a score of {percentComplete * 100:F0} %.\n");
         if (percentComplete == 1f)
         {
-            Console.Write("CONGRATULATIONS!!! YOU WIN!!!\n\n");
+            _output.Write("CONGRATULATIONS!!! YOU WIN!!!\n\n");
             quitGame = true;
         }
 
         return quitGame;
     }
 
-    private static void ProcessTake(Word? noun, GameDatabase gameData, Player player)
+    private void ProcessTake(Word? noun, GameDatabase gameData, Player player)
     {
         if (noun == null)
         {
             // Need a noun to pick up
-            Console.WriteLine("Take what??");
+            _output.WriteLine("Take what??");
         }
         else
         {
@@ -481,7 +503,7 @@ internal static class Processor
                         player.ItemInventory.Add(item.Id);
                         currentRoom.ContainedItemIds.Remove(item.Id);
                     }
-                    Console.WriteLine("You picked all the items from the room!");
+                    _output.WriteLine("You picked all the items from the room!");
                     break;
                 default:
                     var takenItem = ObjectFinder.GetItem(itemsInRoom, noun.Name);
@@ -491,16 +513,16 @@ internal static class Processor
                         {
                             player.ItemInventory.Add(takenItem.Id);
                             currentRoom.ContainedItemIds.Remove(takenItem.Id);
-                            Console.WriteLine($"You picked up: {takenItem.Name}");
+                            _output.WriteLine($"You picked up: {takenItem.Name}");
                         }
                         else
                         {
-                            Console.WriteLine("You can't take that!");
+                            _output.WriteLine("You can't take that!");
                         }
                     }
                     else
                     {
-                        Console.WriteLine("You don't see that here!");
+                        _output.WriteLine("You don't see that here!");
                     }
                     break;
             }
