@@ -45,7 +45,7 @@ public class Engine
         }
 
         // Show the engine intro text.
-        _output.WriteLine(Constants.LOADING_TEXT);
+        _output.WriteLine(Constants.GetLoadingText());
 
         var setupReturn = EngineSetup.StartSetup(args);
 
