@@ -38,8 +38,9 @@ class Program()
         });
 
 
-        var version = typeof(Engine).Assembly.GetName().Version;
-        Console.WriteLine($"Glavo Game Engine {version?.ToString(3) ?? "unknown"}");
+        var consoleVersion = typeof(Program).Assembly.GetName().Version;
+        var engineVersion = typeof(Engine).Assembly.GetName().Version;
+        Console.WriteLine($"Glavo Game Engine Console {consoleVersion?.ToString(3) ?? "unknown"}, Engine {engineVersion?.ToString(3) ?? "unknown"}");
 
         return rootCommand.Parse(args).Invoke();
     }
