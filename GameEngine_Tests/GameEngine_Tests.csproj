@@ -29,6 +29,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="..\ConsoleUI\sample_game\sample_game.gge" Link="sample_game\sample_game.gge" CopyToOutputDirectory="PreserveNewest" />
     <None Update="test_data\fake_game.gge">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

@@ -22,6 +22,116 @@
           "ObjectId": 2
         }
       ]
+    },
+    {
+      "Id": 3,
+      "Description": "The tree must be nearby to shake it.",
+      "TriggerNounId": 18,
+      "TriggerVerbId": 21,
+      "Commands": [{ "Command": 1, "ObjectId": 2 }],
+      "Conditions": [{ "Condition": 5, "ObjectId": 2 }]
+    },
+    {
+      "Id": 4,
+      "Description": "The feather has already been shaken loose.",
+      "TriggerNounId": 18,
+      "TriggerVerbId": 21,
+      "Commands": [{ "Command": 1, "ObjectId": 3 }],
+      "Conditions": [
+        { "Condition": 2, "ObjectId": 2 },
+        { "Condition": 8, "ObjectId": 1 }
+      ]
+    },
+    {
+      "Id": 5,
+      "Description": "The feather must be in the tree to shake it loose.",
+      "TriggerNounId": 18,
+      "TriggerVerbId": 21,
+      "Commands": [{ "Command": 1, "ObjectId": 4 }],
+      "Conditions": [
+        { "Condition": 2, "ObjectId": 2 },
+        { "Condition": 9, "ObjectId": 1 },
+        { "Condition": 18, "ObjectId": 4 }
+      ]
+    },
+    {
+      "Id": 1,
+      "Description": "Shake the tree once to dislodge the feather.",
+      "TriggerNounId": 18,
+      "TriggerVerbId": 21,
+      "Commands": [
+        { "Command": 62, "ObjectId": 4, "Parameter2": 2 },
+        { "Command": 58, "ObjectId": 1 },
+        { "Command": 82, "ObjectId": 1 },
+        { "Command": 1, "ObjectId": 0 }
+      ],
+      "Conditions": [
+        { "Condition": 2, "ObjectId": 2 },
+        { "Condition": 9, "ObjectId": 1 },
+        { "Condition": 17, "ObjectId": 4 }
+      ]
+    },
+    {
+      "Id": 6,
+      "Description": "The player must carry the feather to offer it.",
+      "TriggerNounId": 22,
+      "TriggerVerbId": 23,
+      "Commands": [{ "Command": 1, "ObjectId": 5 }],
+      "Conditions": [{ "Condition": 6, "ObjectId": 4 }]
+    },
+    {
+      "Id": 7,
+      "Description": "The feather must be offered in the treasure room.",
+      "TriggerNounId": 22,
+      "TriggerVerbId": 23,
+      "Commands": [{ "Command": 1, "ObjectId": 6 }],
+      "Conditions": [
+        { "Condition": 1, "ObjectId": 4 },
+        { "Condition": 7, "ObjectId": 1 }
+      ]
+    },
+    {
+      "Id": 8,
+      "Description": "The feather must first be shaken loose.",
+      "TriggerNounId": 22,
+      "TriggerVerbId": 23,
+      "Commands": [{ "Command": 1, "ObjectId": 7 }],
+      "Conditions": [
+        { "Condition": 1, "ObjectId": 4 },
+        { "Condition": 4, "ObjectId": 1 },
+        { "Condition": 9, "ObjectId": 1 }
+      ]
+    },
+    {
+      "Id": 9,
+      "Description": "The feather offering is not ready without a shake.",
+      "TriggerNounId": 22,
+      "TriggerVerbId": 23,
+      "Commands": [{ "Command": 1, "ObjectId": 7 }],
+      "Conditions": [
+        { "Condition": 1, "ObjectId": 4 },
+        { "Condition": 4, "ObjectId": 1 },
+        { "Condition": 8, "ObjectId": 1 },
+        { "Condition": 15, "ObjectId": 0 }
+      ]
+    },
+    {
+      "Id": 2,
+      "Description": "Offer the feather in the treasure room after shaking it loose.",
+      "TriggerNounId": 22,
+      "TriggerVerbId": 23,
+      "Commands": [
+        { "Command": 53, "ObjectId": 4 },
+        { "Command": 60, "ObjectId": 1 },
+        { "Command": 77, "ObjectId": -1 },
+        { "Command": 1, "ObjectId": 1 }
+      ],
+      "Conditions": [
+        { "Condition": 1, "ObjectId": 4 },
+        { "Condition": 4, "ObjectId": 1 },
+        { "Condition": 8, "ObjectId": 1 },
+        { "Condition": 16, "ObjectId": 0 }
+      ]
     }
   ],
   "Items": [
@@ -48,7 +158,7 @@
       "Id": 2,
       "OriginalRoomId": 2,
       "IsTreasure": false,
-      "Description": "A larger than average alder tree. It looks climbable.",
+      "Description": "A larger than average alder tree. It looks climbable, and you could shake its branches.",
       "Name": "tall alder tree",
       "ShortName": "tree"
     },
@@ -60,9 +170,27 @@
       "Description": "A seemingly magical message that reads:\nYOU HAVE FOUND THE TREASURE ROOM!",
       "Name": "glowing message",
       "ShortName": "message"
+    },
+    {
+      "CanTake": true,
+      "Id": 4,
+      "OriginalRoomId": 3,
+      "IsTreasure": false,
+      "Description": "A soft feather. Shake it loose from the tree before offering it in the treasure room.",
+      "Name": "soft feather",
+      "ShortName": "feather"
     }
   ],
-  "Messages": [],
+  "Messages": [
+    { "Id": 0, "Text": "A soft feather falls from the tree." },
+    { "Id": 1, "Text": "You offer the feather in the treasure room." },
+    { "Id": 2, "Text": "The tree is not here." },
+    { "Id": 3, "Text": "You have already shaken the feather loose." },
+    { "Id": 4, "Text": "There is no feather in the tree to shake loose." },
+    { "Id": 5, "Text": "You need to carry the feather first." },
+    { "Id": 6, "Text": "The feather belongs in the treasure room." },
+    { "Id": 7, "Text": "First shake the feather loose from the tree." }
+  ],
   "Rooms": [
     {
       "Id": 0,
@@ -109,7 +237,8 @@
     {
       "Id": 3,
       "ContainedItemIds": [
-        1
+        1,
+        4
       ],
       "Description": "The top of an alder tree. You can see a clearing with a cave to the east.",
       "ExitIdDown": 2,
@@ -290,6 +419,24 @@
       "Aliases": [],
       "Name": "message",
       "WordType": 1
+    },
+    {
+      "Id": 21,
+      "Aliases": [],
+      "Name": "shake",
+      "WordType": 2
+    },
+    {
+      "Id": 22,
+      "Aliases": [],
+      "Name": "feather",
+      "WordType": 1
+    },
+    {
+      "Id": 23,
+      "Aliases": [],
+      "Name": "offer",
+      "WordType": 2
     }
   ]
 }
