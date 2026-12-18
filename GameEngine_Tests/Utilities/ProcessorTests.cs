@@ -19,14 +19,9 @@ public class ProcessorTests
 
         string expectedOutput = "You dropped: small ruby";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, noun, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, noun, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -44,14 +39,9 @@ public class ProcessorTests
 
         string expectedOutput = "You dropped all carried items into the room!";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, noun, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, noun, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -67,14 +57,9 @@ public class ProcessorTests
 
         string expectedOutput = "";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, noun, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, noun, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -91,14 +76,9 @@ public class ProcessorTests
 
         string expectedOutput = "You're not carrying that item!";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, noun, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, noun, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -113,14 +93,9 @@ public class ProcessorTests
 
         string expectedOutput = "Drop what??";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, null, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, null, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -137,14 +112,9 @@ public class ProcessorTests
         bool quit = false;
         string expectedOutput = "Go where??";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, null, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, null, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);        
@@ -164,14 +134,9 @@ public class ProcessorTests
         bool quit = false;
         string expectedOutput = "You can't go in that direction!!";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, noun, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, noun, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);        
@@ -245,14 +210,9 @@ public class ProcessorTests
         bool quit = false;
         string expectedOutput = MessageFormatter.Help();
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, null, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, null, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -269,14 +229,9 @@ public class ProcessorTests
         "This is the first room. It's very interesting.\n" +
         "Also visible: smooth rock\nAvailable exits: (N)orth";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, null, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, null, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -292,14 +247,9 @@ public class ProcessorTests
 
         string expectedOutput = "You're not carrying anything!";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, noun, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, noun, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -318,14 +268,9 @@ public class ProcessorTests
 
         string expectedOutput = "smooth rock, *small ruby*";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, noun, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, noun, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -343,14 +288,9 @@ public class ProcessorTests
 
         string expectedOutput = "small ruby: A brilliant, red, precious stone.";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, noun, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, noun, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -366,14 +306,9 @@ public class ProcessorTests
 
         string expectedOutput = "smooth rock: A very smooth rock.";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, noun, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, noun, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -389,14 +324,9 @@ public class ProcessorTests
 
         string expectedOutput = "You don't see that here!";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, noun, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, noun, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -412,14 +342,9 @@ public class ProcessorTests
         string expectedOutput = "Such a quiter. BOOOOOOOO!\n" +
         "You have stored 0 out of 1 treasures in the treasure room.\nYou have a score of 0 %.";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, null, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, null, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsTrue(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -438,14 +363,9 @@ public class ProcessorTests
         expectedOutput += "CONGRATULATIONS!!! YOU WIN!!!\n";
 
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, null, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, null, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsTrue(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -460,14 +380,9 @@ public class ProcessorTests
 
         string expectedOutput = "You have stored 0 out of 1 treasures in the treasure room.\nYou have a score of 0 %.";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, null, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, null, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -487,14 +402,9 @@ public class ProcessorTests
 
         string expectedOutput = "You have stored 1 out of 2 treasures in the treasure room.\nYou have a score of 50 %.";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, null, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, null, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -511,14 +421,9 @@ public class ProcessorTests
 
         string expectedOutput = "This game has no treasures to score.";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, null, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, null, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -534,14 +439,9 @@ public class ProcessorTests
 
         string expectedOutput = "You picked up: smooth rock";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, noun, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, noun, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -557,14 +457,9 @@ public class ProcessorTests
 
         string expectedOutput = "You picked all the items from the room!";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, noun, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, noun, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -580,14 +475,9 @@ public class ProcessorTests
 
         string expectedOutput = "You don't see that here!";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, noun, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, noun, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -605,14 +495,9 @@ public class ProcessorTests
 
         string expectedOutput = "You can't take that!";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, noun, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, noun, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -627,14 +512,9 @@ public class ProcessorTests
 
         string expectedOutput = "Take what??";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(verb, null, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(verb, null, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);
@@ -1266,14 +1146,9 @@ public class ProcessorTests
         // For some reason the actual output appends a carrage return and line feed.
         string expectedOutput = "You don't know how to do that!";
         string actualOutput;
-        using (StringWriter sw = new StringWriter())
-        {
-            Console.SetOut(sw);
-            quit = new Processor().ProcessWords(null, null, gameState);
-            sw.Flush();
-
-            actualOutput = CleanConsoleOutput(sw.ToString());
-        }
+        var output = new RecordingGameOutput();
+        quit = new Processor(output).ProcessWords(null, null, gameState);
+        actualOutput = CleanConsoleOutput(output.Text);
 
         Assert.IsFalse(quit);
         Assert.AreEqual(expectedOutput, actualOutput);

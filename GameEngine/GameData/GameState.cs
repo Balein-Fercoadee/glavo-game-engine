@@ -17,7 +17,7 @@ internal class GameState
         PlayerData = new Player();
     }
 
-    public void Load(string saveDirectory, string databaseFileName, bool debug = false)
+    public void Load(string saveDirectory, string databaseFileName, bool debug = false, IGameOutput? output = null)
     {
         string fileFullPath = Path.Join(saveDirectory, databaseFileName);
         string gameStateJson = File.ReadAllText(fileFullPath);
@@ -30,11 +30,12 @@ internal class GameState
 
         if (debug)
         {
-            Console.WriteLine();
-            Console.WriteLine($"Game State Loaded: {loadedState.GameData.Name}");
-            Console.WriteLine($"  Player Room: {loadedState.PlayerData.CurrentRoomId}");
-            Console.WriteLine($"  Inventory Count: {loadedState.PlayerData.ItemInventory.Count}");
-            Console.WriteLine($"  Visited Rooms: {loadedState.PlayerData.VisitedRoomIds.Count}");
+            output ??= new ConsoleGameOutput();
+            output.WriteLine();
+            output.WriteLine($"Game State Loaded: {loadedState.GameData.Name}");
+            output.WriteLine($"  Player Room: {loadedState.PlayerData.CurrentRoomId}");
+            output.WriteLine($"  Inventory Count: {loadedState.PlayerData.ItemInventory.Count}");
+            output.WriteLine($"  Visited Rooms: {loadedState.PlayerData.VisitedRoomIds.Count}");
         }
 
         GameData = loadedState.GameData ?? new GameDatabase();

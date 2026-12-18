@@ -37,23 +37,14 @@ public class GameStateTests
         GameState savedState = CreateSavedState();
         using TemporarySaveFile saveFile = new(JsonSerializer.Serialize(savedState));
         GameState gameState = new();
-        TextWriter originalOutput = Console.Out;
-        using StringWriter output = new();
+        var output = new RecordingGameOutput();
 
-        try
-        {
-            Console.SetOut(output);
-            gameState.Load(saveFile.DirectoryPath, saveFile.FileName, debug: true);
-        }
-        finally
-        {
-            Console.SetOut(originalOutput);
-        }
+        gameState.Load(saveFile.DirectoryPath, saveFile.FileName, debug: true, output: output);
 
-        StringAssert.Contains(output.ToString(), "Game State Loaded: Saved game");
-        StringAssert.Contains(output.ToString(), "Player Room: 12");
-        StringAssert.Contains(output.ToString(), "Inventory Count: 2");
-        StringAssert.Contains(output.ToString(), "Visited Rooms: 2");
+        StringAssert.Contains(output.Text, "Game State Loaded: Saved game");
+        StringAssert.Contains(output.Text, "Player Room: 12");
+        StringAssert.Contains(output.Text, "Inventory Count: 2");
+        StringAssert.Contains(output.Text, "Visited Rooms: 2");
     }
 
     [TestMethod]
