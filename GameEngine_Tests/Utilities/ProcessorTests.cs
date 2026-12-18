@@ -211,8 +211,7 @@ public class ProcessorTests
                 break;
         }
 
-        var output = CaptureOutput(() =>
-            new Processor().ProcessWords(
+        var output = CaptureOutput(output => new Processor(output).ProcessWords(
                 ObjectFinder.GetWord(gameState.GameData.Words, "go"),
                 ObjectFinder.GetWord(gameState.GameData.Words, direction),
                 gameState));
@@ -226,8 +225,7 @@ public class ProcessorTests
     public void GoUnknownDirection()
     {
         var gameState = SetupTestingGameState();
-        var output = CaptureOutput(() =>
-            new Processor().ProcessWords(
+        var output = CaptureOutput(output => new Processor(output).ProcessWords(
                 ObjectFinder.GetWord(gameState.GameData.Words, "go"),
                 new Word { Name = "northeast" },
                 gameState));
@@ -654,8 +652,7 @@ public class ProcessorTests
             ObjectId = 1
         });
 
-        var output = CaptureOutput(() =>
-            new Processor().ProcessWords(
+        var output = CaptureOutput(output => new Processor(output).ProcessWords(
                 ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
                 ObjectFinder.GetWord(gameState.GameData.Words, "tree"),
                 gameState));
@@ -1019,7 +1016,7 @@ public class ProcessorTests
             Commands = [new ActionCommand { Command = ActionCommands.SetFlag, ObjectId = 42 }]
         });
 
-        var output = CaptureOutput(() => new Processor().ProcessWords(
+        var output = CaptureOutput(output => new Processor(output).ProcessWords(
             ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
             includeNoun ? ObjectFinder.GetWord(gameState.GameData.Words, "tree") : null,
             gameState));
@@ -1051,7 +1048,7 @@ public class ProcessorTests
             Commands = [new ActionCommand { Command = ActionCommands.SetFlag, ObjectId = 42 }]
         });
 
-        CaptureOutput(() => new Processor().ProcessWords(
+        CaptureOutput(output => new Processor(output).ProcessWords(
             ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
             ObjectFinder.GetWord(gameState.GameData.Words, "tree"),
             gameState));
@@ -1122,8 +1119,7 @@ public class ProcessorTests
             ObjectId = 1
         });
 
-        var output = CaptureOutput(() =>
-            new Processor().ProcessWords(
+        var output = CaptureOutput(output => new Processor(output).ProcessWords(
                 ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
                 ObjectFinder.GetWord(gameState.GameData.Words, "tree"),
                 gameState));
@@ -1137,8 +1133,7 @@ public class ProcessorTests
     {
         var gameState = SetupTestingGameState();
 
-        var output = CaptureOutput(() =>
-            new Processor().ProcessWords(
+        var output = CaptureOutput(output => new Processor(output).ProcessWords(
                 ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
                 ObjectFinder.GetWord(gameState.GameData.Words, "tree"),
                 gameState));
@@ -1166,8 +1161,7 @@ public class ProcessorTests
             ]
         });
 
-        var output = CaptureOutput(() =>
-            new Processor().ProcessWords(
+        var output = CaptureOutput(output => new Processor(output).ProcessWords(
                 ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
                 ObjectFinder.GetWord(gameState.GameData.Words, "tree"),
                 gameState));
@@ -1203,8 +1197,7 @@ public class ProcessorTests
             ]
         });
 
-        var output = CaptureOutput(() =>
-            new Processor().ProcessWords(
+        var output = CaptureOutput(output => new Processor(output).ProcessWords(
                 ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
                 ObjectFinder.GetWord(gameState.GameData.Words, "tree"),
                 gameState));
@@ -1231,8 +1224,7 @@ public class ProcessorTests
             ]
         });
 
-        var output = CaptureOutput(() =>
-            new Processor().ProcessWords(
+        var output = CaptureOutput(output => new Processor(output).ProcessWords(
                 ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
                 ObjectFinder.GetWord(gameState.GameData.Words, "tree"),
                 gameState));
@@ -1247,8 +1239,7 @@ public class ProcessorTests
         var gameState = SetupTestingGameState();
         gameState.PlayerData.CurrentRoomId = 2;
 
-        var output = CaptureOutput(() =>
-            new Processor().ProcessWords(
+        var output = CaptureOutput(output => new Processor(output).ProcessWords(
                 ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
                 ObjectFinder.GetWord(gameState.GameData.Words, "stump"),
                 gameState));
@@ -1261,8 +1252,7 @@ public class ProcessorTests
     public void UnknownVerbWithNounProducesNoOutput()
     {
         var gameState = SetupTestingGameState();
-        var output = CaptureOutput(() =>
-            new Processor().ProcessWords(new Word { Name = "unknown" }, null, gameState));
+        var output = CaptureOutput(output => new Processor(output).ProcessWords(new Word { Name = "unknown" }, null, gameState));
 
         Assert.IsFalse(output.Result);
         Assert.AreEqual(string.Empty, output.Text);
@@ -1310,21 +1300,11 @@ public class ProcessorTests
     }
 
     [ExcludeFromCodeCoverage]
-    private static (bool Result, string Text) CaptureOutput(Func<bool> action)
+    private static (bool Result, string Text) CaptureOutput(Func<RecordingGameOutput, bool> action)
     {
-        TextWriter originalOutput = Console.Out;
-        using StringWriter writer = new();
-        try
-        {
-            Console.SetOut(writer);
-            bool result = action();
-            writer.Flush();
-            return (result, writer.ToString());
-        }
-        finally
-        {
-            Console.SetOut(originalOutput);
-        }
+        RecordingGameOutput output = new();
+        bool result = action(output);
+        return (result, output.Text);
     }
 
     private static (bool Result, string Text) RunTestAction(
@@ -1338,7 +1318,7 @@ public class ProcessorTests
             action.Conditions.Add(condition);
         gameState.GameData.Actions.Add(action);
 
-        return CaptureOutput(() => new Processor().ProcessWords(
+        return CaptureOutput(output => new Processor(output).ProcessWords(
             ObjectFinder.GetWord(gameState.GameData.Words, "chop"),
             ObjectFinder.GetWord(gameState.GameData.Words, "tree"),
             gameState));
