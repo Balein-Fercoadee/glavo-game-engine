@@ -2,7 +2,7 @@ using System;
 
 namespace GameEngine;
 
-internal static class Constants
+public static class Constants
 {
  
     public const string INPUT_PROMPT = "What will you do?> ";
@@ -27,6 +27,21 @@ internal static class Constants
     /// The default value for an unset <c>Room.Id</c>.
     /// </summary>
     public const int ROOM_ID_UNSET = -1;
+
+    /// <summary>
+    /// The <c>Item.Id</c> of the lamp that keeps darkness at bay.
+    /// </summary>
+    public const int LAMP_ITEM_ID = 9;
+
+    /// <summary>
+    /// The flag id used to mark the player as being in darkness.
+    /// </summary>
+    public const int DARKNESS_FLAG_ID = 15;
+
+    /// <summary>
+    /// The flag id used to mark the lamp as out of fuel (used by the RefillLight command).
+    /// </summary>
+    public const int LAMP_OUT_OF_FUEL_FLAG_ID = 16;
 
     public const string SETUP_ERROR_HEADER_TEXT = "Error while loading...";
 

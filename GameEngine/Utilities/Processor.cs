@@ -192,10 +192,10 @@ internal static class Processor
                 player.Flags.Remove(0);
                 break;
             case ActionCommands.SetDarkness:
-                player.Flags.Add(15);
+                player.Flags.Add(Constants.DARKNESS_FLAG_ID);
                 break;
             case ActionCommands.ClearDarkness:
-                player.Flags.Remove(15);
+                player.Flags.Remove(Constants.DARKNESS_FLAG_ID);
                 break;
             case ActionCommands.DisplayRoom:
             case ActionCommands.DisplayRoomAlternate:
@@ -222,7 +222,7 @@ internal static class Processor
                 player.Counter -= command.ObjectId;
                 break;
             case ActionCommands.Die:
-                player.Flags.Remove(15);
+                player.Flags.Remove(Constants.DARKNESS_FLAG_ID);
                 ProcessLook(null, gameData, player);
                 return true;
             case ActionCommands.MoveItemToRoom:
@@ -258,9 +258,9 @@ internal static class Processor
                 }
                 break;
             case ActionCommands.RefillLight:
-                player.Flags.Remove(16);
-                if (gameData.Items.Any(item => item.Id == 9) && !player.ItemInventory.Contains(9))
-                    player.ItemInventory.Add(9);
+                player.Flags.Remove(Constants.LAMP_OUT_OF_FUEL_FLAG_ID);
+                if (gameData.Items.Any(item => item.Id == Constants.LAMP_ITEM_ID) && !player.ItemInventory.Contains(Constants.LAMP_ITEM_ID))
+                    player.ItemInventory.Add(Constants.LAMP_ITEM_ID);
                 break;
             case ActionCommands.ClearScreen:
                 break;
@@ -442,9 +442,16 @@ internal static class Processor
         Room treasureRoom = ObjectFinder.GetRoom(gameData.Rooms, gameData.TreasureRoomId);
         int countTreasures = gameData.Items.Where(i => i.IsTreasure).Count();
         int storedTreasures = ObjectFinder.GetItems(gameData.Items, treasureRoom.ContainedItemIds).Count(i => i.IsTreasure);
-        float percentComplete = storedTreasures / countTreasures;
+
+        if (countTreasures == 0)
+        {
+            Console.Write("This game has no treasures to score.\n");
+            return false;
+        }
+
+        float percentComplete = (float)storedTreasures / countTreasures;
         Console.Write($"You have stored {storedTreasures} out of {countTreasures} treasures in the treasure room.\nYou have a score of {percentComplete * 100:F0} %.\n");
-        if (percentComplete == 1)
+        if (percentComplete == 1f)
         {
             Console.Write("CONGRATULATIONS!!! YOU WIN!!!\n\n");
             quitGame = true;

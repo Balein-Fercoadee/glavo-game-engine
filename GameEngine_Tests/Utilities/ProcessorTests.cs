@@ -476,6 +476,57 @@ public class ProcessorTests
     }
 
     [TestMethod]
+    public void ScorePartialProgressReportsFractionalPercent()
+    {
+        var gameState = SetupTestingGameState();
+        // Add a second treasure so that storing one yields 50%, not 0% or 100%.
+        var extraTreasure = new Item { Id = 100, Name = "extra treasure", ShortName = "treasure", IsTreasure = true };
+        gameState.GameData.Items.Add(extraTreasure);
+        var treasureRoom = ObjectFinder.GetRoom(gameState.GameData.Rooms, gameState.GameData.TreasureRoomId);
+        treasureRoom.ContainedItemIds.Add(2);
+        var verb = ObjectFinder.GetWord(gameState.GameData.Words, "score");
+        bool quit;
+
+        string expectedOutput = "You have stored 1 out of 2 treasures in the treasure room.\nYou have a score of 50 %.";
+        string actualOutput;
+        using (StringWriter sw = new StringWriter())
+        {
+            Console.SetOut(sw);
+            quit = Processor.ProcessWords(verb, null, gameState);
+            sw.Flush();
+
+            actualOutput = CleanConsoleOutput(sw.ToString());
+        }
+
+        Assert.IsFalse(quit);
+        Assert.AreEqual(expectedOutput, actualOutput);
+    }
+
+    [TestMethod]
+    public void ScoreGameWithoutTreasuresDoesNotDivideByZero()
+    {
+        var gameState = SetupTestingGameState();
+        foreach (var item in gameState.GameData.Items.Where(i => i.IsTreasure).ToList())
+            gameState.GameData.Items.Remove(item);
+        var verb = ObjectFinder.GetWord(gameState.GameData.Words, "score");
+        bool quit;
+
+        string expectedOutput = "This game has no treasures to score.";
+        string actualOutput;
+        using (StringWriter sw = new StringWriter())
+        {
+            Console.SetOut(sw);
+            quit = Processor.ProcessWords(verb, null, gameState);
+            sw.Flush();
+
+            actualOutput = CleanConsoleOutput(sw.ToString());
+        }
+
+        Assert.IsFalse(quit);
+        Assert.AreEqual(expectedOutput, actualOutput);
+    }
+
+    [TestMethod]
     public void Take()
     {
         var gameState = SetupTestingGameState();
@@ -897,18 +948,18 @@ public class ProcessorTests
             new ActionCommand { Command = ActionCommands.SetDarkness }
         ]);
         Assert.IsTrue(gameState.PlayerData.Flags.Contains(0));
-        Assert.IsTrue(gameState.PlayerData.Flags.Contains(15));
+        Assert.IsTrue(gameState.PlayerData.Flags.Contains(GameEngine.Constants.DARKNESS_FLAG_ID));
 
         RunTestAction(gameState,
         [
             new ActionCommand { Command = ActionCommands.ClearFlagZero },
             new ActionCommand { Command = ActionCommands.ClearDarkness },
             new ActionCommand { Command = ActionCommands.SetFlag, ObjectId = 42 }
-        ], new ActionCondition { Condition = ActionConditions.FlagIsSet, ObjectId = 15 });
+        ], new ActionCondition { Condition = ActionConditions.FlagIsSet, ObjectId = GameEngine.Constants.DARKNESS_FLAG_ID });
 
         Assert.IsTrue(gameState.PlayerData.Flags.Contains(42));
         Assert.IsFalse(gameState.PlayerData.Flags.Contains(0));
-        Assert.IsFalse(gameState.PlayerData.Flags.Contains(15));
+        Assert.IsFalse(gameState.PlayerData.Flags.Contains(GameEngine.Constants.DARKNESS_FLAG_ID));
     }
 
     [TestMethod]
