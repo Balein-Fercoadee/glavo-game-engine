@@ -89,6 +89,12 @@ internal static class MessageFormatter
     /// <returns></returns>
     public static string Look(int currentRoomId, GameDatabase gameDb, Player player, bool overrideToFullDescription = false)
     {
+        // Check for darkness first - if player is in darkness without light, show limited info
+        if (player.Flags.Contains(Constants.DARKNESS_FLAG_ID))
+        {
+            return "It is pitch black. You cannot see anything.";
+        }
+
         Room currentRoom = ObjectFinder.GetRoom(gameDb.Rooms, currentRoomId);
         List<string> itemsInRoom = ObjectFinder.GetItems(gameDb.Items, currentRoom.ContainedItemIds).Select(i => i.IsTreasure ? $"*{i.Name}*" : i.Name).ToList();
         List<string> exitsFromRoom = currentRoom.AvailableExits();

@@ -713,8 +713,8 @@
       "Commands": [
         {
           "Command": 75,
-          "ObjectId": 11,
-          "Parameter2": 18
+          "ObjectId": 18,
+          "Parameter2": 11
         },
         {
           "Command": 1,
@@ -993,7 +993,7 @@
           "ObjectId": 9
         },
         {
-          "Condition": 9,
+          "Condition": 8,
           "ObjectId": 15
         }
       ]
