@@ -17,4 +17,14 @@ public interface IGameOutput
     /// Writes text followed by a newline.
     /// </summary>
     void WriteLine(string? text = null);
+
+    /// <summary>
+    /// Writes text in the specified color without a trailing newline.
+    /// </summary>
+    void Write(string? text, ConsoleColor color);
+
+    /// <summary>
+    /// Writes text in the specified color followed by a newline.
+    /// </summary>
+    void WriteLine(string? text, ConsoleColor color);
 }

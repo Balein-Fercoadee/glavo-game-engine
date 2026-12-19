@@ -143,4 +143,73 @@ internal static class MessageFormatter
     {
         return string.Empty;
     }
+
+    /// <summary>
+    /// Writes a room look with colored segments directly to the output surface.
+    /// </summary>
+    public static void WriteLook(IGameOutput output, int currentRoomId, GameDatabase gameDb, Player player, bool overrideToFullDescription = false)
+    {
+        if (player.Flags.Contains(Constants.DARKNESS_FLAG_ID))
+        {
+            output.WriteLine("It is pitch black. You cannot see anything.", ConsoleColor.Red);
+            return;
+        }
+
+        Room currentRoom = ObjectFinder.GetRoom(gameDb.Rooms, currentRoomId);
+        List<string> itemsInRoom = ObjectFinder.GetItems(gameDb.Items, currentRoom.ContainedItemIds).Select(i => i.IsTreasure ? $"*{i.Name}*" : i.Name).ToList();
+        List<string> exitsFromRoom = currentRoom.AvailableExits();
+
+        // Room name — cyan
+        output.Write(currentRoom.Name, ConsoleColor.Cyan);
+        output.Write("\n");
+
+        // Description — default color
+        string description = (!player.HasAlreadyVisitedRoom(currentRoomId) || overrideToFullDescription) ? currentRoom.Description : string.Empty;
+        if (!string.IsNullOrEmpty(description))
+        {
+            output.Write(description);
+            output.Write("\n");
+        }
+
+        // Items — yellow
+        if (itemsInRoom.Count > 0)
+        {
+            output.Write($"Also visible: {string.Join(", ", itemsInRoom)}", ConsoleColor.Yellow);
+            output.Write("\n");
+        }
+
+        // Exits — green
+        string exits = RoomAvailableExits(exitsFromRoom);
+        string exitLine = exits.Length > 0 ? $"Available exits: {exits}" : "Available exits: none apparent";
+        output.Write(exitLine, ConsoleColor.Green);
+        output.Write("\n");
+    }
+
+    /// <summary>
+    /// Writes the game loaded header with colors.
+    /// </summary>
+    public static void WriteGameLoaded(IGameOutput output, GameDatabase gameDatabase)
+    {
+        output.Write("\n");
+        output.Write(new string('-', 20), ConsoleColor.DarkGray);
+        output.Write("\n");
+        output.Write(gameDatabase.Name, ConsoleColor.White);
+        output.Write("\n");
+        output.Write(gameDatabase.Description);
+        output.Write("\n");
+        output.Write("\n");
+    }
+
+    /// <summary>
+    /// Writes inventory with colored items.
+    /// </summary>
+    public static void WriteInventory(IGameOutput output, Player player, GameDatabase gameDb)
+    {
+        var items = ObjectFinder.GetItems(gameDb.Items, player.ItemInventory).Select(i => i.IsTreasure ? $"*{i.Name}*" : i.Name).ToList();
+
+        if (items.Count != 0)
+            output.WriteLine(string.Join(", ", items), ConsoleColor.Yellow);
+        else
+            output.WriteLine("You're not carrying anything!");
+    }
 }

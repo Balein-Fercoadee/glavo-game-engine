@@ -63,10 +63,10 @@ public class Engine
         gameState.PlayerData.CurrentRoomId = gameState.GameData.StartingRoomId;
 
         // Show the game name & description
-        _output.Write(MessageFormatter.GameLoaded(gameState.GameData));
+        MessageFormatter.WriteGameLoaded(_output, gameState.GameData);
 
         // Force a Look to start the game.
-        _output.WriteLine(MessageFormatter.Look(gameState.PlayerData.CurrentRoomId, gameState.GameData, gameState.PlayerData, true));
+        MessageFormatter.WriteLook(_output, gameState.PlayerData.CurrentRoomId, gameState.GameData, gameState.PlayerData, true);
         // Game Loop
         while (true)
         {

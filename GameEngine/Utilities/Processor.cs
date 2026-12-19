@@ -226,7 +226,7 @@ internal class Processor
             case ActionCommands.DisplayScore:
                 return ProcessScore(gameData);
             case ActionCommands.DisplayInventory:
-                _output.WriteLine(MessageFormatter.Inventory(player, gameData));
+                MessageFormatter.WriteInventory(_output, player, gameData);
                 break;
             case ActionCommands.DecrementCounter:
                 player.Counter--;
@@ -407,7 +407,7 @@ internal class Processor
 
             if (roomId != Constants.ROOM_ID_UNSET)
             {
-                _output.Write(MessageFormatter.Look(roomId, gameData, player) + "\n");
+                MessageFormatter.WriteLook(_output, roomId, gameData, player);
                 player.CurrentRoomId = roomId;
             }
             else
@@ -424,13 +424,13 @@ internal class Processor
     private void ProcessLook(Word? noun, GameDatabase gameData, Player player)
     {
         if (noun == null) // look with no noun means to look at the room.
-            _output.Write(MessageFormatter.Look(player.CurrentRoomId, gameData, player, true) + "\n");
+            MessageFormatter.WriteLook(_output, player.CurrentRoomId, gameData, player, true);
         else
         {
             switch (noun.Name)
             {
                 case "inventory":
-                    _output.Write(MessageFormatter.Inventory(player, gameData) + "\n");
+                    MessageFormatter.WriteInventory(_output, player, gameData);
                     break;
                 default:
                     // assume that we're looking at an item either in inventory or in the room
