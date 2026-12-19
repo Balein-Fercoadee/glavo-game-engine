@@ -182,6 +182,7 @@ internal static class MessageFormatter
         string exits = RoomAvailableExits(exitsFromRoom);
         string exitLine = exits.Length > 0 ? $"Available exits: {exits}" : "Available exits: none apparent";
         output.Write(exitLine, ConsoleColor.Green);
+        output.Write("\n");
     }
 
     /// <summary>
