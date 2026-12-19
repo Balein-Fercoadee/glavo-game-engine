@@ -30,3 +30,12 @@ When debugging complex multi-step problems, follow these practices to avoid gett
 - Keep only permanent test files and production code
 
 These guidelines were developed during the GGE regression game development session (December 2025) after experiencing multiple looping episodes while fixing interconnected test failures.
+
+## Git Operations Require Explicit Permission
+
+**Never commit or push without asking the user first.** This includes:
+- `git commit` — always ask before creating a commit
+- `git push` — always ask before pushing to a remote
+- `git reset`, `git revert`, `git rebase` — always ask before rewriting history
+
+Present what you plan to do and wait for approval before executing any of these operations.

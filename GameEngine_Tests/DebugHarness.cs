@@ -15,7 +15,7 @@ public class DebugHarness
     private static GameState LoadGame()
     {
         var state = new GameState();
-        state.GameData.Load(@"test_data\", "regression_game.gge");
+        state.GameData.Load(@"test_data/", "regression_game.gge");
         state.PlayerData.CurrentRoomId = state.GameData.StartingRoomId;
         return state;
     }

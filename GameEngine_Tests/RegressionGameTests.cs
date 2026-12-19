@@ -17,7 +17,7 @@ namespace GameEngine_Tests;
 [DoNotParallelize]
 public class RegressionGameTests
 {
-    private const string GameFile = @"test_data\regression_game.gge";
+    private const string GameFile = @"test_data/regression_game.gge";
 
     // Item ids used across the assertions.
     private const int KeyId = 4;
@@ -602,7 +602,7 @@ public class RegressionGameTests
     private static GameState NewGameState()
     {
         var state = new GameState();
-        state.GameData.Load(@"test_data\", "regression_game.gge");
+        state.GameData.Load(@"test_data/", "regression_game.gge");
         state.PlayerData.CurrentRoomId = state.GameData.StartingRoomId;
         return state;
     }
