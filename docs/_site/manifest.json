@@ -13,6 +13,34 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/GameEngine.ConsoleGameOutput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameEngine.ConsoleGameOutput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameEngine.ConsoleGameOutput",
+      "Summary": "<p sourcefile=\"api/GameEngine.ConsoleGameOutput.yml\" sourcestartlinenumber=\"1\">An <xref href=\"GameEngine.IGameOutput\" data-throw-if-not-resolved=\"false\"></xref> implementation that writes to the console.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameEngine.Constants.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameEngine.Constants.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameEngine.Constants",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/GameEngine.Engine.yml",
       "output": {
         ".html": {
@@ -223,6 +251,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/GameEngine.IGameOutput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameEngine.IGameOutput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameEngine.IGameOutput",
+      "Summary": "<p sourcefile=\"api/GameEngine.IGameOutput.yml\" sourcestartlinenumber=\"1\">Abstraction over the output surface used by the game engine.</p>\n<p>Mirrors the <xref href=\"System.Console.Write(System.String)\" data-throw-if-not-resolved=\"false\"></xref> and\n<xref href=\"System.Console.WriteLine(System.String)\" data-throw-if-not-resolved=\"false\"></xref> methods so that game logic can\nproduce output without depending on the console directly.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/GameEngine.yml",
       "output": {
         ".html": {
@@ -254,6 +296,26 @@
       "output": {
         ".html": {
           "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "logo.png",
+      "output": {
+        "resource": {
+          "relative_path": "logo.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "styles/navbar-fix.css",
+      "output": {
+        "resource": {
+          "relative_path": "styles/navbar-fix.css"
         }
       },
       "version": ""

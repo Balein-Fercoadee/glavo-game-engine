@@ -7,6 +7,7 @@ items:
   children:
   - GameEngine.GameData.ActionCommand.Command
   - GameEngine.GameData.ActionCommand.ObjectId
+  - GameEngine.GameData.ActionCommand.Parameter2
   langs:
   - csharp
   - vb
@@ -98,6 +99,35 @@ items:
       type: System.Int32
     content.vb: Public Property ObjectId As Integer
   overload: GameEngine.GameData.ActionCommand.ObjectId*
+- uid: GameEngine.GameData.ActionCommand.Parameter2
+  commentId: P:GameEngine.GameData.ActionCommand.Parameter2
+  id: Parameter2
+  parent: GameEngine.GameData.ActionCommand
+  langs:
+  - csharp
+  - vb
+  name: Parameter2
+  nameWithType: ActionCommand.Parameter2
+  fullName: GameEngine.GameData.ActionCommand.Parameter2
+  type: Property
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: Parameter2
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 50
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: public int Parameter2 { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Parameter2 As Integer
+  overload: GameEngine.GameData.ActionCommand.Parameter2*
 references:
 - uid: GameEngine.GameData
   commentId: N:GameEngine.GameData
@@ -383,3 +413,9 @@ references:
   nameWithType.vb: Integer
   fullName.vb: Integer
   name.vb: Integer
+- uid: GameEngine.GameData.ActionCommand.Parameter2*
+  commentId: Overload:GameEngine.GameData.ActionCommand.Parameter2
+  href: GameEngine.GameData.ActionCommand.html#GameEngine_GameData_ActionCommand_Parameter2
+  name: Parameter2
+  nameWithType: ActionCommand.Parameter2
+  fullName: GameEngine.GameData.ActionCommand.Parameter2

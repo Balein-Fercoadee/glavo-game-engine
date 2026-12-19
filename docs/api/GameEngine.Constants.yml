@@ -1,0 +1,812 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameEngine.Constants
+  commentId: T:GameEngine.Constants
+  id: Constants
+  parent: GameEngine
+  children:
+  - GameEngine.Constants.DARKNESS_FLAG_ID
+  - GameEngine.Constants.GetLoadingText
+  - GameEngine.Constants.HELP_STANDARD_DIRECTIONS
+  - GameEngine.Constants.HELP_STANDARD_MISC
+  - GameEngine.Constants.HELP_STANDARD_VERBS
+  - GameEngine.Constants.INPUT_PROMPT
+  - GameEngine.Constants.LAMP_ITEM_ID
+  - GameEngine.Constants.LAMP_OUT_OF_FUEL_FLAG_ID
+  - GameEngine.Constants.LOADING_HELP_TEXT
+  - GameEngine.Constants.LOADING_TEXT
+  - GameEngine.Constants.ROOM_ID_UNSET
+  - GameEngine.Constants.SETUP_ERROR_HEADER_TEXT
+  - GameEngine.Constants.STANDARD_DIRECTIONS
+  - GameEngine.Constants.WORD_ID_UNSET
+  langs:
+  - csharp
+  - vb
+  name: Constants
+  nameWithType: Constants
+  fullName: GameEngine.Constants
+  type: Class
+  source:
+    remote:
+      path: GameEngine/Constants.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: Constants
+    path: ../GameEngine/Constants.cs
+    startLine: 4
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  syntax:
+    content: public static class Constants
+    content.vb: Public Module Constants
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: GameEngine.Constants.INPUT_PROMPT
+  commentId: F:GameEngine.Constants.INPUT_PROMPT
+  id: INPUT_PROMPT
+  parent: GameEngine.Constants
+  langs:
+  - csharp
+  - vb
+  name: INPUT_PROMPT
+  nameWithType: Constants.INPUT_PROMPT
+  fullName: GameEngine.Constants.INPUT_PROMPT
+  type: Field
+  source:
+    remote:
+      path: GameEngine/Constants.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: INPUT_PROMPT
+    path: ../GameEngine/Constants.cs
+    startLine: 7
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  syntax:
+    content: public const string INPUT_PROMPT = "What will you do?> "
+    return:
+      type: System.String
+    content.vb: Public Const INPUT_PROMPT As String = "What will you do?> "
+- uid: GameEngine.Constants.HELP_STANDARD_VERBS
+  commentId: F:GameEngine.Constants.HELP_STANDARD_VERBS
+  id: HELP_STANDARD_VERBS
+  parent: GameEngine.Constants
+  langs:
+  - csharp
+  - vb
+  name: HELP_STANDARD_VERBS
+  nameWithType: Constants.HELP_STANDARD_VERBS
+  fullName: GameEngine.Constants.HELP_STANDARD_VERBS
+  type: Field
+  source:
+    remote:
+      path: GameEngine/Constants.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: HELP_STANDARD_VERBS
+    path: ../GameEngine/Constants.cs
+    startLine: 9
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  syntax:
+    content: public const string HELP_STANDARD_VERBS = "drop, go, help (h), look (l), take, quit (q)"
+    return:
+      type: System.String
+    content.vb: Public Const HELP_STANDARD_VERBS As String = "drop, go, help (h), look (l), take, quit (q)"
+- uid: GameEngine.Constants.HELP_STANDARD_DIRECTIONS
+  commentId: F:GameEngine.Constants.HELP_STANDARD_DIRECTIONS
+  id: HELP_STANDARD_DIRECTIONS
+  parent: GameEngine.Constants
+  langs:
+  - csharp
+  - vb
+  name: HELP_STANDARD_DIRECTIONS
+  nameWithType: Constants.HELP_STANDARD_DIRECTIONS
+  fullName: GameEngine.Constants.HELP_STANDARD_DIRECTIONS
+  type: Field
+  source:
+    remote:
+      path: GameEngine/Constants.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: HELP_STANDARD_DIRECTIONS
+    path: ../GameEngine/Constants.cs
+    startLine: 10
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  syntax:
+    content: public const string HELP_STANDARD_DIRECTIONS = "north (n), south (s), east (e), west (w), up (u), down (d)"
+    return:
+      type: System.String
+    content.vb: Public Const HELP_STANDARD_DIRECTIONS As String = "north (n), south (s), east (e), west (w), up (u), down (d)"
+- uid: GameEngine.Constants.HELP_STANDARD_MISC
+  commentId: F:GameEngine.Constants.HELP_STANDARD_MISC
+  id: HELP_STANDARD_MISC
+  parent: GameEngine.Constants
+  langs:
+  - csharp
+  - vb
+  name: HELP_STANDARD_MISC
+  nameWithType: Constants.HELP_STANDARD_MISC
+  fullName: GameEngine.Constants.HELP_STANDARD_MISC
+  type: Field
+  source:
+    remote:
+      path: GameEngine/Constants.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: HELP_STANDARD_MISC
+    path: ../GameEngine/Constants.cs
+    startLine: 11
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  syntax:
+    content: public const string HELP_STANDARD_MISC = "inventory (i, inv)"
+    return:
+      type: System.String
+    content.vb: Public Const HELP_STANDARD_MISC As String = "inventory (i, inv)"
+- uid: GameEngine.Constants.LOADING_HELP_TEXT
+  commentId: F:GameEngine.Constants.LOADING_HELP_TEXT
+  id: LOADING_HELP_TEXT
+  parent: GameEngine.Constants
+  langs:
+  - csharp
+  - vb
+  name: LOADING_HELP_TEXT
+  nameWithType: Constants.LOADING_HELP_TEXT
+  fullName: GameEngine.Constants.LOADING_HELP_TEXT
+  type: Field
+  source:
+    remote:
+      path: GameEngine/Constants.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: LOADING_HELP_TEXT
+    path: ../GameEngine/Constants.cs
+    startLine: 13
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  syntax:
+    content: 'public const string LOADING_HELP_TEXT = "usage: glavo-game-engine [--gamefile <path>]\nOptions:\n  --gamefile   The path to the game database to load. Defaults to sample_game/sample_game.gge."'
+    return:
+      type: System.String
+    content.vb: 'Public Const LOADING_HELP_TEXT As String = "usage: glavo-game-engine [--gamefile <path>]" & vbLf & "Options:" & vbLf & "  --gamefile   The path to the game database to load. Defaults to sample_game/sample_game.gge."'
+- uid: GameEngine.Constants.LOADING_TEXT
+  commentId: F:GameEngine.Constants.LOADING_TEXT
+  id: LOADING_TEXT
+  parent: GameEngine.Constants
+  langs:
+  - csharp
+  - vb
+  name: LOADING_TEXT
+  nameWithType: Constants.LOADING_TEXT
+  fullName: GameEngine.Constants.LOADING_TEXT
+  type: Field
+  source:
+    remote:
+      path: GameEngine/Constants.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: LOADING_TEXT
+    path: ../GameEngine/Constants.cs
+    startLine: 16
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  syntax:
+    content: public const string LOADING_TEXT = "Glavo Game Engine\n=================\nA text-based game engine.\nRelease {0}, (c)2024-2026."
+    return:
+      type: System.String
+    content.vb: Public Const LOADING_TEXT As String = "Glavo Game Engine" & vbLf & "=================" & vbLf & "A text-based game engine." & vbLf & "Release {0}, (c)2024-2026."
+- uid: GameEngine.Constants.GetLoadingText
+  commentId: M:GameEngine.Constants.GetLoadingText
+  id: GetLoadingText
+  parent: GameEngine.Constants
+  langs:
+  - csharp
+  - vb
+  name: GetLoadingText()
+  nameWithType: Constants.GetLoadingText()
+  fullName: GameEngine.Constants.GetLoadingText()
+  type: Method
+  source:
+    remote:
+      path: GameEngine/Constants.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: GetLoadingText
+    path: ../GameEngine/Constants.cs
+    startLine: 24
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  summary: Gets the loading text with the engine assembly's version inserted.
+  example: []
+  syntax:
+    content: public static string GetLoadingText()
+    return:
+      type: System.String
+    content.vb: Public Shared Function GetLoadingText() As String
+  overload: GameEngine.Constants.GetLoadingText*
+- uid: GameEngine.Constants.WORD_ID_UNSET
+  commentId: F:GameEngine.Constants.WORD_ID_UNSET
+  id: WORD_ID_UNSET
+  parent: GameEngine.Constants
+  langs:
+  - csharp
+  - vb
+  name: WORD_ID_UNSET
+  nameWithType: Constants.WORD_ID_UNSET
+  fullName: GameEngine.Constants.WORD_ID_UNSET
+  type: Field
+  source:
+    remote:
+      path: GameEngine/Constants.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: WORD_ID_UNSET
+    path: ../GameEngine/Constants.cs
+    startLine: 27
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  syntax:
+    content: public const int WORD_ID_UNSET = -1
+    return:
+      type: System.Int32
+    content.vb: Public Const WORD_ID_UNSET As Integer = -1
+- uid: GameEngine.Constants.ROOM_ID_UNSET
+  commentId: F:GameEngine.Constants.ROOM_ID_UNSET
+  id: ROOM_ID_UNSET
+  parent: GameEngine.Constants
+  langs:
+  - csharp
+  - vb
+  name: ROOM_ID_UNSET
+  nameWithType: Constants.ROOM_ID_UNSET
+  fullName: GameEngine.Constants.ROOM_ID_UNSET
+  type: Field
+  source:
+    remote:
+      path: GameEngine/Constants.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ROOM_ID_UNSET
+    path: ../GameEngine/Constants.cs
+    startLine: 32
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  summary: The default value for an unset <code>Room.Id</code>.
+  example: []
+  syntax:
+    content: public const int ROOM_ID_UNSET = -1
+    return:
+      type: System.Int32
+    content.vb: Public Const ROOM_ID_UNSET As Integer = -1
+- uid: GameEngine.Constants.LAMP_ITEM_ID
+  commentId: F:GameEngine.Constants.LAMP_ITEM_ID
+  id: LAMP_ITEM_ID
+  parent: GameEngine.Constants
+  langs:
+  - csharp
+  - vb
+  name: LAMP_ITEM_ID
+  nameWithType: Constants.LAMP_ITEM_ID
+  fullName: GameEngine.Constants.LAMP_ITEM_ID
+  type: Field
+  source:
+    remote:
+      path: GameEngine/Constants.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: LAMP_ITEM_ID
+    path: ../GameEngine/Constants.cs
+    startLine: 37
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  summary: The <code>Item.Id</code> of the lamp that keeps darkness at bay.
+  example: []
+  syntax:
+    content: public const int LAMP_ITEM_ID = 9
+    return:
+      type: System.Int32
+    content.vb: Public Const LAMP_ITEM_ID As Integer = 9
+- uid: GameEngine.Constants.DARKNESS_FLAG_ID
+  commentId: F:GameEngine.Constants.DARKNESS_FLAG_ID
+  id: DARKNESS_FLAG_ID
+  parent: GameEngine.Constants
+  langs:
+  - csharp
+  - vb
+  name: DARKNESS_FLAG_ID
+  nameWithType: Constants.DARKNESS_FLAG_ID
+  fullName: GameEngine.Constants.DARKNESS_FLAG_ID
+  type: Field
+  source:
+    remote:
+      path: GameEngine/Constants.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: DARKNESS_FLAG_ID
+    path: ../GameEngine/Constants.cs
+    startLine: 42
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  summary: The flag id used to mark the player as being in darkness.
+  example: []
+  syntax:
+    content: public const int DARKNESS_FLAG_ID = 15
+    return:
+      type: System.Int32
+    content.vb: Public Const DARKNESS_FLAG_ID As Integer = 15
+- uid: GameEngine.Constants.LAMP_OUT_OF_FUEL_FLAG_ID
+  commentId: F:GameEngine.Constants.LAMP_OUT_OF_FUEL_FLAG_ID
+  id: LAMP_OUT_OF_FUEL_FLAG_ID
+  parent: GameEngine.Constants
+  langs:
+  - csharp
+  - vb
+  name: LAMP_OUT_OF_FUEL_FLAG_ID
+  nameWithType: Constants.LAMP_OUT_OF_FUEL_FLAG_ID
+  fullName: GameEngine.Constants.LAMP_OUT_OF_FUEL_FLAG_ID
+  type: Field
+  source:
+    remote:
+      path: GameEngine/Constants.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: LAMP_OUT_OF_FUEL_FLAG_ID
+    path: ../GameEngine/Constants.cs
+    startLine: 47
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  summary: The flag id used to mark the lamp as out of fuel (used by the RefillLight command).
+  example: []
+  syntax:
+    content: public const int LAMP_OUT_OF_FUEL_FLAG_ID = 16
+    return:
+      type: System.Int32
+    content.vb: Public Const LAMP_OUT_OF_FUEL_FLAG_ID As Integer = 16
+- uid: GameEngine.Constants.SETUP_ERROR_HEADER_TEXT
+  commentId: F:GameEngine.Constants.SETUP_ERROR_HEADER_TEXT
+  id: SETUP_ERROR_HEADER_TEXT
+  parent: GameEngine.Constants
+  langs:
+  - csharp
+  - vb
+  name: SETUP_ERROR_HEADER_TEXT
+  nameWithType: Constants.SETUP_ERROR_HEADER_TEXT
+  fullName: GameEngine.Constants.SETUP_ERROR_HEADER_TEXT
+  type: Field
+  source:
+    remote:
+      path: GameEngine/Constants.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: SETUP_ERROR_HEADER_TEXT
+    path: ../GameEngine/Constants.cs
+    startLine: 49
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  syntax:
+    content: public const string SETUP_ERROR_HEADER_TEXT = "Error while loading..."
+    return:
+      type: System.String
+    content.vb: Public Const SETUP_ERROR_HEADER_TEXT As String = "Error while loading..."
+- uid: GameEngine.Constants.STANDARD_DIRECTIONS
+  commentId: F:GameEngine.Constants.STANDARD_DIRECTIONS
+  id: STANDARD_DIRECTIONS
+  parent: GameEngine.Constants
+  langs:
+  - csharp
+  - vb
+  name: STANDARD_DIRECTIONS
+  nameWithType: Constants.STANDARD_DIRECTIONS
+  fullName: GameEngine.Constants.STANDARD_DIRECTIONS
+  type: Field
+  source:
+    remote:
+      path: GameEngine/Constants.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: STANDARD_DIRECTIONS
+    path: ../GameEngine/Constants.cs
+    startLine: 51
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  syntax:
+    content: public static readonly List<string> STANDARD_DIRECTIONS
+    return:
+      type: System.Collections.Generic.List{System.String}
+    content.vb: Public Shared ReadOnly STANDARD_DIRECTIONS As List(Of String)
+references:
+- uid: GameEngine
+  commentId: N:GameEngine
+  name: GameEngine
+  nameWithType: GameEngine
+  fullName: GameEngine
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: GameEngine.Constants.GetLoadingText*
+  commentId: Overload:GameEngine.Constants.GetLoadingText
+  href: GameEngine.Constants.html#GameEngine_Constants_GetLoadingText
+  name: GetLoadingText
+  nameWithType: Constants.GetLoadingText
+  fullName: GameEngine.Constants.GetLoadingText
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Collections.Generic.List{System.String}
+  commentId: T:System.Collections.Generic.List{System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<string>
+  nameWithType: List<string>
+  fullName: System.Collections.Generic.List<string>
+  nameWithType.vb: List(Of String)
+  fullName.vb: System.Collections.Generic.List(Of String)
+  name.vb: List(Of String)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic

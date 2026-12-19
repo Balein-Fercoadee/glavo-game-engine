@@ -5,10 +5,55 @@ items:
   id: ActionCommands
   parent: GameEngine.GameData
   children:
+  - GameEngine.GameData.ActionCommands.AlwaysGetItem
+  - GameEngine.GameData.ActionCommands.ClearDarkness
+  - GameEngine.GameData.ActionCommands.ClearFlag
+  - GameEngine.GameData.ActionCommands.ClearFlagZero
+  - GameEngine.GameData.ActionCommands.ClearScreen
+  - GameEngine.GameData.ActionCommands.ContinueActions
+  - GameEngine.GameData.ActionCommands.DecrementCounter
+  - GameEngine.GameData.ActionCommands.Delay
+  - GameEngine.GameData.ActionCommands.Die
+  - GameEngine.GameData.ActionCommands.DisplayCounter
+  - GameEngine.GameData.ActionCommands.DisplayInventory
   - GameEngine.GameData.ActionCommands.DisplayMessage
+  - GameEngine.GameData.ActionCommands.DisplayRoom
+  - GameEngine.GameData.ActionCommands.DisplayRoomAlternate
+  - GameEngine.GameData.ActionCommands.DisplayScore
+  - GameEngine.GameData.ActionCommands.DropItem
+  - GameEngine.GameData.ActionCommands.ExchangeCounter
+  - GameEngine.GameData.ActionCommands.ExchangeItemRooms
+  - GameEngine.GameData.ActionCommands.ExchangeRoomRegister
+  - GameEngine.GameData.ActionCommands.ExchangeRoomWithStore
+  - GameEngine.GameData.ActionCommands.Finish
+  - GameEngine.GameData.ActionCommands.GetItem
+  - GameEngine.GameData.ActionCommands.GoToRoom
+  - GameEngine.GameData.ActionCommands.IncrementCounter
+  - GameEngine.GameData.ActionCommands.MoveItemToRoom
+  - GameEngine.GameData.ActionCommands.MoveItemToStoreRoom
+  - GameEngine.GameData.ActionCommands.MoveItemToStoreRoomAndSuppressDescription
   - GameEngine.GameData.ActionCommands.MoveToRoom
+  - GameEngine.GameData.ActionCommands.NewLine
+  - GameEngine.GameData.ActionCommands.NoCommand
+  - GameEngine.GameData.ActionCommands.ProcessDrop
+  - GameEngine.GameData.ActionCommands.ProcessGo
+  - GameEngine.GameData.ActionCommands.ProcessHelp
+  - GameEngine.GameData.ActionCommands.ProcessLook
+  - GameEngine.GameData.ActionCommands.ProcessQuit
+  - GameEngine.GameData.ActionCommands.ProcessScore
+  - GameEngine.GameData.ActionCommands.ProcessTake
   - GameEngine.GameData.ActionCommands.PutItemInRoom
+  - GameEngine.GameData.ActionCommands.PutItemWhereOtherItemIs
+  - GameEngine.GameData.ActionCommands.RefillLight
   - GameEngine.GameData.ActionCommands.RemoveItemFromRoom
+  - GameEngine.GameData.ActionCommands.SaveGame
+  - GameEngine.GameData.ActionCommands.SayNoun
+  - GameEngine.GameData.ActionCommands.SayNounAndNewLine
+  - GameEngine.GameData.ActionCommands.SetCounter
+  - GameEngine.GameData.ActionCommands.SetDarkness
+  - GameEngine.GameData.ActionCommands.SetFlag
+  - GameEngine.GameData.ActionCommands.SetFlagZero
+  - GameEngine.GameData.ActionCommands.SubtractFromCounter
   langs:
   - csharp
   - vb
@@ -23,7 +68,7 @@ items:
       repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
     id: ActionCommands
     path: ../GameEngine/GameData/Action.cs
-    startLine: 80
+    startLine: 102
   assemblies:
   - GameEngine
   namespace: GameEngine.GameData
@@ -32,6 +77,32 @@ items:
   syntax:
     content: public enum ActionCommands
     content.vb: Public Enum ActionCommands
+- uid: GameEngine.GameData.ActionCommands.NoCommand
+  commentId: F:GameEngine.GameData.ActionCommands.NoCommand
+  id: NoCommand
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: NoCommand
+  nameWithType: ActionCommands.NoCommand
+  fullName: GameEngine.GameData.ActionCommands.NoCommand
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: NoCommand
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 104
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: NoCommand = 0
+    return:
+      type: GameEngine.GameData.ActionCommands
 - uid: GameEngine.GameData.ActionCommands.DisplayMessage
   commentId: F:GameEngine.GameData.ActionCommands.DisplayMessage
   id: DisplayMessage
@@ -50,7 +121,7 @@ items:
       repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
     id: DisplayMessage
     path: ../GameEngine/GameData/Action.cs
-    startLine: 85
+    startLine: 108
   assemblies:
   - GameEngine
   namespace: GameEngine.GameData
@@ -78,7 +149,7 @@ items:
       repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
     id: PutItemInRoom
     path: ../GameEngine/GameData/Action.cs
-    startLine: 89
+    startLine: 112
   assemblies:
   - GameEngine
   namespace: GameEngine.GameData
@@ -106,7 +177,7 @@ items:
       repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
     id: RemoveItemFromRoom
     path: ../GameEngine/GameData/Action.cs
-    startLine: 93
+    startLine: 116
   assemblies:
   - GameEngine
   namespace: GameEngine.GameData
@@ -134,7 +205,7 @@ items:
       repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
     id: MoveToRoom
     path: ../GameEngine/GameData/Action.cs
-    startLine: 97
+    startLine: 120
   assemblies:
   - GameEngine
   namespace: GameEngine.GameData
@@ -142,6 +213,1150 @@ items:
   example: []
   syntax:
     content: MoveToRoom = 4
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.GetItem
+  commentId: F:GameEngine.GameData.ActionCommands.GetItem
+  id: GetItem
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: GetItem
+  nameWithType: ActionCommands.GetItem
+  fullName: GameEngine.GameData.ActionCommands.GetItem
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: GetItem
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 121
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: GetItem = 52
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.DropItem
+  commentId: F:GameEngine.GameData.ActionCommands.DropItem
+  id: DropItem
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: DropItem
+  nameWithType: ActionCommands.DropItem
+  fullName: GameEngine.GameData.ActionCommands.DropItem
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: DropItem
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 122
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: DropItem = 53
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.GoToRoom
+  commentId: F:GameEngine.GameData.ActionCommands.GoToRoom
+  id: GoToRoom
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: GoToRoom
+  nameWithType: ActionCommands.GoToRoom
+  fullName: GameEngine.GameData.ActionCommands.GoToRoom
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: GoToRoom
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 123
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: GoToRoom = 54
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.MoveItemToStoreRoom
+  commentId: F:GameEngine.GameData.ActionCommands.MoveItemToStoreRoom
+  id: MoveItemToStoreRoom
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: MoveItemToStoreRoom
+  nameWithType: ActionCommands.MoveItemToStoreRoom
+  fullName: GameEngine.GameData.ActionCommands.MoveItemToStoreRoom
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: MoveItemToStoreRoom
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 124
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: MoveItemToStoreRoom = 55
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.SetDarkness
+  commentId: F:GameEngine.GameData.ActionCommands.SetDarkness
+  id: SetDarkness
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: SetDarkness
+  nameWithType: ActionCommands.SetDarkness
+  fullName: GameEngine.GameData.ActionCommands.SetDarkness
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: SetDarkness
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 125
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: SetDarkness = 56
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.ClearDarkness
+  commentId: F:GameEngine.GameData.ActionCommands.ClearDarkness
+  id: ClearDarkness
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: ClearDarkness
+  nameWithType: ActionCommands.ClearDarkness
+  fullName: GameEngine.GameData.ActionCommands.ClearDarkness
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ClearDarkness
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 126
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ClearDarkness = 57
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.SetFlag
+  commentId: F:GameEngine.GameData.ActionCommands.SetFlag
+  id: SetFlag
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: SetFlag
+  nameWithType: ActionCommands.SetFlag
+  fullName: GameEngine.GameData.ActionCommands.SetFlag
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: SetFlag
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 127
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: SetFlag = 58
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.MoveItemToStoreRoomAndSuppressDescription
+  commentId: F:GameEngine.GameData.ActionCommands.MoveItemToStoreRoomAndSuppressDescription
+  id: MoveItemToStoreRoomAndSuppressDescription
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: MoveItemToStoreRoomAndSuppressDescription
+  nameWithType: ActionCommands.MoveItemToStoreRoomAndSuppressDescription
+  fullName: GameEngine.GameData.ActionCommands.MoveItemToStoreRoomAndSuppressDescription
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: MoveItemToStoreRoomAndSuppressDescription
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 128
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: MoveItemToStoreRoomAndSuppressDescription = 59
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.ClearFlag
+  commentId: F:GameEngine.GameData.ActionCommands.ClearFlag
+  id: ClearFlag
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: ClearFlag
+  nameWithType: ActionCommands.ClearFlag
+  fullName: GameEngine.GameData.ActionCommands.ClearFlag
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ClearFlag
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 129
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ClearFlag = 60
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.Die
+  commentId: F:GameEngine.GameData.ActionCommands.Die
+  id: Die
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: Die
+  nameWithType: ActionCommands.Die
+  fullName: GameEngine.GameData.ActionCommands.Die
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: Die
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 130
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: Die = 61
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.MoveItemToRoom
+  commentId: F:GameEngine.GameData.ActionCommands.MoveItemToRoom
+  id: MoveItemToRoom
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: MoveItemToRoom
+  nameWithType: ActionCommands.MoveItemToRoom
+  fullName: GameEngine.GameData.ActionCommands.MoveItemToRoom
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: MoveItemToRoom
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 131
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: MoveItemToRoom = 62
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.Finish
+  commentId: F:GameEngine.GameData.ActionCommands.Finish
+  id: Finish
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: Finish
+  nameWithType: ActionCommands.Finish
+  fullName: GameEngine.GameData.ActionCommands.Finish
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: Finish
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 132
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: Finish = 63
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.DisplayRoom
+  commentId: F:GameEngine.GameData.ActionCommands.DisplayRoom
+  id: DisplayRoom
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: DisplayRoom
+  nameWithType: ActionCommands.DisplayRoom
+  fullName: GameEngine.GameData.ActionCommands.DisplayRoom
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: DisplayRoom
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 133
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: DisplayRoom = 64
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.DisplayScore
+  commentId: F:GameEngine.GameData.ActionCommands.DisplayScore
+  id: DisplayScore
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: DisplayScore
+  nameWithType: ActionCommands.DisplayScore
+  fullName: GameEngine.GameData.ActionCommands.DisplayScore
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: DisplayScore
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 134
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: DisplayScore = 65
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.DisplayInventory
+  commentId: F:GameEngine.GameData.ActionCommands.DisplayInventory
+  id: DisplayInventory
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: DisplayInventory
+  nameWithType: ActionCommands.DisplayInventory
+  fullName: GameEngine.GameData.ActionCommands.DisplayInventory
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: DisplayInventory
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 135
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: DisplayInventory = 66
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.SetFlagZero
+  commentId: F:GameEngine.GameData.ActionCommands.SetFlagZero
+  id: SetFlagZero
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: SetFlagZero
+  nameWithType: ActionCommands.SetFlagZero
+  fullName: GameEngine.GameData.ActionCommands.SetFlagZero
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: SetFlagZero
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 136
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: SetFlagZero = 67
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.ClearFlagZero
+  commentId: F:GameEngine.GameData.ActionCommands.ClearFlagZero
+  id: ClearFlagZero
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: ClearFlagZero
+  nameWithType: ActionCommands.ClearFlagZero
+  fullName: GameEngine.GameData.ActionCommands.ClearFlagZero
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ClearFlagZero
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 137
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ClearFlagZero = 68
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.RefillLight
+  commentId: F:GameEngine.GameData.ActionCommands.RefillLight
+  id: RefillLight
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: RefillLight
+  nameWithType: ActionCommands.RefillLight
+  fullName: GameEngine.GameData.ActionCommands.RefillLight
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: RefillLight
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 138
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: RefillLight = 69
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.ClearScreen
+  commentId: F:GameEngine.GameData.ActionCommands.ClearScreen
+  id: ClearScreen
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: ClearScreen
+  nameWithType: ActionCommands.ClearScreen
+  fullName: GameEngine.GameData.ActionCommands.ClearScreen
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ClearScreen
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 139
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ClearScreen = 70
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.SaveGame
+  commentId: F:GameEngine.GameData.ActionCommands.SaveGame
+  id: SaveGame
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: SaveGame
+  nameWithType: ActionCommands.SaveGame
+  fullName: GameEngine.GameData.ActionCommands.SaveGame
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: SaveGame
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 140
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: SaveGame = 71
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.ExchangeItemRooms
+  commentId: F:GameEngine.GameData.ActionCommands.ExchangeItemRooms
+  id: ExchangeItemRooms
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: ExchangeItemRooms
+  nameWithType: ActionCommands.ExchangeItemRooms
+  fullName: GameEngine.GameData.ActionCommands.ExchangeItemRooms
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ExchangeItemRooms
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 141
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ExchangeItemRooms = 72
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.ContinueActions
+  commentId: F:GameEngine.GameData.ActionCommands.ContinueActions
+  id: ContinueActions
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: ContinueActions
+  nameWithType: ActionCommands.ContinueActions
+  fullName: GameEngine.GameData.ActionCommands.ContinueActions
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ContinueActions
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 142
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ContinueActions = 73
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.AlwaysGetItem
+  commentId: F:GameEngine.GameData.ActionCommands.AlwaysGetItem
+  id: AlwaysGetItem
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: AlwaysGetItem
+  nameWithType: ActionCommands.AlwaysGetItem
+  fullName: GameEngine.GameData.ActionCommands.AlwaysGetItem
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: AlwaysGetItem
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 143
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: AlwaysGetItem = 74
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.PutItemWhereOtherItemIs
+  commentId: F:GameEngine.GameData.ActionCommands.PutItemWhereOtherItemIs
+  id: PutItemWhereOtherItemIs
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: PutItemWhereOtherItemIs
+  nameWithType: ActionCommands.PutItemWhereOtherItemIs
+  fullName: GameEngine.GameData.ActionCommands.PutItemWhereOtherItemIs
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: PutItemWhereOtherItemIs
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 144
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: PutItemWhereOtherItemIs = 75
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.DisplayRoomAlternate
+  commentId: F:GameEngine.GameData.ActionCommands.DisplayRoomAlternate
+  id: DisplayRoomAlternate
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: DisplayRoomAlternate
+  nameWithType: ActionCommands.DisplayRoomAlternate
+  fullName: GameEngine.GameData.ActionCommands.DisplayRoomAlternate
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: DisplayRoomAlternate
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 145
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: DisplayRoomAlternate = 76
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.DecrementCounter
+  commentId: F:GameEngine.GameData.ActionCommands.DecrementCounter
+  id: DecrementCounter
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: DecrementCounter
+  nameWithType: ActionCommands.DecrementCounter
+  fullName: GameEngine.GameData.ActionCommands.DecrementCounter
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: DecrementCounter
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 146
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: DecrementCounter = 77
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.DisplayCounter
+  commentId: F:GameEngine.GameData.ActionCommands.DisplayCounter
+  id: DisplayCounter
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: DisplayCounter
+  nameWithType: ActionCommands.DisplayCounter
+  fullName: GameEngine.GameData.ActionCommands.DisplayCounter
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: DisplayCounter
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 147
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: DisplayCounter = 78
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.SetCounter
+  commentId: F:GameEngine.GameData.ActionCommands.SetCounter
+  id: SetCounter
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: SetCounter
+  nameWithType: ActionCommands.SetCounter
+  fullName: GameEngine.GameData.ActionCommands.SetCounter
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: SetCounter
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 148
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: SetCounter = 79
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.ExchangeRoomWithStore
+  commentId: F:GameEngine.GameData.ActionCommands.ExchangeRoomWithStore
+  id: ExchangeRoomWithStore
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: ExchangeRoomWithStore
+  nameWithType: ActionCommands.ExchangeRoomWithStore
+  fullName: GameEngine.GameData.ActionCommands.ExchangeRoomWithStore
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ExchangeRoomWithStore
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 149
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ExchangeRoomWithStore = 80
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.ExchangeCounter
+  commentId: F:GameEngine.GameData.ActionCommands.ExchangeCounter
+  id: ExchangeCounter
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: ExchangeCounter
+  nameWithType: ActionCommands.ExchangeCounter
+  fullName: GameEngine.GameData.ActionCommands.ExchangeCounter
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ExchangeCounter
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 150
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ExchangeCounter = 81
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.IncrementCounter
+  commentId: F:GameEngine.GameData.ActionCommands.IncrementCounter
+  id: IncrementCounter
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: IncrementCounter
+  nameWithType: ActionCommands.IncrementCounter
+  fullName: GameEngine.GameData.ActionCommands.IncrementCounter
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: IncrementCounter
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 151
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: IncrementCounter = 82
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.SubtractFromCounter
+  commentId: F:GameEngine.GameData.ActionCommands.SubtractFromCounter
+  id: SubtractFromCounter
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: SubtractFromCounter
+  nameWithType: ActionCommands.SubtractFromCounter
+  fullName: GameEngine.GameData.ActionCommands.SubtractFromCounter
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: SubtractFromCounter
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 152
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: SubtractFromCounter = 83
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.SayNoun
+  commentId: F:GameEngine.GameData.ActionCommands.SayNoun
+  id: SayNoun
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: SayNoun
+  nameWithType: ActionCommands.SayNoun
+  fullName: GameEngine.GameData.ActionCommands.SayNoun
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: SayNoun
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 153
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: SayNoun = 84
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.SayNounAndNewLine
+  commentId: F:GameEngine.GameData.ActionCommands.SayNounAndNewLine
+  id: SayNounAndNewLine
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: SayNounAndNewLine
+  nameWithType: ActionCommands.SayNounAndNewLine
+  fullName: GameEngine.GameData.ActionCommands.SayNounAndNewLine
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: SayNounAndNewLine
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 154
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: SayNounAndNewLine = 85
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.NewLine
+  commentId: F:GameEngine.GameData.ActionCommands.NewLine
+  id: NewLine
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: NewLine
+  nameWithType: ActionCommands.NewLine
+  fullName: GameEngine.GameData.ActionCommands.NewLine
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: NewLine
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 155
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: NewLine = 86
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.ExchangeRoomRegister
+  commentId: F:GameEngine.GameData.ActionCommands.ExchangeRoomRegister
+  id: ExchangeRoomRegister
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: ExchangeRoomRegister
+  nameWithType: ActionCommands.ExchangeRoomRegister
+  fullName: GameEngine.GameData.ActionCommands.ExchangeRoomRegister
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ExchangeRoomRegister
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 156
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ExchangeRoomRegister = 87
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.Delay
+  commentId: F:GameEngine.GameData.ActionCommands.Delay
+  id: Delay
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: Delay
+  nameWithType: ActionCommands.Delay
+  fullName: GameEngine.GameData.ActionCommands.Delay
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: Delay
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 157
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: Delay = 88
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.ProcessDrop
+  commentId: F:GameEngine.GameData.ActionCommands.ProcessDrop
+  id: ProcessDrop
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: ProcessDrop
+  nameWithType: ActionCommands.ProcessDrop
+  fullName: GameEngine.GameData.ActionCommands.ProcessDrop
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ProcessDrop
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 159
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ProcessDrop = 100
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.ProcessGo
+  commentId: F:GameEngine.GameData.ActionCommands.ProcessGo
+  id: ProcessGo
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: ProcessGo
+  nameWithType: ActionCommands.ProcessGo
+  fullName: GameEngine.GameData.ActionCommands.ProcessGo
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ProcessGo
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 160
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ProcessGo = 101
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.ProcessHelp
+  commentId: F:GameEngine.GameData.ActionCommands.ProcessHelp
+  id: ProcessHelp
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: ProcessHelp
+  nameWithType: ActionCommands.ProcessHelp
+  fullName: GameEngine.GameData.ActionCommands.ProcessHelp
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ProcessHelp
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 161
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ProcessHelp = 102
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.ProcessLook
+  commentId: F:GameEngine.GameData.ActionCommands.ProcessLook
+  id: ProcessLook
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: ProcessLook
+  nameWithType: ActionCommands.ProcessLook
+  fullName: GameEngine.GameData.ActionCommands.ProcessLook
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ProcessLook
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 162
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ProcessLook = 103
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.ProcessScore
+  commentId: F:GameEngine.GameData.ActionCommands.ProcessScore
+  id: ProcessScore
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: ProcessScore
+  nameWithType: ActionCommands.ProcessScore
+  fullName: GameEngine.GameData.ActionCommands.ProcessScore
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ProcessScore
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 163
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ProcessScore = 104
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.ProcessTake
+  commentId: F:GameEngine.GameData.ActionCommands.ProcessTake
+  id: ProcessTake
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: ProcessTake
+  nameWithType: ActionCommands.ProcessTake
+  fullName: GameEngine.GameData.ActionCommands.ProcessTake
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ProcessTake
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 164
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ProcessTake = 105
+    return:
+      type: GameEngine.GameData.ActionCommands
+- uid: GameEngine.GameData.ActionCommands.ProcessQuit
+  commentId: F:GameEngine.GameData.ActionCommands.ProcessQuit
+  id: ProcessQuit
+  parent: GameEngine.GameData.ActionCommands
+  langs:
+  - csharp
+  - vb
+  name: ProcessQuit
+  nameWithType: ActionCommands.ProcessQuit
+  fullName: GameEngine.GameData.ActionCommands.ProcessQuit
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ProcessQuit
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 165
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ProcessQuit = 106
     return:
       type: GameEngine.GameData.ActionCommands
 references:

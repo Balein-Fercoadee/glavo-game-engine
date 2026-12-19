@@ -7,6 +7,159 @@ references:
   commentId: N:GameEngine
   fullName: GameEngine
   nameWithType: GameEngine
+- uid: GameEngine.ConsoleGameOutput
+  name: ConsoleGameOutput
+  href: api/GameEngine.ConsoleGameOutput.html
+  commentId: T:GameEngine.ConsoleGameOutput
+  fullName: GameEngine.ConsoleGameOutput
+  nameWithType: ConsoleGameOutput
+- uid: GameEngine.ConsoleGameOutput.Write(System.String)
+  name: Write(string?)
+  href: api/GameEngine.ConsoleGameOutput.html#GameEngine_ConsoleGameOutput_Write_System_String_
+  commentId: M:GameEngine.ConsoleGameOutput.Write(System.String)
+  name.vb: Write(String)
+  fullName: GameEngine.ConsoleGameOutput.Write(string?)
+  fullName.vb: GameEngine.ConsoleGameOutput.Write(String)
+  nameWithType: ConsoleGameOutput.Write(string?)
+  nameWithType.vb: ConsoleGameOutput.Write(String)
+- uid: GameEngine.ConsoleGameOutput.Write(System.String,System.ConsoleColor)
+  name: Write(string?, ConsoleColor)
+  href: api/GameEngine.ConsoleGameOutput.html#GameEngine_ConsoleGameOutput_Write_System_String_System_ConsoleColor_
+  commentId: M:GameEngine.ConsoleGameOutput.Write(System.String,System.ConsoleColor)
+  name.vb: Write(String, ConsoleColor)
+  fullName: GameEngine.ConsoleGameOutput.Write(string?, System.ConsoleColor)
+  fullName.vb: GameEngine.ConsoleGameOutput.Write(String, System.ConsoleColor)
+  nameWithType: ConsoleGameOutput.Write(string?, ConsoleColor)
+  nameWithType.vb: ConsoleGameOutput.Write(String, ConsoleColor)
+- uid: GameEngine.ConsoleGameOutput.Write*
+  name: Write
+  href: api/GameEngine.ConsoleGameOutput.html#GameEngine_ConsoleGameOutput_Write_
+  commentId: Overload:GameEngine.ConsoleGameOutput.Write
+  isSpec: "True"
+  fullName: GameEngine.ConsoleGameOutput.Write
+  nameWithType: ConsoleGameOutput.Write
+- uid: GameEngine.ConsoleGameOutput.WriteLine(System.String)
+  name: WriteLine(string?)
+  href: api/GameEngine.ConsoleGameOutput.html#GameEngine_ConsoleGameOutput_WriteLine_System_String_
+  commentId: M:GameEngine.ConsoleGameOutput.WriteLine(System.String)
+  name.vb: WriteLine(String)
+  fullName: GameEngine.ConsoleGameOutput.WriteLine(string?)
+  fullName.vb: GameEngine.ConsoleGameOutput.WriteLine(String)
+  nameWithType: ConsoleGameOutput.WriteLine(string?)
+  nameWithType.vb: ConsoleGameOutput.WriteLine(String)
+- uid: GameEngine.ConsoleGameOutput.WriteLine(System.String,System.ConsoleColor)
+  name: WriteLine(string?, ConsoleColor)
+  href: api/GameEngine.ConsoleGameOutput.html#GameEngine_ConsoleGameOutput_WriteLine_System_String_System_ConsoleColor_
+  commentId: M:GameEngine.ConsoleGameOutput.WriteLine(System.String,System.ConsoleColor)
+  name.vb: WriteLine(String, ConsoleColor)
+  fullName: GameEngine.ConsoleGameOutput.WriteLine(string?, System.ConsoleColor)
+  fullName.vb: GameEngine.ConsoleGameOutput.WriteLine(String, System.ConsoleColor)
+  nameWithType: ConsoleGameOutput.WriteLine(string?, ConsoleColor)
+  nameWithType.vb: ConsoleGameOutput.WriteLine(String, ConsoleColor)
+- uid: GameEngine.ConsoleGameOutput.WriteLine*
+  name: WriteLine
+  href: api/GameEngine.ConsoleGameOutput.html#GameEngine_ConsoleGameOutput_WriteLine_
+  commentId: Overload:GameEngine.ConsoleGameOutput.WriteLine
+  isSpec: "True"
+  fullName: GameEngine.ConsoleGameOutput.WriteLine
+  nameWithType: ConsoleGameOutput.WriteLine
+- uid: GameEngine.Constants
+  name: Constants
+  href: api/GameEngine.Constants.html
+  commentId: T:GameEngine.Constants
+  fullName: GameEngine.Constants
+  nameWithType: Constants
+- uid: GameEngine.Constants.DARKNESS_FLAG_ID
+  name: DARKNESS_FLAG_ID
+  href: api/GameEngine.Constants.html#GameEngine_Constants_DARKNESS_FLAG_ID
+  commentId: F:GameEngine.Constants.DARKNESS_FLAG_ID
+  fullName: GameEngine.Constants.DARKNESS_FLAG_ID
+  nameWithType: Constants.DARKNESS_FLAG_ID
+- uid: GameEngine.Constants.GetLoadingText
+  name: GetLoadingText()
+  href: api/GameEngine.Constants.html#GameEngine_Constants_GetLoadingText
+  commentId: M:GameEngine.Constants.GetLoadingText
+  fullName: GameEngine.Constants.GetLoadingText()
+  nameWithType: Constants.GetLoadingText()
+- uid: GameEngine.Constants.GetLoadingText*
+  name: GetLoadingText
+  href: api/GameEngine.Constants.html#GameEngine_Constants_GetLoadingText_
+  commentId: Overload:GameEngine.Constants.GetLoadingText
+  isSpec: "True"
+  fullName: GameEngine.Constants.GetLoadingText
+  nameWithType: Constants.GetLoadingText
+- uid: GameEngine.Constants.HELP_STANDARD_DIRECTIONS
+  name: HELP_STANDARD_DIRECTIONS
+  href: api/GameEngine.Constants.html#GameEngine_Constants_HELP_STANDARD_DIRECTIONS
+  commentId: F:GameEngine.Constants.HELP_STANDARD_DIRECTIONS
+  fullName: GameEngine.Constants.HELP_STANDARD_DIRECTIONS
+  nameWithType: Constants.HELP_STANDARD_DIRECTIONS
+- uid: GameEngine.Constants.HELP_STANDARD_MISC
+  name: HELP_STANDARD_MISC
+  href: api/GameEngine.Constants.html#GameEngine_Constants_HELP_STANDARD_MISC
+  commentId: F:GameEngine.Constants.HELP_STANDARD_MISC
+  fullName: GameEngine.Constants.HELP_STANDARD_MISC
+  nameWithType: Constants.HELP_STANDARD_MISC
+- uid: GameEngine.Constants.HELP_STANDARD_VERBS
+  name: HELP_STANDARD_VERBS
+  href: api/GameEngine.Constants.html#GameEngine_Constants_HELP_STANDARD_VERBS
+  commentId: F:GameEngine.Constants.HELP_STANDARD_VERBS
+  fullName: GameEngine.Constants.HELP_STANDARD_VERBS
+  nameWithType: Constants.HELP_STANDARD_VERBS
+- uid: GameEngine.Constants.INPUT_PROMPT
+  name: INPUT_PROMPT
+  href: api/GameEngine.Constants.html#GameEngine_Constants_INPUT_PROMPT
+  commentId: F:GameEngine.Constants.INPUT_PROMPT
+  fullName: GameEngine.Constants.INPUT_PROMPT
+  nameWithType: Constants.INPUT_PROMPT
+- uid: GameEngine.Constants.LAMP_ITEM_ID
+  name: LAMP_ITEM_ID
+  href: api/GameEngine.Constants.html#GameEngine_Constants_LAMP_ITEM_ID
+  commentId: F:GameEngine.Constants.LAMP_ITEM_ID
+  fullName: GameEngine.Constants.LAMP_ITEM_ID
+  nameWithType: Constants.LAMP_ITEM_ID
+- uid: GameEngine.Constants.LAMP_OUT_OF_FUEL_FLAG_ID
+  name: LAMP_OUT_OF_FUEL_FLAG_ID
+  href: api/GameEngine.Constants.html#GameEngine_Constants_LAMP_OUT_OF_FUEL_FLAG_ID
+  commentId: F:GameEngine.Constants.LAMP_OUT_OF_FUEL_FLAG_ID
+  fullName: GameEngine.Constants.LAMP_OUT_OF_FUEL_FLAG_ID
+  nameWithType: Constants.LAMP_OUT_OF_FUEL_FLAG_ID
+- uid: GameEngine.Constants.LOADING_HELP_TEXT
+  name: LOADING_HELP_TEXT
+  href: api/GameEngine.Constants.html#GameEngine_Constants_LOADING_HELP_TEXT
+  commentId: F:GameEngine.Constants.LOADING_HELP_TEXT
+  fullName: GameEngine.Constants.LOADING_HELP_TEXT
+  nameWithType: Constants.LOADING_HELP_TEXT
+- uid: GameEngine.Constants.LOADING_TEXT
+  name: LOADING_TEXT
+  href: api/GameEngine.Constants.html#GameEngine_Constants_LOADING_TEXT
+  commentId: F:GameEngine.Constants.LOADING_TEXT
+  fullName: GameEngine.Constants.LOADING_TEXT
+  nameWithType: Constants.LOADING_TEXT
+- uid: GameEngine.Constants.ROOM_ID_UNSET
+  name: ROOM_ID_UNSET
+  href: api/GameEngine.Constants.html#GameEngine_Constants_ROOM_ID_UNSET
+  commentId: F:GameEngine.Constants.ROOM_ID_UNSET
+  fullName: GameEngine.Constants.ROOM_ID_UNSET
+  nameWithType: Constants.ROOM_ID_UNSET
+- uid: GameEngine.Constants.SETUP_ERROR_HEADER_TEXT
+  name: SETUP_ERROR_HEADER_TEXT
+  href: api/GameEngine.Constants.html#GameEngine_Constants_SETUP_ERROR_HEADER_TEXT
+  commentId: F:GameEngine.Constants.SETUP_ERROR_HEADER_TEXT
+  fullName: GameEngine.Constants.SETUP_ERROR_HEADER_TEXT
+  nameWithType: Constants.SETUP_ERROR_HEADER_TEXT
+- uid: GameEngine.Constants.STANDARD_DIRECTIONS
+  name: STANDARD_DIRECTIONS
+  href: api/GameEngine.Constants.html#GameEngine_Constants_STANDARD_DIRECTIONS
+  commentId: F:GameEngine.Constants.STANDARD_DIRECTIONS
+  fullName: GameEngine.Constants.STANDARD_DIRECTIONS
+  nameWithType: Constants.STANDARD_DIRECTIONS
+- uid: GameEngine.Constants.WORD_ID_UNSET
+  name: WORD_ID_UNSET
+  href: api/GameEngine.Constants.html#GameEngine_Constants_WORD_ID_UNSET
+  commentId: F:GameEngine.Constants.WORD_ID_UNSET
+  fullName: GameEngine.Constants.WORD_ID_UNSET
+  nameWithType: Constants.WORD_ID_UNSET
 - uid: GameEngine.Engine
   name: Engine
   href: api/GameEngine.Engine.html
@@ -22,6 +175,15 @@ references:
   fullName.vb: GameEngine.Engine.New()
   nameWithType: Engine.Engine()
   nameWithType.vb: Engine.New()
+- uid: GameEngine.Engine.#ctor(GameEngine.IGameOutput)
+  name: Engine(IGameOutput)
+  href: api/GameEngine.Engine.html#GameEngine_Engine__ctor_GameEngine_IGameOutput_
+  commentId: M:GameEngine.Engine.#ctor(GameEngine.IGameOutput)
+  name.vb: New(IGameOutput)
+  fullName: GameEngine.Engine.Engine(GameEngine.IGameOutput)
+  fullName.vb: GameEngine.Engine.New(GameEngine.IGameOutput)
+  nameWithType: Engine.Engine(IGameOutput)
+  nameWithType.vb: Engine.New(IGameOutput)
 - uid: GameEngine.Engine.#ctor*
   name: Engine
   href: api/GameEngine.Engine.html#GameEngine_Engine__ctor_
@@ -189,36 +351,319 @@ references:
   isSpec: "True"
   fullName: GameEngine.GameData.ActionCommand.ObjectId
   nameWithType: ActionCommand.ObjectId
+- uid: GameEngine.GameData.ActionCommand.Parameter2
+  name: Parameter2
+  href: api/GameEngine.GameData.ActionCommand.html#GameEngine_GameData_ActionCommand_Parameter2
+  commentId: P:GameEngine.GameData.ActionCommand.Parameter2
+  fullName: GameEngine.GameData.ActionCommand.Parameter2
+  nameWithType: ActionCommand.Parameter2
+- uid: GameEngine.GameData.ActionCommand.Parameter2*
+  name: Parameter2
+  href: api/GameEngine.GameData.ActionCommand.html#GameEngine_GameData_ActionCommand_Parameter2_
+  commentId: Overload:GameEngine.GameData.ActionCommand.Parameter2
+  isSpec: "True"
+  fullName: GameEngine.GameData.ActionCommand.Parameter2
+  nameWithType: ActionCommand.Parameter2
 - uid: GameEngine.GameData.ActionCommands
   name: ActionCommands
   href: api/GameEngine.GameData.ActionCommands.html
   commentId: T:GameEngine.GameData.ActionCommands
   fullName: GameEngine.GameData.ActionCommands
   nameWithType: ActionCommands
+- uid: GameEngine.GameData.ActionCommands.AlwaysGetItem
+  name: AlwaysGetItem
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_AlwaysGetItem
+  commentId: F:GameEngine.GameData.ActionCommands.AlwaysGetItem
+  fullName: GameEngine.GameData.ActionCommands.AlwaysGetItem
+  nameWithType: ActionCommands.AlwaysGetItem
+- uid: GameEngine.GameData.ActionCommands.ClearDarkness
+  name: ClearDarkness
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_ClearDarkness
+  commentId: F:GameEngine.GameData.ActionCommands.ClearDarkness
+  fullName: GameEngine.GameData.ActionCommands.ClearDarkness
+  nameWithType: ActionCommands.ClearDarkness
+- uid: GameEngine.GameData.ActionCommands.ClearFlag
+  name: ClearFlag
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_ClearFlag
+  commentId: F:GameEngine.GameData.ActionCommands.ClearFlag
+  fullName: GameEngine.GameData.ActionCommands.ClearFlag
+  nameWithType: ActionCommands.ClearFlag
+- uid: GameEngine.GameData.ActionCommands.ClearFlagZero
+  name: ClearFlagZero
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_ClearFlagZero
+  commentId: F:GameEngine.GameData.ActionCommands.ClearFlagZero
+  fullName: GameEngine.GameData.ActionCommands.ClearFlagZero
+  nameWithType: ActionCommands.ClearFlagZero
+- uid: GameEngine.GameData.ActionCommands.ClearScreen
+  name: ClearScreen
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_ClearScreen
+  commentId: F:GameEngine.GameData.ActionCommands.ClearScreen
+  fullName: GameEngine.GameData.ActionCommands.ClearScreen
+  nameWithType: ActionCommands.ClearScreen
+- uid: GameEngine.GameData.ActionCommands.ContinueActions
+  name: ContinueActions
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_ContinueActions
+  commentId: F:GameEngine.GameData.ActionCommands.ContinueActions
+  fullName: GameEngine.GameData.ActionCommands.ContinueActions
+  nameWithType: ActionCommands.ContinueActions
+- uid: GameEngine.GameData.ActionCommands.DecrementCounter
+  name: DecrementCounter
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_DecrementCounter
+  commentId: F:GameEngine.GameData.ActionCommands.DecrementCounter
+  fullName: GameEngine.GameData.ActionCommands.DecrementCounter
+  nameWithType: ActionCommands.DecrementCounter
+- uid: GameEngine.GameData.ActionCommands.Delay
+  name: Delay
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_Delay
+  commentId: F:GameEngine.GameData.ActionCommands.Delay
+  fullName: GameEngine.GameData.ActionCommands.Delay
+  nameWithType: ActionCommands.Delay
+- uid: GameEngine.GameData.ActionCommands.Die
+  name: Die
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_Die
+  commentId: F:GameEngine.GameData.ActionCommands.Die
+  fullName: GameEngine.GameData.ActionCommands.Die
+  nameWithType: ActionCommands.Die
+- uid: GameEngine.GameData.ActionCommands.DisplayCounter
+  name: DisplayCounter
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_DisplayCounter
+  commentId: F:GameEngine.GameData.ActionCommands.DisplayCounter
+  fullName: GameEngine.GameData.ActionCommands.DisplayCounter
+  nameWithType: ActionCommands.DisplayCounter
+- uid: GameEngine.GameData.ActionCommands.DisplayInventory
+  name: DisplayInventory
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_DisplayInventory
+  commentId: F:GameEngine.GameData.ActionCommands.DisplayInventory
+  fullName: GameEngine.GameData.ActionCommands.DisplayInventory
+  nameWithType: ActionCommands.DisplayInventory
 - uid: GameEngine.GameData.ActionCommands.DisplayMessage
   name: DisplayMessage
   href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_DisplayMessage
   commentId: F:GameEngine.GameData.ActionCommands.DisplayMessage
   fullName: GameEngine.GameData.ActionCommands.DisplayMessage
   nameWithType: ActionCommands.DisplayMessage
+- uid: GameEngine.GameData.ActionCommands.DisplayRoom
+  name: DisplayRoom
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_DisplayRoom
+  commentId: F:GameEngine.GameData.ActionCommands.DisplayRoom
+  fullName: GameEngine.GameData.ActionCommands.DisplayRoom
+  nameWithType: ActionCommands.DisplayRoom
+- uid: GameEngine.GameData.ActionCommands.DisplayRoomAlternate
+  name: DisplayRoomAlternate
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_DisplayRoomAlternate
+  commentId: F:GameEngine.GameData.ActionCommands.DisplayRoomAlternate
+  fullName: GameEngine.GameData.ActionCommands.DisplayRoomAlternate
+  nameWithType: ActionCommands.DisplayRoomAlternate
+- uid: GameEngine.GameData.ActionCommands.DisplayScore
+  name: DisplayScore
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_DisplayScore
+  commentId: F:GameEngine.GameData.ActionCommands.DisplayScore
+  fullName: GameEngine.GameData.ActionCommands.DisplayScore
+  nameWithType: ActionCommands.DisplayScore
+- uid: GameEngine.GameData.ActionCommands.DropItem
+  name: DropItem
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_DropItem
+  commentId: F:GameEngine.GameData.ActionCommands.DropItem
+  fullName: GameEngine.GameData.ActionCommands.DropItem
+  nameWithType: ActionCommands.DropItem
+- uid: GameEngine.GameData.ActionCommands.ExchangeCounter
+  name: ExchangeCounter
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_ExchangeCounter
+  commentId: F:GameEngine.GameData.ActionCommands.ExchangeCounter
+  fullName: GameEngine.GameData.ActionCommands.ExchangeCounter
+  nameWithType: ActionCommands.ExchangeCounter
+- uid: GameEngine.GameData.ActionCommands.ExchangeItemRooms
+  name: ExchangeItemRooms
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_ExchangeItemRooms
+  commentId: F:GameEngine.GameData.ActionCommands.ExchangeItemRooms
+  fullName: GameEngine.GameData.ActionCommands.ExchangeItemRooms
+  nameWithType: ActionCommands.ExchangeItemRooms
+- uid: GameEngine.GameData.ActionCommands.ExchangeRoomRegister
+  name: ExchangeRoomRegister
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_ExchangeRoomRegister
+  commentId: F:GameEngine.GameData.ActionCommands.ExchangeRoomRegister
+  fullName: GameEngine.GameData.ActionCommands.ExchangeRoomRegister
+  nameWithType: ActionCommands.ExchangeRoomRegister
+- uid: GameEngine.GameData.ActionCommands.ExchangeRoomWithStore
+  name: ExchangeRoomWithStore
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_ExchangeRoomWithStore
+  commentId: F:GameEngine.GameData.ActionCommands.ExchangeRoomWithStore
+  fullName: GameEngine.GameData.ActionCommands.ExchangeRoomWithStore
+  nameWithType: ActionCommands.ExchangeRoomWithStore
+- uid: GameEngine.GameData.ActionCommands.Finish
+  name: Finish
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_Finish
+  commentId: F:GameEngine.GameData.ActionCommands.Finish
+  fullName: GameEngine.GameData.ActionCommands.Finish
+  nameWithType: ActionCommands.Finish
+- uid: GameEngine.GameData.ActionCommands.GetItem
+  name: GetItem
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_GetItem
+  commentId: F:GameEngine.GameData.ActionCommands.GetItem
+  fullName: GameEngine.GameData.ActionCommands.GetItem
+  nameWithType: ActionCommands.GetItem
+- uid: GameEngine.GameData.ActionCommands.GoToRoom
+  name: GoToRoom
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_GoToRoom
+  commentId: F:GameEngine.GameData.ActionCommands.GoToRoom
+  fullName: GameEngine.GameData.ActionCommands.GoToRoom
+  nameWithType: ActionCommands.GoToRoom
+- uid: GameEngine.GameData.ActionCommands.IncrementCounter
+  name: IncrementCounter
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_IncrementCounter
+  commentId: F:GameEngine.GameData.ActionCommands.IncrementCounter
+  fullName: GameEngine.GameData.ActionCommands.IncrementCounter
+  nameWithType: ActionCommands.IncrementCounter
+- uid: GameEngine.GameData.ActionCommands.MoveItemToRoom
+  name: MoveItemToRoom
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_MoveItemToRoom
+  commentId: F:GameEngine.GameData.ActionCommands.MoveItemToRoom
+  fullName: GameEngine.GameData.ActionCommands.MoveItemToRoom
+  nameWithType: ActionCommands.MoveItemToRoom
+- uid: GameEngine.GameData.ActionCommands.MoveItemToStoreRoom
+  name: MoveItemToStoreRoom
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_MoveItemToStoreRoom
+  commentId: F:GameEngine.GameData.ActionCommands.MoveItemToStoreRoom
+  fullName: GameEngine.GameData.ActionCommands.MoveItemToStoreRoom
+  nameWithType: ActionCommands.MoveItemToStoreRoom
+- uid: GameEngine.GameData.ActionCommands.MoveItemToStoreRoomAndSuppressDescription
+  name: MoveItemToStoreRoomAndSuppressDescription
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_MoveItemToStoreRoomAndSuppressDescription
+  commentId: F:GameEngine.GameData.ActionCommands.MoveItemToStoreRoomAndSuppressDescription
+  fullName: GameEngine.GameData.ActionCommands.MoveItemToStoreRoomAndSuppressDescription
+  nameWithType: ActionCommands.MoveItemToStoreRoomAndSuppressDescription
 - uid: GameEngine.GameData.ActionCommands.MoveToRoom
   name: MoveToRoom
   href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_MoveToRoom
   commentId: F:GameEngine.GameData.ActionCommands.MoveToRoom
   fullName: GameEngine.GameData.ActionCommands.MoveToRoom
   nameWithType: ActionCommands.MoveToRoom
+- uid: GameEngine.GameData.ActionCommands.NewLine
+  name: NewLine
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_NewLine
+  commentId: F:GameEngine.GameData.ActionCommands.NewLine
+  fullName: GameEngine.GameData.ActionCommands.NewLine
+  nameWithType: ActionCommands.NewLine
+- uid: GameEngine.GameData.ActionCommands.NoCommand
+  name: NoCommand
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_NoCommand
+  commentId: F:GameEngine.GameData.ActionCommands.NoCommand
+  fullName: GameEngine.GameData.ActionCommands.NoCommand
+  nameWithType: ActionCommands.NoCommand
+- uid: GameEngine.GameData.ActionCommands.ProcessDrop
+  name: ProcessDrop
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_ProcessDrop
+  commentId: F:GameEngine.GameData.ActionCommands.ProcessDrop
+  fullName: GameEngine.GameData.ActionCommands.ProcessDrop
+  nameWithType: ActionCommands.ProcessDrop
+- uid: GameEngine.GameData.ActionCommands.ProcessGo
+  name: ProcessGo
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_ProcessGo
+  commentId: F:GameEngine.GameData.ActionCommands.ProcessGo
+  fullName: GameEngine.GameData.ActionCommands.ProcessGo
+  nameWithType: ActionCommands.ProcessGo
+- uid: GameEngine.GameData.ActionCommands.ProcessHelp
+  name: ProcessHelp
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_ProcessHelp
+  commentId: F:GameEngine.GameData.ActionCommands.ProcessHelp
+  fullName: GameEngine.GameData.ActionCommands.ProcessHelp
+  nameWithType: ActionCommands.ProcessHelp
+- uid: GameEngine.GameData.ActionCommands.ProcessLook
+  name: ProcessLook
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_ProcessLook
+  commentId: F:GameEngine.GameData.ActionCommands.ProcessLook
+  fullName: GameEngine.GameData.ActionCommands.ProcessLook
+  nameWithType: ActionCommands.ProcessLook
+- uid: GameEngine.GameData.ActionCommands.ProcessQuit
+  name: ProcessQuit
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_ProcessQuit
+  commentId: F:GameEngine.GameData.ActionCommands.ProcessQuit
+  fullName: GameEngine.GameData.ActionCommands.ProcessQuit
+  nameWithType: ActionCommands.ProcessQuit
+- uid: GameEngine.GameData.ActionCommands.ProcessScore
+  name: ProcessScore
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_ProcessScore
+  commentId: F:GameEngine.GameData.ActionCommands.ProcessScore
+  fullName: GameEngine.GameData.ActionCommands.ProcessScore
+  nameWithType: ActionCommands.ProcessScore
+- uid: GameEngine.GameData.ActionCommands.ProcessTake
+  name: ProcessTake
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_ProcessTake
+  commentId: F:GameEngine.GameData.ActionCommands.ProcessTake
+  fullName: GameEngine.GameData.ActionCommands.ProcessTake
+  nameWithType: ActionCommands.ProcessTake
 - uid: GameEngine.GameData.ActionCommands.PutItemInRoom
   name: PutItemInRoom
   href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_PutItemInRoom
   commentId: F:GameEngine.GameData.ActionCommands.PutItemInRoom
   fullName: GameEngine.GameData.ActionCommands.PutItemInRoom
   nameWithType: ActionCommands.PutItemInRoom
+- uid: GameEngine.GameData.ActionCommands.PutItemWhereOtherItemIs
+  name: PutItemWhereOtherItemIs
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_PutItemWhereOtherItemIs
+  commentId: F:GameEngine.GameData.ActionCommands.PutItemWhereOtherItemIs
+  fullName: GameEngine.GameData.ActionCommands.PutItemWhereOtherItemIs
+  nameWithType: ActionCommands.PutItemWhereOtherItemIs
+- uid: GameEngine.GameData.ActionCommands.RefillLight
+  name: RefillLight
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_RefillLight
+  commentId: F:GameEngine.GameData.ActionCommands.RefillLight
+  fullName: GameEngine.GameData.ActionCommands.RefillLight
+  nameWithType: ActionCommands.RefillLight
 - uid: GameEngine.GameData.ActionCommands.RemoveItemFromRoom
   name: RemoveItemFromRoom
   href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_RemoveItemFromRoom
   commentId: F:GameEngine.GameData.ActionCommands.RemoveItemFromRoom
   fullName: GameEngine.GameData.ActionCommands.RemoveItemFromRoom
   nameWithType: ActionCommands.RemoveItemFromRoom
+- uid: GameEngine.GameData.ActionCommands.SaveGame
+  name: SaveGame
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_SaveGame
+  commentId: F:GameEngine.GameData.ActionCommands.SaveGame
+  fullName: GameEngine.GameData.ActionCommands.SaveGame
+  nameWithType: ActionCommands.SaveGame
+- uid: GameEngine.GameData.ActionCommands.SayNoun
+  name: SayNoun
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_SayNoun
+  commentId: F:GameEngine.GameData.ActionCommands.SayNoun
+  fullName: GameEngine.GameData.ActionCommands.SayNoun
+  nameWithType: ActionCommands.SayNoun
+- uid: GameEngine.GameData.ActionCommands.SayNounAndNewLine
+  name: SayNounAndNewLine
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_SayNounAndNewLine
+  commentId: F:GameEngine.GameData.ActionCommands.SayNounAndNewLine
+  fullName: GameEngine.GameData.ActionCommands.SayNounAndNewLine
+  nameWithType: ActionCommands.SayNounAndNewLine
+- uid: GameEngine.GameData.ActionCommands.SetCounter
+  name: SetCounter
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_SetCounter
+  commentId: F:GameEngine.GameData.ActionCommands.SetCounter
+  fullName: GameEngine.GameData.ActionCommands.SetCounter
+  nameWithType: ActionCommands.SetCounter
+- uid: GameEngine.GameData.ActionCommands.SetDarkness
+  name: SetDarkness
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_SetDarkness
+  commentId: F:GameEngine.GameData.ActionCommands.SetDarkness
+  fullName: GameEngine.GameData.ActionCommands.SetDarkness
+  nameWithType: ActionCommands.SetDarkness
+- uid: GameEngine.GameData.ActionCommands.SetFlag
+  name: SetFlag
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_SetFlag
+  commentId: F:GameEngine.GameData.ActionCommands.SetFlag
+  fullName: GameEngine.GameData.ActionCommands.SetFlag
+  nameWithType: ActionCommands.SetFlag
+- uid: GameEngine.GameData.ActionCommands.SetFlagZero
+  name: SetFlagZero
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_SetFlagZero
+  commentId: F:GameEngine.GameData.ActionCommands.SetFlagZero
+  fullName: GameEngine.GameData.ActionCommands.SetFlagZero
+  nameWithType: ActionCommands.SetFlagZero
+- uid: GameEngine.GameData.ActionCommands.SubtractFromCounter
+  name: SubtractFromCounter
+  href: api/GameEngine.GameData.ActionCommands.html#GameEngine_GameData_ActionCommands_SubtractFromCounter
+  commentId: F:GameEngine.GameData.ActionCommands.SubtractFromCounter
+  fullName: GameEngine.GameData.ActionCommands.SubtractFromCounter
+  nameWithType: ActionCommands.SubtractFromCounter
 - uid: GameEngine.GameData.ActionCondition
   name: ActionCondition
   href: api/GameEngine.GameData.ActionCondition.html
@@ -257,18 +702,126 @@ references:
   commentId: T:GameEngine.GameData.ActionConditions
   fullName: GameEngine.GameData.ActionConditions
   nameWithType: ActionConditions
+- uid: GameEngine.GameData.ActionConditions.CounterIsEqualTo
+  name: CounterIsEqualTo
+  href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_CounterIsEqualTo
+  commentId: F:GameEngine.GameData.ActionConditions.CounterIsEqualTo
+  fullName: GameEngine.GameData.ActionConditions.CounterIsEqualTo
+  nameWithType: ActionConditions.CounterIsEqualTo
+- uid: GameEngine.GameData.ActionConditions.CounterIsGreaterThan
+  name: CounterIsGreaterThan
+  href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_CounterIsGreaterThan
+  commentId: F:GameEngine.GameData.ActionConditions.CounterIsGreaterThan
+  fullName: GameEngine.GameData.ActionConditions.CounterIsGreaterThan
+  nameWithType: ActionConditions.CounterIsGreaterThan
+- uid: GameEngine.GameData.ActionConditions.CounterIsLessThanOrEqualTo
+  name: CounterIsLessThanOrEqualTo
+  href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_CounterIsLessThanOrEqualTo
+  commentId: F:GameEngine.GameData.ActionConditions.CounterIsLessThanOrEqualTo
+  fullName: GameEngine.GameData.ActionConditions.CounterIsLessThanOrEqualTo
+  nameWithType: ActionConditions.CounterIsLessThanOrEqualTo
+- uid: GameEngine.GameData.ActionConditions.FlagIsClear
+  name: FlagIsClear
+  href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_FlagIsClear
+  commentId: F:GameEngine.GameData.ActionConditions.FlagIsClear
+  fullName: GameEngine.GameData.ActionConditions.FlagIsClear
+  nameWithType: ActionConditions.FlagIsClear
+- uid: GameEngine.GameData.ActionConditions.FlagIsSet
+  name: FlagIsSet
+  href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_FlagIsSet
+  commentId: F:GameEngine.GameData.ActionConditions.FlagIsSet
+  fullName: GameEngine.GameData.ActionConditions.FlagIsSet
+  nameWithType: ActionConditions.FlagIsSet
+- uid: GameEngine.GameData.ActionConditions.ItemIsInOriginalRoom
+  name: ItemIsInOriginalRoom
+  href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_ItemIsInOriginalRoom
+  commentId: F:GameEngine.GameData.ActionConditions.ItemIsInOriginalRoom
+  fullName: GameEngine.GameData.ActionConditions.ItemIsInOriginalRoom
+  nameWithType: ActionConditions.ItemIsInOriginalRoom
+- uid: GameEngine.GameData.ActionConditions.ItemIsInStoreRoom
+  name: ItemIsInStoreRoom
+  href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_ItemIsInStoreRoom
+  commentId: F:GameEngine.GameData.ActionConditions.ItemIsInStoreRoom
+  fullName: GameEngine.GameData.ActionConditions.ItemIsInStoreRoom
+  nameWithType: ActionConditions.ItemIsInStoreRoom
+- uid: GameEngine.GameData.ActionConditions.ItemIsNotInOriginalRoom
+  name: ItemIsNotInOriginalRoom
+  href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_ItemIsNotInOriginalRoom
+  commentId: F:GameEngine.GameData.ActionConditions.ItemIsNotInOriginalRoom
+  fullName: GameEngine.GameData.ActionConditions.ItemIsNotInOriginalRoom
+  nameWithType: ActionConditions.ItemIsNotInOriginalRoom
+- uid: GameEngine.GameData.ActionConditions.ItemIsNotInStoreRoom
+  name: ItemIsNotInStoreRoom
+  href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_ItemIsNotInStoreRoom
+  commentId: F:GameEngine.GameData.ActionConditions.ItemIsNotInStoreRoom
+  fullName: GameEngine.GameData.ActionConditions.ItemIsNotInStoreRoom
+  nameWithType: ActionConditions.ItemIsNotInStoreRoom
+- uid: GameEngine.GameData.ActionConditions.ItemIsUnavailable
+  name: ItemIsUnavailable
+  href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_ItemIsUnavailable
+  commentId: F:GameEngine.GameData.ActionConditions.ItemIsUnavailable
+  fullName: GameEngine.GameData.ActionConditions.ItemIsUnavailable
+  nameWithType: ActionConditions.ItemIsUnavailable
+- uid: GameEngine.GameData.ActionConditions.Parameter
+  name: Parameter
+  href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_Parameter
+  commentId: F:GameEngine.GameData.ActionConditions.Parameter
+  fullName: GameEngine.GameData.ActionConditions.Parameter
+  nameWithType: ActionConditions.Parameter
+- uid: GameEngine.GameData.ActionConditions.PlayerDoesNotHaveItem
+  name: PlayerDoesNotHaveItem
+  href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_PlayerDoesNotHaveItem
+  commentId: F:GameEngine.GameData.ActionConditions.PlayerDoesNotHaveItem
+  fullName: GameEngine.GameData.ActionConditions.PlayerDoesNotHaveItem
+  nameWithType: ActionConditions.PlayerDoesNotHaveItem
+- uid: GameEngine.GameData.ActionConditions.PlayerHasAnyItems
+  name: PlayerHasAnyItems
+  href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_PlayerHasAnyItems
+  commentId: F:GameEngine.GameData.ActionConditions.PlayerHasAnyItems
+  fullName: GameEngine.GameData.ActionConditions.PlayerHasAnyItems
+  nameWithType: ActionConditions.PlayerHasAnyItems
 - uid: GameEngine.GameData.ActionConditions.PlayerHasItem
   name: PlayerHasItem
   href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_PlayerHasItem
   commentId: F:GameEngine.GameData.ActionConditions.PlayerHasItem
   fullName: GameEngine.GameData.ActionConditions.PlayerHasItem
   nameWithType: ActionConditions.PlayerHasItem
+- uid: GameEngine.GameData.ActionConditions.PlayerHasItemOrItemInRoom
+  name: PlayerHasItemOrItemInRoom
+  href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_PlayerHasItemOrItemInRoom
+  commentId: F:GameEngine.GameData.ActionConditions.PlayerHasItemOrItemInRoom
+  fullName: GameEngine.GameData.ActionConditions.PlayerHasItemOrItemInRoom
+  nameWithType: ActionConditions.PlayerHasItemOrItemInRoom
+- uid: GameEngine.GameData.ActionConditions.PlayerHasNoItems
+  name: PlayerHasNoItems
+  href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_PlayerHasNoItems
+  commentId: F:GameEngine.GameData.ActionConditions.PlayerHasNoItems
+  fullName: GameEngine.GameData.ActionConditions.PlayerHasNoItems
+  nameWithType: ActionConditions.PlayerHasNoItems
+- uid: GameEngine.GameData.ActionConditions.PlayerInRoom
+  name: PlayerInRoom
+  href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_PlayerInRoom
+  commentId: F:GameEngine.GameData.ActionConditions.PlayerInRoom
+  fullName: GameEngine.GameData.ActionConditions.PlayerInRoom
+  nameWithType: ActionConditions.PlayerInRoom
 - uid: GameEngine.GameData.ActionConditions.PlayerInRoomWithItem
   name: PlayerInRoomWithItem
   href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_PlayerInRoomWithItem
   commentId: F:GameEngine.GameData.ActionConditions.PlayerInRoomWithItem
   fullName: GameEngine.GameData.ActionConditions.PlayerInRoomWithItem
   nameWithType: ActionConditions.PlayerInRoomWithItem
+- uid: GameEngine.GameData.ActionConditions.PlayerNotInRoom
+  name: PlayerNotInRoom
+  href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_PlayerNotInRoom
+  commentId: F:GameEngine.GameData.ActionConditions.PlayerNotInRoom
+  fullName: GameEngine.GameData.ActionConditions.PlayerNotInRoom
+  nameWithType: ActionConditions.PlayerNotInRoom
+- uid: GameEngine.GameData.ActionConditions.PlayerNotInRoomWithItem
+  name: PlayerNotInRoomWithItem
+  href: api/GameEngine.GameData.ActionConditions.html#GameEngine_GameData_ActionConditions_PlayerNotInRoomWithItem
+  commentId: F:GameEngine.GameData.ActionConditions.PlayerNotInRoomWithItem
+  fullName: GameEngine.GameData.ActionConditions.PlayerNotInRoomWithItem
+  nameWithType: ActionConditions.PlayerNotInRoomWithItem
 - uid: GameEngine.GameData.BaseGameObject
   name: BaseGameObject
   href: api/GameEngine.GameData.BaseGameObject.html
@@ -380,15 +933,15 @@ references:
   isSpec: "True"
   fullName: GameEngine.GameData.GameDatabase.Items
   nameWithType: GameDatabase.Items
-- uid: GameEngine.GameData.GameDatabase.Load(System.String,System.String,System.Boolean)
-  name: Load(string, string, bool)
-  href: api/GameEngine.GameData.GameDatabase.html#GameEngine_GameData_GameDatabase_Load_System_String_System_String_System_Boolean_
-  commentId: M:GameEngine.GameData.GameDatabase.Load(System.String,System.String,System.Boolean)
-  name.vb: Load(String, String, Boolean)
-  fullName: GameEngine.GameData.GameDatabase.Load(string, string, bool)
-  fullName.vb: GameEngine.GameData.GameDatabase.Load(String, String, Boolean)
-  nameWithType: GameDatabase.Load(string, string, bool)
-  nameWithType.vb: GameDatabase.Load(String, String, Boolean)
+- uid: GameEngine.GameData.GameDatabase.Load(System.String,System.String,System.Boolean,GameEngine.IGameOutput)
+  name: Load(string, string, bool, IGameOutput?)
+  href: api/GameEngine.GameData.GameDatabase.html#GameEngine_GameData_GameDatabase_Load_System_String_System_String_System_Boolean_GameEngine_IGameOutput_
+  commentId: M:GameEngine.GameData.GameDatabase.Load(System.String,System.String,System.Boolean,GameEngine.IGameOutput)
+  name.vb: Load(String, String, Boolean, IGameOutput)
+  fullName: GameEngine.GameData.GameDatabase.Load(string, string, bool, GameEngine.IGameOutput?)
+  fullName.vb: GameEngine.GameData.GameDatabase.Load(String, String, Boolean, GameEngine.IGameOutput)
+  nameWithType: GameDatabase.Load(string, string, bool, IGameOutput?)
+  nameWithType.vb: GameDatabase.Load(String, String, Boolean, IGameOutput)
 - uid: GameEngine.GameData.GameDatabase.Load*
   name: Load
   href: api/GameEngine.GameData.GameDatabase.html#GameEngine_GameData_GameDatabase_Load_
@@ -435,6 +988,22 @@ references:
   isSpec: "True"
   fullName: GameEngine.GameData.GameDatabase.Rooms
   nameWithType: GameDatabase.Rooms
+- uid: GameEngine.GameData.GameDatabase.Save(System.String,System.String,System.Boolean,GameEngine.IGameOutput)
+  name: Save(string, string, bool, IGameOutput?)
+  href: api/GameEngine.GameData.GameDatabase.html#GameEngine_GameData_GameDatabase_Save_System_String_System_String_System_Boolean_GameEngine_IGameOutput_
+  commentId: M:GameEngine.GameData.GameDatabase.Save(System.String,System.String,System.Boolean,GameEngine.IGameOutput)
+  name.vb: Save(String, String, Boolean, IGameOutput)
+  fullName: GameEngine.GameData.GameDatabase.Save(string, string, bool, GameEngine.IGameOutput?)
+  fullName.vb: GameEngine.GameData.GameDatabase.Save(String, String, Boolean, GameEngine.IGameOutput)
+  nameWithType: GameDatabase.Save(string, string, bool, IGameOutput?)
+  nameWithType.vb: GameDatabase.Save(String, String, Boolean, IGameOutput)
+- uid: GameEngine.GameData.GameDatabase.Save*
+  name: Save
+  href: api/GameEngine.GameData.GameDatabase.html#GameEngine_GameData_GameDatabase_Save_
+  commentId: Overload:GameEngine.GameData.GameDatabase.Save
+  isSpec: "True"
+  fullName: GameEngine.GameData.GameDatabase.Save
+  nameWithType: GameDatabase.Save
 - uid: GameEngine.GameData.GameDatabase.StartingRoomId
   name: StartingRoomId
   href: api/GameEngine.GameData.GameDatabase.html#GameEngine_GameData_GameDatabase_StartingRoomId
@@ -583,6 +1152,19 @@ references:
   isSpec: "True"
   fullName: GameEngine.GameData.Item.Name
   nameWithType: Item.Name
+- uid: GameEngine.GameData.Item.OriginalRoomId
+  name: OriginalRoomId
+  href: api/GameEngine.GameData.Item.html#GameEngine_GameData_Item_OriginalRoomId
+  commentId: P:GameEngine.GameData.Item.OriginalRoomId
+  fullName: GameEngine.GameData.Item.OriginalRoomId
+  nameWithType: Item.OriginalRoomId
+- uid: GameEngine.GameData.Item.OriginalRoomId*
+  name: OriginalRoomId
+  href: api/GameEngine.GameData.Item.html#GameEngine_GameData_Item_OriginalRoomId_
+  commentId: Overload:GameEngine.GameData.Item.OriginalRoomId
+  isSpec: "True"
+  fullName: GameEngine.GameData.Item.OriginalRoomId
+  nameWithType: Item.OriginalRoomId
 - uid: GameEngine.GameData.Item.ShortName
   name: ShortName
   href: api/GameEngine.GameData.Item.html#GameEngine_GameData_Item_ShortName
@@ -897,3 +1479,59 @@ references:
   commentId: F:GameEngine.GameData.WordTypes.Verb
   fullName: GameEngine.GameData.WordTypes.Verb
   nameWithType: WordTypes.Verb
+- uid: GameEngine.IGameOutput
+  name: IGameOutput
+  href: api/GameEngine.IGameOutput.html
+  commentId: T:GameEngine.IGameOutput
+  fullName: GameEngine.IGameOutput
+  nameWithType: IGameOutput
+- uid: GameEngine.IGameOutput.Write(System.String)
+  name: Write(string?)
+  href: api/GameEngine.IGameOutput.html#GameEngine_IGameOutput_Write_System_String_
+  commentId: M:GameEngine.IGameOutput.Write(System.String)
+  name.vb: Write(String)
+  fullName: GameEngine.IGameOutput.Write(string?)
+  fullName.vb: GameEngine.IGameOutput.Write(String)
+  nameWithType: IGameOutput.Write(string?)
+  nameWithType.vb: IGameOutput.Write(String)
+- uid: GameEngine.IGameOutput.Write(System.String,System.ConsoleColor)
+  name: Write(string?, ConsoleColor)
+  href: api/GameEngine.IGameOutput.html#GameEngine_IGameOutput_Write_System_String_System_ConsoleColor_
+  commentId: M:GameEngine.IGameOutput.Write(System.String,System.ConsoleColor)
+  name.vb: Write(String, ConsoleColor)
+  fullName: GameEngine.IGameOutput.Write(string?, System.ConsoleColor)
+  fullName.vb: GameEngine.IGameOutput.Write(String, System.ConsoleColor)
+  nameWithType: IGameOutput.Write(string?, ConsoleColor)
+  nameWithType.vb: IGameOutput.Write(String, ConsoleColor)
+- uid: GameEngine.IGameOutput.Write*
+  name: Write
+  href: api/GameEngine.IGameOutput.html#GameEngine_IGameOutput_Write_
+  commentId: Overload:GameEngine.IGameOutput.Write
+  isSpec: "True"
+  fullName: GameEngine.IGameOutput.Write
+  nameWithType: IGameOutput.Write
+- uid: GameEngine.IGameOutput.WriteLine(System.String)
+  name: WriteLine(string?)
+  href: api/GameEngine.IGameOutput.html#GameEngine_IGameOutput_WriteLine_System_String_
+  commentId: M:GameEngine.IGameOutput.WriteLine(System.String)
+  name.vb: WriteLine(String)
+  fullName: GameEngine.IGameOutput.WriteLine(string?)
+  fullName.vb: GameEngine.IGameOutput.WriteLine(String)
+  nameWithType: IGameOutput.WriteLine(string?)
+  nameWithType.vb: IGameOutput.WriteLine(String)
+- uid: GameEngine.IGameOutput.WriteLine(System.String,System.ConsoleColor)
+  name: WriteLine(string?, ConsoleColor)
+  href: api/GameEngine.IGameOutput.html#GameEngine_IGameOutput_WriteLine_System_String_System_ConsoleColor_
+  commentId: M:GameEngine.IGameOutput.WriteLine(System.String,System.ConsoleColor)
+  name.vb: WriteLine(String, ConsoleColor)
+  fullName: GameEngine.IGameOutput.WriteLine(string?, System.ConsoleColor)
+  fullName.vb: GameEngine.IGameOutput.WriteLine(String, System.ConsoleColor)
+  nameWithType: IGameOutput.WriteLine(string?, ConsoleColor)
+  nameWithType.vb: IGameOutput.WriteLine(String, ConsoleColor)
+- uid: GameEngine.IGameOutput.WriteLine*
+  name: WriteLine
+  href: api/GameEngine.IGameOutput.html#GameEngine_IGameOutput_WriteLine_
+  commentId: Overload:GameEngine.IGameOutput.WriteLine
+  isSpec: "True"
+  fullName: GameEngine.IGameOutput.WriteLine
+  nameWithType: IGameOutput.WriteLine

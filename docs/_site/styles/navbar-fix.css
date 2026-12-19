@@ -1,0 +1,101 @@
+/* Fix for the DocFX default template navbar.
+ * The template injects the full TOC tree into the fixed header; without this
+ * override the nested lists stack vertically and the header covers the screen.
+ * Keep top-level navigation horizontal and collapse deep nesting. */
+
+header .navbar {
+  min-height: 50px;
+}
+
+header .navbar-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+}
+
+header .navbar-nav > li {
+  display: inline-block;
+  float: none;
+  position: relative;
+}
+
+header .navbar-nav > li > a {
+  border-radius: 0;
+}
+
+/* Nested TOC levels must not stack inside the header. Show only one level
+ * as a dropdown on hover/focus; deeper levels stay hidden. */
+header .navbar-nav li > ul {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1001;
+  min-width: 220px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 5px 0;
+  margin: 0;
+  list-style: none;
+  background-color: #222;
+  border: 1px solid #080808;
+  border-radius: 4px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+}
+
+header .navbar-nav > li:hover > ul,
+header .navbar-nav > li:focus-within > ul {
+  display: block;
+}
+
+header .navbar-nav li li ul {
+  display: none !important;
+}
+
+header .navbar-nav ul li {
+  display: block;
+  float: none;
+}
+
+header .navbar-nav ul li a {
+  display: block;
+  padding: 5px 20px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+/* The expand stubs are sidebar affordances; they break the navbar layout. */
+header .navbar-nav .expand-stub {
+  display: none;
+}
+
+/* Constrain the brand logo so it can't blow up the fixed header. */
+header .navbar-brand #logo {
+  width: auto;
+  height: 40px;
+  max-width: none;
+}
+
+/* On small screens keep Bootstrap's hamburger behavior: everything stacks
+ * inside the collapsible panel instead of overflowing the fixed header. */
+@media (max-width: 767px) {
+  header .navbar-nav {
+    display: block;
+  }
+
+  header .navbar-nav > li {
+    display: block;
+  }
+
+  header .navbar-nav li > ul {
+    display: block;
+    position: static;
+    min-width: 0;
+    max-height: none;
+    box-shadow: none;
+    border: 0;
+    background-color: transparent;
+    padding-left: 20px;
+  }
+}

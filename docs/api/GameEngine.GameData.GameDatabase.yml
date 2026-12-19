@@ -9,10 +9,11 @@ items:
   - GameEngine.GameData.GameDatabase.Actions
   - GameEngine.GameData.GameDatabase.Description
   - GameEngine.GameData.GameDatabase.Items
-  - GameEngine.GameData.GameDatabase.Load(System.String,System.String,System.Boolean)
+  - GameEngine.GameData.GameDatabase.Load(System.String,System.String,System.Boolean,GameEngine.IGameOutput)
   - GameEngine.GameData.GameDatabase.Messages
   - GameEngine.GameData.GameDatabase.Name
   - GameEngine.GameData.GameDatabase.Rooms
+  - GameEngine.GameData.GameDatabase.Save(System.String,System.String,System.Boolean,GameEngine.IGameOutput)
   - GameEngine.GameData.GameDatabase.StartingRoomId
   - GameEngine.GameData.GameDatabase.TreasureRoomId
   - GameEngine.GameData.GameDatabase.Words
@@ -419,16 +420,60 @@ items:
   nameWithType.vb: GameDatabase.New()
   fullName.vb: GameEngine.GameData.GameDatabase.New()
   name.vb: New()
-- uid: GameEngine.GameData.GameDatabase.Load(System.String,System.String,System.Boolean)
-  commentId: M:GameEngine.GameData.GameDatabase.Load(System.String,System.String,System.Boolean)
-  id: Load(System.String,System.String,System.Boolean)
+- uid: GameEngine.GameData.GameDatabase.Save(System.String,System.String,System.Boolean,GameEngine.IGameOutput)
+  commentId: M:GameEngine.GameData.GameDatabase.Save(System.String,System.String,System.Boolean,GameEngine.IGameOutput)
+  id: Save(System.String,System.String,System.Boolean,GameEngine.IGameOutput)
   parent: GameEngine.GameData.GameDatabase
   langs:
   - csharp
   - vb
-  name: Load(string, string, bool)
-  nameWithType: GameDatabase.Load(string, string, bool)
-  fullName: GameEngine.GameData.GameDatabase.Load(string, string, bool)
+  name: Save(string, string, bool, IGameOutput?)
+  nameWithType: GameDatabase.Save(string, string, bool, IGameOutput?)
+  fullName: GameEngine.GameData.GameDatabase.Save(string, string, bool, GameEngine.IGameOutput?)
+  type: Method
+  source:
+    remote:
+      path: GameEngine/GameData/GameDatabase.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: Save
+    path: ../GameEngine/GameData/GameDatabase.cs
+    startLine: 149
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  summary: Save the <code>GameDatabase</code> object to a JSON file.
+  example: []
+  syntax:
+    content: public void Save(string saveDirectory, string databaseFileName, bool debug = false, IGameOutput? output = null)
+    parameters:
+    - id: saveDirectory
+      type: System.String
+      description: The directory to save file.
+    - id: databaseFileName
+      type: System.String
+      description: The file name for the database.
+    - id: debug
+      type: System.Boolean
+      description: Whether to write the serialized database to the console.
+    - id: output
+      type: GameEngine.IGameOutput
+      description: The output surface for debug statements. Defaults to the console.
+    content.vb: Public Sub Save(saveDirectory As String, databaseFileName As String, debug As Boolean = False, output As IGameOutput = Nothing)
+  overload: GameEngine.GameData.GameDatabase.Save*
+  nameWithType.vb: GameDatabase.Save(String, String, Boolean, IGameOutput)
+  fullName.vb: GameEngine.GameData.GameDatabase.Save(String, String, Boolean, GameEngine.IGameOutput)
+  name.vb: Save(String, String, Boolean, IGameOutput)
+- uid: GameEngine.GameData.GameDatabase.Load(System.String,System.String,System.Boolean,GameEngine.IGameOutput)
+  commentId: M:GameEngine.GameData.GameDatabase.Load(System.String,System.String,System.Boolean,GameEngine.IGameOutput)
+  id: Load(System.String,System.String,System.Boolean,GameEngine.IGameOutput)
+  parent: GameEngine.GameData.GameDatabase
+  langs:
+  - csharp
+  - vb
+  name: Load(string, string, bool, IGameOutput?)
+  nameWithType: GameDatabase.Load(string, string, bool, IGameOutput?)
+  fullName: GameEngine.GameData.GameDatabase.Load(string, string, bool, GameEngine.IGameOutput?)
   type: Method
   source:
     remote:
@@ -437,12 +482,12 @@ items:
       repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
     id: Load
     path: ../GameEngine/GameData/GameDatabase.cs
-    startLine: 162
+    startLine: 163
   assemblies:
   - GameEngine
   namespace: GameEngine.GameData
   syntax:
-    content: public void Load(string saveDirectory, string databaseFileName, bool debug = false)
+    content: public void Load(string saveDirectory, string databaseFileName, bool debug = false, IGameOutput? output = null)
     parameters:
     - id: saveDirectory
       type: System.String
@@ -450,11 +495,13 @@ items:
       type: System.String
     - id: debug
       type: System.Boolean
-    content.vb: Public Sub Load(saveDirectory As String, databaseFileName As String, debug As Boolean = False)
+    - id: output
+      type: GameEngine.IGameOutput
+    content.vb: Public Sub Load(saveDirectory As String, databaseFileName As String, debug As Boolean = False, output As IGameOutput = Nothing)
   overload: GameEngine.GameData.GameDatabase.Load*
-  nameWithType.vb: GameDatabase.Load(String, String, Boolean)
-  fullName.vb: GameEngine.GameData.GameDatabase.Load(String, String, Boolean)
-  name.vb: Load(String, String, Boolean)
+  nameWithType.vb: GameDatabase.Load(String, String, Boolean, IGameOutput)
+  fullName.vb: GameEngine.GameData.GameDatabase.Load(String, String, Boolean, GameEngine.IGameOutput)
+  name.vb: Load(String, String, Boolean, IGameOutput)
 references:
 - uid: GameEngine.GameData
   commentId: N:GameEngine.GameData
@@ -1105,12 +1152,12 @@ references:
   nameWithType.vb: GameDatabase.New
   fullName.vb: GameEngine.GameData.GameDatabase.New
   name.vb: New
-- uid: GameEngine.GameData.GameDatabase.Load*
-  commentId: Overload:GameEngine.GameData.GameDatabase.Load
-  href: GameEngine.GameData.GameDatabase.html#GameEngine_GameData_GameDatabase_Load_System_String_System_String_System_Boolean_
-  name: Load
-  nameWithType: GameDatabase.Load
-  fullName: GameEngine.GameData.GameDatabase.Load
+- uid: GameEngine.GameData.GameDatabase.Save*
+  commentId: Overload:GameEngine.GameData.GameDatabase.Save
+  href: GameEngine.GameData.GameDatabase.html#GameEngine_GameData_GameDatabase_Save_System_String_System_String_System_Boolean_GameEngine_IGameOutput_
+  name: Save
+  nameWithType: GameDatabase.Save
+  fullName: GameEngine.GameData.GameDatabase.Save
 - uid: System.Boolean
   commentId: T:System.Boolean
   parent: System
@@ -1122,3 +1169,21 @@ references:
   nameWithType.vb: Boolean
   fullName.vb: Boolean
   name.vb: Boolean
+- uid: GameEngine.IGameOutput
+  commentId: T:GameEngine.IGameOutput
+  parent: GameEngine
+  href: GameEngine.IGameOutput.html
+  name: IGameOutput
+  nameWithType: IGameOutput
+  fullName: GameEngine.IGameOutput
+- uid: GameEngine
+  commentId: N:GameEngine
+  name: GameEngine
+  nameWithType: GameEngine
+  fullName: GameEngine
+- uid: GameEngine.GameData.GameDatabase.Load*
+  commentId: Overload:GameEngine.GameData.GameDatabase.Load
+  href: GameEngine.GameData.GameDatabase.html#GameEngine_GameData_GameDatabase_Load_System_String_System_String_System_Boolean_GameEngine_IGameOutput_
+  name: Load
+  nameWithType: GameDatabase.Load
+  fullName: GameEngine.GameData.GameDatabase.Load

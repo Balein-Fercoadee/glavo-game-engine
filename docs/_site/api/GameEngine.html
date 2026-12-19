@@ -14,13 +14,13 @@
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
       <link rel="stylesheet" href="../styles/main.css">
+      <link rel="stylesheet" href="../styles/navbar-fix.css">
       <meta property="docfx:navrel" content="../toc.html">
       <meta property="docfx:tocrel" content="../toc.html">
     
     <meta property="docfx:rel" content="../">
     
-  </head>
-  <body data-spy="scroll" data-target="#affix" data-offset="120">
+  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
     <div id="wrapper">
       <header>
 
@@ -35,7 +35,7 @@
               </button>
 
               <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
+                <img id="logo" class="svg" src="../logo.png" alt="">
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -78,10 +78,24 @@
     <h3 id="classes">
 Classes
 </h3>
+      <h4><a class="xref" href="GameEngine.ConsoleGameOutput.html">ConsoleGameOutput</a></h4>
+      <section><p>An <a class="xref" href="GameEngine.IGameOutput.html">IGameOutput</a> implementation that writes to the console.</p>
+</section>
+      <h4><a class="xref" href="GameEngine.Constants.html">Constants</a></h4>
+      <section></section>
       <h4><a class="xref" href="GameEngine.Engine.html">Engine</a></h4>
       <section><p>Engine contains the main game loop as well as
 all of the supporting function of a game:</p>
 <ul><li>Loading of a game database.</li><li>Loading and saving of a game session.</li><li>Iterpreting user input into game actions.</li></ul>
+</section>
+    <h3 id="interfaces">
+Interfaces
+</h3>
+      <h4><a class="xref" href="GameEngine.IGameOutput.html">IGameOutput</a></h4>
+      <section><p>Abstraction over the output surface used by the game engine.</p>
+<p>Mirrors the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.console.write#system-console-write(system-string)">Write(string)</a> and
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.console.writeline#system-console-writeline(system-string)">WriteLine(string)</a> methods so that game logic can
+produce output without depending on the console directly.</p>
 </section>
 
 

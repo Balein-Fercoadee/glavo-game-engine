@@ -14,13 +14,13 @@
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
       <link rel="stylesheet" href="../styles/main.css">
+      <link rel="stylesheet" href="../styles/navbar-fix.css">
       <meta property="docfx:navrel" content="../toc.html">
       <meta property="docfx:tocrel" content="../toc.html">
     
     <meta property="docfx:rel" content="../">
     
-  </head>
-  <body data-spy="scroll" data-target="#affix" data-offset="120">
+  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
     <div id="wrapper">
       <header>
 
@@ -35,7 +35,7 @@
               </button>
 
               <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
+                <img id="logo" class="svg" src="../logo.png" alt="">
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -121,7 +121,7 @@ all of the supporting function of a game:</p>
     <a href="https://github.com/Balein-Fercoadee/glavo-game-engine/new/main/apiSpec/new?filename=GameEngine_Engine__ctor.md&amp;value=---%0Auid%3A%20GameEngine.Engine.%23ctor%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/Balein-Fercoadee/glavo-game-engine/blob/main/GameEngine/Engine.cs/#L19">View Source</a>
+    <a href="https://github.com/Balein-Fercoadee/glavo-game-engine/blob/main/GameEngine/Engine.cs/#L21">View Source</a>
   </span>
   <a id="GameEngine_Engine__ctor_" data-uid="GameEngine.Engine.#ctor*"></a>
   <h4 id="GameEngine_Engine__ctor" data-uid="GameEngine.Engine.#ctor">Engine()</h4>
@@ -131,6 +131,40 @@ all of the supporting function of a game:</p>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Engine()</code></pre>
   </div>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/Balein-Fercoadee/glavo-game-engine/new/main/apiSpec/new?filename=GameEngine_Engine__ctor_GameEngine_IGameOutput_.md&amp;value=---%0Auid%3A%20GameEngine.Engine.%23ctor(GameEngine.IGameOutput)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/Balein-Fercoadee/glavo-game-engine/blob/main/GameEngine/Engine.cs/#L29">View Source</a>
+  </span>
+  <a id="GameEngine_Engine__ctor_" data-uid="GameEngine.Engine.#ctor*"></a>
+  <h4 id="GameEngine_Engine__ctor_GameEngine_IGameOutput_" data-uid="GameEngine.Engine.#ctor(GameEngine.IGameOutput)">Engine(IGameOutput)</h4>
+  <div class="markdown level1 summary"><p>Creates an engine that writes its output to the provided output surface.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Engine(IGameOutput output)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="GameEngine.IGameOutput.html">IGameOutput</a></td>
+        <td><span class="parametername">output</span></td>
+        <td><p>The output surface for game messages.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
   <h3 id="methods">Methods
 </h3>
   <span class="small pull-right mobile-hide">
@@ -138,7 +172,7 @@ all of the supporting function of a game:</p>
     <a href="https://github.com/Balein-Fercoadee/glavo-game-engine/new/main/apiSpec/new?filename=GameEngine_Engine_GameLoop_System_String___.md&amp;value=---%0Auid%3A%20GameEngine.Engine.GameLoop(System.String%5B%5D)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/Balein-Fercoadee/glavo-game-engine/blob/main/GameEngine/Engine.cs/#L28">View Source</a>
+    <a href="https://github.com/Balein-Fercoadee/glavo-game-engine/blob/main/GameEngine/Engine.cs/#L39">View Source</a>
   </span>
   <a id="GameEngine_Engine_GameLoop_" data-uid="GameEngine.Engine.GameLoop*"></a>
   <h4 id="GameEngine_Engine_GameLoop_System_String___" data-uid="GameEngine.Engine.GameLoop(System.String[])">GameLoop(string[])</h4>

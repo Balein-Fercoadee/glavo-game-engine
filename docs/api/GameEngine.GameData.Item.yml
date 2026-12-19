@@ -11,6 +11,7 @@ items:
   - GameEngine.GameData.Item.Id
   - GameEngine.GameData.Item.IsTreasure
   - GameEngine.GameData.Item.Name
+  - GameEngine.GameData.Item.OriginalRoomId
   - GameEngine.GameData.Item.ShortName
   langs:
   - csharp
@@ -115,6 +116,35 @@ items:
   overload: GameEngine.GameData.Item.Id*
   implements:
   - GameEngine.GameData.IIdentifiable.Id
+- uid: GameEngine.GameData.Item.OriginalRoomId
+  commentId: P:GameEngine.GameData.Item.OriginalRoomId
+  id: OriginalRoomId
+  parent: GameEngine.GameData.Item
+  langs:
+  - csharp
+  - vb
+  name: OriginalRoomId
+  nameWithType: Item.OriginalRoomId
+  fullName: GameEngine.GameData.Item.OriginalRoomId
+  type: Property
+  source:
+    remote:
+      path: GameEngine/GameData/Item.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: OriginalRoomId
+    path: ../GameEngine/GameData/Item.cs
+    startLine: 13
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: public int OriginalRoomId { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property OriginalRoomId As Integer
+  overload: GameEngine.GameData.Item.OriginalRoomId*
 - uid: GameEngine.GameData.Item.IsTreasure
   commentId: P:GameEngine.GameData.Item.IsTreasure
   id: IsTreasure
@@ -133,7 +163,7 @@ items:
       repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
     id: IsTreasure
     path: ../GameEngine/GameData/Item.cs
-    startLine: 21
+    startLine: 23
   assemblies:
   - GameEngine
   namespace: GameEngine.GameData
@@ -176,7 +206,7 @@ items:
       repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
     id: Description
     path: ../GameEngine/GameData/Item.cs
-    startLine: 26
+    startLine: 28
   assemblies:
   - GameEngine
   namespace: GameEngine.GameData
@@ -207,7 +237,7 @@ items:
       repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
     id: Name
     path: ../GameEngine/GameData/Item.cs
-    startLine: 31
+    startLine: 33
   assemblies:
   - GameEngine
   namespace: GameEngine.GameData
@@ -238,7 +268,7 @@ items:
       repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
     id: ShortName
     path: ../GameEngine/GameData/Item.cs
-    startLine: 38
+    startLine: 40
   assemblies:
   - GameEngine
   namespace: GameEngine.GameData
@@ -275,7 +305,7 @@ items:
       repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
     id: .ctor
     path: ../GameEngine/GameData/Item.cs
-    startLine: 40
+    startLine: 42
   assemblies:
   - GameEngine
   namespace: GameEngine.GameData
@@ -589,6 +619,12 @@ references:
   nameWithType.vb: Integer
   fullName.vb: Integer
   name.vb: Integer
+- uid: GameEngine.GameData.Item.OriginalRoomId*
+  commentId: Overload:GameEngine.GameData.Item.OriginalRoomId
+  href: GameEngine.GameData.Item.html#GameEngine_GameData_Item_OriginalRoomId
+  name: OriginalRoomId
+  nameWithType: Item.OriginalRoomId
+  fullName: GameEngine.GameData.Item.OriginalRoomId
 - uid: GameEngine.GameData.Item.IsTreasure*
   commentId: Overload:GameEngine.GameData.Item.IsTreasure
   href: GameEngine.GameData.Item.html#GameEngine_GameData_Item_IsTreasure

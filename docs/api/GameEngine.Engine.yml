@@ -6,6 +6,7 @@ items:
   parent: GameEngine
   children:
   - GameEngine.Engine.#ctor
+  - GameEngine.Engine.#ctor(GameEngine.IGameOutput)
   - GameEngine.Engine.GameLoop(System.String[])
   langs:
   - csharp
@@ -64,7 +65,7 @@ items:
       repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
     id: .ctor
     path: ../GameEngine/Engine.cs
-    startLine: 18
+    startLine: 20
   assemblies:
   - GameEngine
   namespace: GameEngine
@@ -75,6 +76,41 @@ items:
   nameWithType.vb: Engine.New()
   fullName.vb: GameEngine.Engine.New()
   name.vb: New()
+- uid: GameEngine.Engine.#ctor(GameEngine.IGameOutput)
+  commentId: M:GameEngine.Engine.#ctor(GameEngine.IGameOutput)
+  id: '#ctor(GameEngine.IGameOutput)'
+  parent: GameEngine.Engine
+  langs:
+  - csharp
+  - vb
+  name: Engine(IGameOutput)
+  nameWithType: Engine.Engine(IGameOutput)
+  fullName: GameEngine.Engine.Engine(GameEngine.IGameOutput)
+  type: Constructor
+  source:
+    remote:
+      path: GameEngine/Engine.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: .ctor
+    path: ../GameEngine/Engine.cs
+    startLine: 28
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  summary: Creates an engine that writes its output to the provided output surface.
+  example: []
+  syntax:
+    content: public Engine(IGameOutput output)
+    parameters:
+    - id: output
+      type: GameEngine.IGameOutput
+      description: The output surface for game messages.
+    content.vb: Public Sub New(output As IGameOutput)
+  overload: GameEngine.Engine.#ctor*
+  nameWithType.vb: Engine.New(IGameOutput)
+  fullName.vb: GameEngine.Engine.New(GameEngine.IGameOutput)
+  name.vb: New(IGameOutput)
 - uid: GameEngine.Engine.GameLoop(System.String[])
   commentId: M:GameEngine.Engine.GameLoop(System.String[])
   id: GameLoop(System.String[])
@@ -93,7 +129,7 @@ items:
       repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
     id: GameLoop
     path: ../GameEngine/Engine.cs
-    startLine: 27
+    startLine: 38
   assemblies:
   - GameEngine
   namespace: GameEngine
@@ -364,6 +400,13 @@ references:
   nameWithType.vb: Engine.New
   fullName.vb: GameEngine.Engine.New
   name.vb: New
+- uid: GameEngine.IGameOutput
+  commentId: T:GameEngine.IGameOutput
+  parent: GameEngine
+  href: GameEngine.IGameOutput.html
+  name: IGameOutput
+  nameWithType: IGameOutput
+  fullName: GameEngine.IGameOutput
 - uid: GameEngine.Engine.GameLoop*
   commentId: Overload:GameEngine.Engine.GameLoop
   href: GameEngine.Engine.html#GameEngine_Engine_GameLoop_System_String___

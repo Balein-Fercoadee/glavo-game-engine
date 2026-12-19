@@ -4,9 +4,18 @@ items:
   name: GameEngine
   type: Namespace
   items:
+  - uid: GameEngine.ConsoleGameOutput
+    name: ConsoleGameOutput
+    type: Class
+  - uid: GameEngine.Constants
+    name: Constants
+    type: Class
   - uid: GameEngine.Engine
     name: Engine
     type: Class
+  - uid: GameEngine.IGameOutput
+    name: IGameOutput
+    type: Interface
 - uid: GameEngine.GameData
   name: GameEngine.GameData
   type: Namespace

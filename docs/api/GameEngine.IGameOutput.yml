@@ -1,0 +1,292 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameEngine.IGameOutput
+  commentId: T:GameEngine.IGameOutput
+  id: IGameOutput
+  parent: GameEngine
+  children:
+  - GameEngine.IGameOutput.Write(System.String)
+  - GameEngine.IGameOutput.Write(System.String,System.ConsoleColor)
+  - GameEngine.IGameOutput.WriteLine(System.String)
+  - GameEngine.IGameOutput.WriteLine(System.String,System.ConsoleColor)
+  langs:
+  - csharp
+  - vb
+  name: IGameOutput
+  nameWithType: IGameOutput
+  fullName: GameEngine.IGameOutput
+  type: Interface
+  source:
+    remote:
+      path: GameEngine/IGameOutput.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: IGameOutput
+    path: ../GameEngine/IGameOutput.cs
+    startLine: 8
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  summary: >-
+    Abstraction over the output surface used by the game engine.
+
+
+    <p>Mirrors the <xref href="System.Console.Write(System.String)" data-throw-if-not-resolved="false"></xref> and
+
+    <xref href="System.Console.WriteLine(System.String)" data-throw-if-not-resolved="false"></xref> methods so that game logic can
+
+    produce output without depending on the console directly.</p>
+  example: []
+  syntax:
+    content: public interface IGameOutput
+    content.vb: Public Interface IGameOutput
+  derivedClasses:
+  - GameEngine.ConsoleGameOutput
+- uid: GameEngine.IGameOutput.Write(System.String)
+  commentId: M:GameEngine.IGameOutput.Write(System.String)
+  id: Write(System.String)
+  parent: GameEngine.IGameOutput
+  langs:
+  - csharp
+  - vb
+  name: Write(string?)
+  nameWithType: IGameOutput.Write(string?)
+  fullName: GameEngine.IGameOutput.Write(string?)
+  type: Method
+  source:
+    remote:
+      path: GameEngine/IGameOutput.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: Write
+    path: ../GameEngine/IGameOutput.cs
+    startLine: 13
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  summary: Writes text without a trailing newline.
+  example: []
+  syntax:
+    content: void Write(string? text)
+    parameters:
+    - id: text
+      type: System.String
+    content.vb: Sub Write(text As String)
+  overload: GameEngine.IGameOutput.Write*
+  nameWithType.vb: IGameOutput.Write(String)
+  fullName.vb: GameEngine.IGameOutput.Write(String)
+  name.vb: Write(String)
+- uid: GameEngine.IGameOutput.WriteLine(System.String)
+  commentId: M:GameEngine.IGameOutput.WriteLine(System.String)
+  id: WriteLine(System.String)
+  parent: GameEngine.IGameOutput
+  langs:
+  - csharp
+  - vb
+  name: WriteLine(string?)
+  nameWithType: IGameOutput.WriteLine(string?)
+  fullName: GameEngine.IGameOutput.WriteLine(string?)
+  type: Method
+  source:
+    remote:
+      path: GameEngine/IGameOutput.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: WriteLine
+    path: ../GameEngine/IGameOutput.cs
+    startLine: 18
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  summary: Writes text followed by a newline.
+  example: []
+  syntax:
+    content: void WriteLine(string? text = null)
+    parameters:
+    - id: text
+      type: System.String
+    content.vb: Sub WriteLine(text As String = Nothing)
+  overload: GameEngine.IGameOutput.WriteLine*
+  nameWithType.vb: IGameOutput.WriteLine(String)
+  fullName.vb: GameEngine.IGameOutput.WriteLine(String)
+  name.vb: WriteLine(String)
+- uid: GameEngine.IGameOutput.Write(System.String,System.ConsoleColor)
+  commentId: M:GameEngine.IGameOutput.Write(System.String,System.ConsoleColor)
+  id: Write(System.String,System.ConsoleColor)
+  parent: GameEngine.IGameOutput
+  langs:
+  - csharp
+  - vb
+  name: Write(string?, ConsoleColor)
+  nameWithType: IGameOutput.Write(string?, ConsoleColor)
+  fullName: GameEngine.IGameOutput.Write(string?, System.ConsoleColor)
+  type: Method
+  source:
+    remote:
+      path: GameEngine/IGameOutput.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: Write
+    path: ../GameEngine/IGameOutput.cs
+    startLine: 23
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  summary: Writes text in the specified color without a trailing newline.
+  example: []
+  syntax:
+    content: void Write(string? text, ConsoleColor color)
+    parameters:
+    - id: text
+      type: System.String
+    - id: color
+      type: System.ConsoleColor
+    content.vb: Sub Write(text As String, color As ConsoleColor)
+  overload: GameEngine.IGameOutput.Write*
+  nameWithType.vb: IGameOutput.Write(String, ConsoleColor)
+  fullName.vb: GameEngine.IGameOutput.Write(String, System.ConsoleColor)
+  name.vb: Write(String, ConsoleColor)
+- uid: GameEngine.IGameOutput.WriteLine(System.String,System.ConsoleColor)
+  commentId: M:GameEngine.IGameOutput.WriteLine(System.String,System.ConsoleColor)
+  id: WriteLine(System.String,System.ConsoleColor)
+  parent: GameEngine.IGameOutput
+  langs:
+  - csharp
+  - vb
+  name: WriteLine(string?, ConsoleColor)
+  nameWithType: IGameOutput.WriteLine(string?, ConsoleColor)
+  fullName: GameEngine.IGameOutput.WriteLine(string?, System.ConsoleColor)
+  type: Method
+  source:
+    remote:
+      path: GameEngine/IGameOutput.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: WriteLine
+    path: ../GameEngine/IGameOutput.cs
+    startLine: 28
+  assemblies:
+  - GameEngine
+  namespace: GameEngine
+  summary: Writes text in the specified color followed by a newline.
+  example: []
+  syntax:
+    content: void WriteLine(string? text, ConsoleColor color)
+    parameters:
+    - id: text
+      type: System.String
+    - id: color
+      type: System.ConsoleColor
+    content.vb: Sub WriteLine(text As String, color As ConsoleColor)
+  overload: GameEngine.IGameOutput.WriteLine*
+  nameWithType.vb: IGameOutput.WriteLine(String, ConsoleColor)
+  fullName.vb: GameEngine.IGameOutput.WriteLine(String, System.ConsoleColor)
+  name.vb: WriteLine(String, ConsoleColor)
+references:
+- uid: System.Console.Write(System.String)
+  commentId: M:System.Console.Write(System.String)
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.console.write#system-console-write(system-string)
+  name: Write(string)
+  nameWithType: Console.Write(string)
+  fullName: System.Console.Write(string)
+  nameWithType.vb: Console.Write(String)
+  fullName.vb: System.Console.Write(String)
+  name.vb: Write(String)
+  spec.csharp:
+  - uid: System.Console.Write(System.String)
+    name: Write
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.console.write#system-console-write(system-string)
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: System.Console.Write(System.String)
+    name: Write
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.console.write#system-console-write(system-string)
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Console.WriteLine(System.String)
+  commentId: M:System.Console.WriteLine(System.String)
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.console.writeline#system-console-writeline(system-string)
+  name: WriteLine(string)
+  nameWithType: Console.WriteLine(string)
+  fullName: System.Console.WriteLine(string)
+  nameWithType.vb: Console.WriteLine(String)
+  fullName.vb: System.Console.WriteLine(String)
+  name.vb: WriteLine(String)
+  spec.csharp:
+  - uid: System.Console.WriteLine(System.String)
+    name: WriteLine
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.console.writeline#system-console-writeline(system-string)
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: System.Console.WriteLine(System.String)
+    name: WriteLine
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.console.writeline#system-console-writeline(system-string)
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: GameEngine
+  commentId: N:GameEngine
+  name: GameEngine
+  nameWithType: GameEngine
+  fullName: GameEngine
+- uid: GameEngine.IGameOutput.Write*
+  commentId: Overload:GameEngine.IGameOutput.Write
+  href: GameEngine.IGameOutput.html#GameEngine_IGameOutput_Write_System_String_
+  name: Write
+  nameWithType: IGameOutput.Write
+  fullName: GameEngine.IGameOutput.Write
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: GameEngine.IGameOutput.WriteLine*
+  commentId: Overload:GameEngine.IGameOutput.WriteLine
+  href: GameEngine.IGameOutput.html#GameEngine_IGameOutput_WriteLine_System_String_
+  name: WriteLine
+  nameWithType: IGameOutput.WriteLine
+  fullName: GameEngine.IGameOutput.WriteLine
+- uid: System.ConsoleColor
+  commentId: T:System.ConsoleColor
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.consolecolor
+  name: ConsoleColor
+  nameWithType: ConsoleColor
+  fullName: System.ConsoleColor

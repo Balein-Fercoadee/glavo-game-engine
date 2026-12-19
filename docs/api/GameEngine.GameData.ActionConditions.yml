@@ -5,8 +5,26 @@ items:
   id: ActionConditions
   parent: GameEngine.GameData
   children:
+  - GameEngine.GameData.ActionConditions.CounterIsEqualTo
+  - GameEngine.GameData.ActionConditions.CounterIsGreaterThan
+  - GameEngine.GameData.ActionConditions.CounterIsLessThanOrEqualTo
+  - GameEngine.GameData.ActionConditions.FlagIsClear
+  - GameEngine.GameData.ActionConditions.FlagIsSet
+  - GameEngine.GameData.ActionConditions.ItemIsInOriginalRoom
+  - GameEngine.GameData.ActionConditions.ItemIsInStoreRoom
+  - GameEngine.GameData.ActionConditions.ItemIsNotInOriginalRoom
+  - GameEngine.GameData.ActionConditions.ItemIsNotInStoreRoom
+  - GameEngine.GameData.ActionConditions.ItemIsUnavailable
+  - GameEngine.GameData.ActionConditions.Parameter
+  - GameEngine.GameData.ActionConditions.PlayerDoesNotHaveItem
+  - GameEngine.GameData.ActionConditions.PlayerHasAnyItems
   - GameEngine.GameData.ActionConditions.PlayerHasItem
+  - GameEngine.GameData.ActionConditions.PlayerHasItemOrItemInRoom
+  - GameEngine.GameData.ActionConditions.PlayerHasNoItems
+  - GameEngine.GameData.ActionConditions.PlayerInRoom
   - GameEngine.GameData.ActionConditions.PlayerInRoomWithItem
+  - GameEngine.GameData.ActionConditions.PlayerNotInRoom
+  - GameEngine.GameData.ActionConditions.PlayerNotInRoomWithItem
   langs:
   - csharp
   - vb
@@ -21,7 +39,7 @@ items:
       repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
     id: ActionConditions
     path: ../GameEngine/GameData/Action.cs
-    startLine: 65
+    startLine: 66
   assemblies:
   - GameEngine
   namespace: GameEngine.GameData
@@ -30,6 +48,34 @@ items:
   syntax:
     content: public enum ActionConditions
     content.vb: Public Enum ActionConditions
+- uid: GameEngine.GameData.ActionConditions.Parameter
+  commentId: F:GameEngine.GameData.ActionConditions.Parameter
+  id: Parameter
+  parent: GameEngine.GameData.ActionConditions
+  langs:
+  - csharp
+  - vb
+  name: Parameter
+  nameWithType: ActionConditions.Parameter
+  fullName: GameEngine.GameData.ActionConditions.Parameter
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: Parameter
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 71
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  summary: Always passes; the object id can be used as a command parameter.
+  example: []
+  syntax:
+    content: Parameter = 0
+    return:
+      type: GameEngine.GameData.ActionConditions
 - uid: GameEngine.GameData.ActionConditions.PlayerHasItem
   commentId: F:GameEngine.GameData.ActionConditions.PlayerHasItem
   id: PlayerHasItem
@@ -48,7 +94,7 @@ items:
       repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
     id: PlayerHasItem
     path: ../GameEngine/GameData/Action.cs
-    startLine: 70
+    startLine: 75
   assemblies:
   - GameEngine
   namespace: GameEngine.GameData
@@ -76,7 +122,7 @@ items:
       repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
     id: PlayerInRoomWithItem
     path: ../GameEngine/GameData/Action.cs
-    startLine: 74
+    startLine: 79
   assemblies:
   - GameEngine
   namespace: GameEngine.GameData
@@ -84,6 +130,448 @@ items:
   example: []
   syntax:
     content: PlayerInRoomWithItem = 2
+    return:
+      type: GameEngine.GameData.ActionConditions
+- uid: GameEngine.GameData.ActionConditions.PlayerHasItemOrItemInRoom
+  commentId: F:GameEngine.GameData.ActionConditions.PlayerHasItemOrItemInRoom
+  id: PlayerHasItemOrItemInRoom
+  parent: GameEngine.GameData.ActionConditions
+  langs:
+  - csharp
+  - vb
+  name: PlayerHasItemOrItemInRoom
+  nameWithType: ActionConditions.PlayerHasItemOrItemInRoom
+  fullName: GameEngine.GameData.ActionConditions.PlayerHasItemOrItemInRoom
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: PlayerHasItemOrItemInRoom
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 80
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: PlayerHasItemOrItemInRoom = 3
+    return:
+      type: GameEngine.GameData.ActionConditions
+- uid: GameEngine.GameData.ActionConditions.PlayerInRoom
+  commentId: F:GameEngine.GameData.ActionConditions.PlayerInRoom
+  id: PlayerInRoom
+  parent: GameEngine.GameData.ActionConditions
+  langs:
+  - csharp
+  - vb
+  name: PlayerInRoom
+  nameWithType: ActionConditions.PlayerInRoom
+  fullName: GameEngine.GameData.ActionConditions.PlayerInRoom
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: PlayerInRoom
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 81
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: PlayerInRoom = 4
+    return:
+      type: GameEngine.GameData.ActionConditions
+- uid: GameEngine.GameData.ActionConditions.PlayerNotInRoomWithItem
+  commentId: F:GameEngine.GameData.ActionConditions.PlayerNotInRoomWithItem
+  id: PlayerNotInRoomWithItem
+  parent: GameEngine.GameData.ActionConditions
+  langs:
+  - csharp
+  - vb
+  name: PlayerNotInRoomWithItem
+  nameWithType: ActionConditions.PlayerNotInRoomWithItem
+  fullName: GameEngine.GameData.ActionConditions.PlayerNotInRoomWithItem
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: PlayerNotInRoomWithItem
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 82
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: PlayerNotInRoomWithItem = 5
+    return:
+      type: GameEngine.GameData.ActionConditions
+- uid: GameEngine.GameData.ActionConditions.PlayerDoesNotHaveItem
+  commentId: F:GameEngine.GameData.ActionConditions.PlayerDoesNotHaveItem
+  id: PlayerDoesNotHaveItem
+  parent: GameEngine.GameData.ActionConditions
+  langs:
+  - csharp
+  - vb
+  name: PlayerDoesNotHaveItem
+  nameWithType: ActionConditions.PlayerDoesNotHaveItem
+  fullName: GameEngine.GameData.ActionConditions.PlayerDoesNotHaveItem
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: PlayerDoesNotHaveItem
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 83
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: PlayerDoesNotHaveItem = 6
+    return:
+      type: GameEngine.GameData.ActionConditions
+- uid: GameEngine.GameData.ActionConditions.PlayerNotInRoom
+  commentId: F:GameEngine.GameData.ActionConditions.PlayerNotInRoom
+  id: PlayerNotInRoom
+  parent: GameEngine.GameData.ActionConditions
+  langs:
+  - csharp
+  - vb
+  name: PlayerNotInRoom
+  nameWithType: ActionConditions.PlayerNotInRoom
+  fullName: GameEngine.GameData.ActionConditions.PlayerNotInRoom
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: PlayerNotInRoom
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 84
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: PlayerNotInRoom = 7
+    return:
+      type: GameEngine.GameData.ActionConditions
+- uid: GameEngine.GameData.ActionConditions.FlagIsSet
+  commentId: F:GameEngine.GameData.ActionConditions.FlagIsSet
+  id: FlagIsSet
+  parent: GameEngine.GameData.ActionConditions
+  langs:
+  - csharp
+  - vb
+  name: FlagIsSet
+  nameWithType: ActionConditions.FlagIsSet
+  fullName: GameEngine.GameData.ActionConditions.FlagIsSet
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: FlagIsSet
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 85
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: FlagIsSet = 8
+    return:
+      type: GameEngine.GameData.ActionConditions
+- uid: GameEngine.GameData.ActionConditions.FlagIsClear
+  commentId: F:GameEngine.GameData.ActionConditions.FlagIsClear
+  id: FlagIsClear
+  parent: GameEngine.GameData.ActionConditions
+  langs:
+  - csharp
+  - vb
+  name: FlagIsClear
+  nameWithType: ActionConditions.FlagIsClear
+  fullName: GameEngine.GameData.ActionConditions.FlagIsClear
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: FlagIsClear
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 86
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: FlagIsClear = 9
+    return:
+      type: GameEngine.GameData.ActionConditions
+- uid: GameEngine.GameData.ActionConditions.PlayerHasAnyItems
+  commentId: F:GameEngine.GameData.ActionConditions.PlayerHasAnyItems
+  id: PlayerHasAnyItems
+  parent: GameEngine.GameData.ActionConditions
+  langs:
+  - csharp
+  - vb
+  name: PlayerHasAnyItems
+  nameWithType: ActionConditions.PlayerHasAnyItems
+  fullName: GameEngine.GameData.ActionConditions.PlayerHasAnyItems
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: PlayerHasAnyItems
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 87
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: PlayerHasAnyItems = 10
+    return:
+      type: GameEngine.GameData.ActionConditions
+- uid: GameEngine.GameData.ActionConditions.PlayerHasNoItems
+  commentId: F:GameEngine.GameData.ActionConditions.PlayerHasNoItems
+  id: PlayerHasNoItems
+  parent: GameEngine.GameData.ActionConditions
+  langs:
+  - csharp
+  - vb
+  name: PlayerHasNoItems
+  nameWithType: ActionConditions.PlayerHasNoItems
+  fullName: GameEngine.GameData.ActionConditions.PlayerHasNoItems
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: PlayerHasNoItems
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 88
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: PlayerHasNoItems = 11
+    return:
+      type: GameEngine.GameData.ActionConditions
+- uid: GameEngine.GameData.ActionConditions.ItemIsUnavailable
+  commentId: F:GameEngine.GameData.ActionConditions.ItemIsUnavailable
+  id: ItemIsUnavailable
+  parent: GameEngine.GameData.ActionConditions
+  langs:
+  - csharp
+  - vb
+  name: ItemIsUnavailable
+  nameWithType: ActionConditions.ItemIsUnavailable
+  fullName: GameEngine.GameData.ActionConditions.ItemIsUnavailable
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ItemIsUnavailable
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 89
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ItemIsUnavailable = 12
+    return:
+      type: GameEngine.GameData.ActionConditions
+- uid: GameEngine.GameData.ActionConditions.ItemIsNotInStoreRoom
+  commentId: F:GameEngine.GameData.ActionConditions.ItemIsNotInStoreRoom
+  id: ItemIsNotInStoreRoom
+  parent: GameEngine.GameData.ActionConditions
+  langs:
+  - csharp
+  - vb
+  name: ItemIsNotInStoreRoom
+  nameWithType: ActionConditions.ItemIsNotInStoreRoom
+  fullName: GameEngine.GameData.ActionConditions.ItemIsNotInStoreRoom
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ItemIsNotInStoreRoom
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 90
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ItemIsNotInStoreRoom = 13
+    return:
+      type: GameEngine.GameData.ActionConditions
+- uid: GameEngine.GameData.ActionConditions.ItemIsInStoreRoom
+  commentId: F:GameEngine.GameData.ActionConditions.ItemIsInStoreRoom
+  id: ItemIsInStoreRoom
+  parent: GameEngine.GameData.ActionConditions
+  langs:
+  - csharp
+  - vb
+  name: ItemIsInStoreRoom
+  nameWithType: ActionConditions.ItemIsInStoreRoom
+  fullName: GameEngine.GameData.ActionConditions.ItemIsInStoreRoom
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ItemIsInStoreRoom
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 91
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ItemIsInStoreRoom = 14
+    return:
+      type: GameEngine.GameData.ActionConditions
+- uid: GameEngine.GameData.ActionConditions.CounterIsLessThanOrEqualTo
+  commentId: F:GameEngine.GameData.ActionConditions.CounterIsLessThanOrEqualTo
+  id: CounterIsLessThanOrEqualTo
+  parent: GameEngine.GameData.ActionConditions
+  langs:
+  - csharp
+  - vb
+  name: CounterIsLessThanOrEqualTo
+  nameWithType: ActionConditions.CounterIsLessThanOrEqualTo
+  fullName: GameEngine.GameData.ActionConditions.CounterIsLessThanOrEqualTo
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: CounterIsLessThanOrEqualTo
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 92
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: CounterIsLessThanOrEqualTo = 15
+    return:
+      type: GameEngine.GameData.ActionConditions
+- uid: GameEngine.GameData.ActionConditions.CounterIsGreaterThan
+  commentId: F:GameEngine.GameData.ActionConditions.CounterIsGreaterThan
+  id: CounterIsGreaterThan
+  parent: GameEngine.GameData.ActionConditions
+  langs:
+  - csharp
+  - vb
+  name: CounterIsGreaterThan
+  nameWithType: ActionConditions.CounterIsGreaterThan
+  fullName: GameEngine.GameData.ActionConditions.CounterIsGreaterThan
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: CounterIsGreaterThan
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 93
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: CounterIsGreaterThan = 16
+    return:
+      type: GameEngine.GameData.ActionConditions
+- uid: GameEngine.GameData.ActionConditions.ItemIsInOriginalRoom
+  commentId: F:GameEngine.GameData.ActionConditions.ItemIsInOriginalRoom
+  id: ItemIsInOriginalRoom
+  parent: GameEngine.GameData.ActionConditions
+  langs:
+  - csharp
+  - vb
+  name: ItemIsInOriginalRoom
+  nameWithType: ActionConditions.ItemIsInOriginalRoom
+  fullName: GameEngine.GameData.ActionConditions.ItemIsInOriginalRoom
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ItemIsInOriginalRoom
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 94
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ItemIsInOriginalRoom = 17
+    return:
+      type: GameEngine.GameData.ActionConditions
+- uid: GameEngine.GameData.ActionConditions.ItemIsNotInOriginalRoom
+  commentId: F:GameEngine.GameData.ActionConditions.ItemIsNotInOriginalRoom
+  id: ItemIsNotInOriginalRoom
+  parent: GameEngine.GameData.ActionConditions
+  langs:
+  - csharp
+  - vb
+  name: ItemIsNotInOriginalRoom
+  nameWithType: ActionConditions.ItemIsNotInOriginalRoom
+  fullName: GameEngine.GameData.ActionConditions.ItemIsNotInOriginalRoom
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: ItemIsNotInOriginalRoom
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 95
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: ItemIsNotInOriginalRoom = 18
+    return:
+      type: GameEngine.GameData.ActionConditions
+- uid: GameEngine.GameData.ActionConditions.CounterIsEqualTo
+  commentId: F:GameEngine.GameData.ActionConditions.CounterIsEqualTo
+  id: CounterIsEqualTo
+  parent: GameEngine.GameData.ActionConditions
+  langs:
+  - csharp
+  - vb
+  name: CounterIsEqualTo
+  nameWithType: ActionConditions.CounterIsEqualTo
+  fullName: GameEngine.GameData.ActionConditions.CounterIsEqualTo
+  type: Field
+  source:
+    remote:
+      path: GameEngine/GameData/Action.cs
+      branch: main
+      repo: git@github.com:Balein-Fercoadee/glavo-game-engine.git
+    id: CounterIsEqualTo
+    path: ../GameEngine/GameData/Action.cs
+    startLine: 96
+  assemblies:
+  - GameEngine
+  namespace: GameEngine.GameData
+  syntax:
+    content: CounterIsEqualTo = 19
     return:
       type: GameEngine.GameData.ActionConditions
 references:

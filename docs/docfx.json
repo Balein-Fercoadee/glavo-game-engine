@@ -23,13 +23,23 @@
         ]
       }
     ],
+    "resource": [
+      {
+        "files": [
+          "styles/**",
+          "logo.png"
+        ]
+      }
+    ],
     "output": "_site",
     "template": [
-      "default"
+      "default",
+      "templates/default"
     ],
     "globalMetadata": {
       "_appTitle": "Glavo Game Engine",
-      "_enableSearch": true
+      "_enableSearch": true,
+      "_appLogoPath": "logo.png"
     }
   }
 }

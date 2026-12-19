@@ -4,7 +4,10 @@ items:
   commentId: N:GameEngine
   id: GameEngine
   children:
+  - GameEngine.ConsoleGameOutput
+  - GameEngine.Constants
   - GameEngine.Engine
+  - GameEngine.IGameOutput
   langs:
   - csharp
   - vb
@@ -15,9 +18,33 @@ items:
   assemblies:
   - GameEngine
 references:
+- uid: GameEngine.ConsoleGameOutput
+  commentId: T:GameEngine.ConsoleGameOutput
+  href: GameEngine.ConsoleGameOutput.html
+  name: ConsoleGameOutput
+  nameWithType: ConsoleGameOutput
+  fullName: GameEngine.ConsoleGameOutput
+- uid: GameEngine.Constants
+  commentId: T:GameEngine.Constants
+  href: GameEngine.Constants.html
+  name: Constants
+  nameWithType: Constants
+  fullName: GameEngine.Constants
 - uid: GameEngine.Engine
   commentId: T:GameEngine.Engine
   href: GameEngine.Engine.html
   name: Engine
   nameWithType: Engine
   fullName: GameEngine.Engine
+- uid: GameEngine.IGameOutput
+  commentId: T:GameEngine.IGameOutput
+  parent: GameEngine
+  href: GameEngine.IGameOutput.html
+  name: IGameOutput
+  nameWithType: IGameOutput
+  fullName: GameEngine.IGameOutput
+- uid: GameEngine
+  commentId: N:GameEngine
+  name: GameEngine
+  nameWithType: GameEngine
+  fullName: GameEngine
