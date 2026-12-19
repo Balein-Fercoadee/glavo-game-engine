@@ -22,6 +22,10 @@ public class RecordingGameOutput : IGameOutput
 
     public void WriteLine(string? text = null) => _builder.AppendLine(text);
 
+    public void Write(string? text, ConsoleColor color) => _builder.Append(text);
+
+    public void WriteLine(string? text, ConsoleColor color) => _builder.AppendLine(text);
+
     /// <summary>
     /// Clears all collected output.
     /// </summary>
