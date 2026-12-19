@@ -5,16 +5,16 @@
 
 API documentation is published to [GitHub Pages](https://balein-fercoadee.github.io/glavo-game-engine/).
 
-The goal of this project is to create a text-based game engine in the spirit of the classic text RPG of the 80s.
+The goal of this project is to create a text-based game engine in the spirit of the classic text RPGs of the 80s.
 
 ## Requirements
 
-- .NET 10.0 or greater
+- .NET 10.0 SDK or greater (needed to build, test, and run from the command line)
+
+### Optional
+
 - VSCode with the 'C# Dev Kit' extension installed, or Visual Studio 2022 or greater
-
-If you want to play with the Database Editor in VS Code:
-
-- .NET MAUI extension
+- .NET MAUI extension for VS Code, if you want to run the Database Editor
 
 ## Design
 
@@ -24,8 +24,8 @@ The engine is organized into a few projects:
 | --------- | ------------- |
 | Console UI | The text UI that runs Game Engine |
 | Game Engine | The code that drives the game. All game logic is contained here. |
-| Game Engine Tests | Unit tests that run against Game Engine in the CI/CD pipeline. |
-| Game Database Editor | A MAUI application that allows for the creation and/or editing of game databases. |
+| [Game Engine Tests](./GameEngine_Tests/readme.md) | Unit tests that run against Game Engine in the CI/CD pipeline. |
+| [Game Database Editor](./GameDatabaseEditor/readme.md) | A MAUI application that allows for the creation and/or editing of game databases. |
 
 ## Running a game
 
@@ -183,7 +183,7 @@ The Glavo Game Engine is licensed under the [MIT License](LICENSE).
 
 The Glavo Game Engine is a spiritual port of the SAGA (Scott Adams Graphics Adventures) engine; the file formats are fundamentally different. My intent is to create a C#-first port of the engine that defined text-based games. Partially as an exercise and partially as a homage to someone who steered me towards a lifelong love of computing.
 
-Please support him by visiting [Scott Adams's site](https://www.msadams.com/).
+Please support Scott Adams by visiting [his site](https://www.msadams.com/).
 
 ## AI Disclaimer
 

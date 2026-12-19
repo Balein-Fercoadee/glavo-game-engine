@@ -21,7 +21,26 @@ alternative to editing `.gge` database files by hand.
 
 ## Current limitations
 
-Managing words, items, messages, and actions is not yet implemented.
+Managing words, items, messages, and actions is not yet implemented: the
+editor's Add/Edit/Remove buttons for these object types have no handlers, and
+**Add Word** does nothing. Only rooms can be created, edited, and removed.
+
+## Upcoming work
+
+Planned polish items, roughly in priority order:
+
+1. **CRUD for the remaining object types** — Items, Words, Messages, and
+   Actions. The room editor (popup + draft edit session that commits on Save)
+   already establishes the pattern; each new type mostly replicates it. Items
+   are the simplest warm-up; Actions are the most complex (verb/noun triggers,
+   conditions, and commands with object references) but deliver the most
+   value.
+2. **Save/load safety** — warn about unsaved changes before opening a new or
+   different database, and consider a recent-files list so playtesting doesn't
+   require re-picking the `.gge` file every time.
+3. **Validation and general polish** — guard against duplicate IDs, validate
+   required fields (room names, exit targets, action trigger words), and add
+   quality-of-life touches such as keyboard shortcuts.
 
 See the [repository README](../README.md) for requirements and Windows
 publishing instructions.
