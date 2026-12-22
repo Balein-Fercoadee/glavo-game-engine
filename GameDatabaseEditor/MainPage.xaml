@@ -60,10 +60,10 @@
             </Border>
             
             <Label Grid.Row="2" Grid.Column="0" Text="Starting Room ID:" />
-            <Border Grid.Row="2" Grid.Column="1" Stroke="{Binding SelectedIndex, Converter={StaticResource idToColor}, Source={x:Reference pckStartingRoomId}, Mode=OneWay, x:DataType=Picker}">
+            <Border Grid.Row="2" Grid.Column="1" Stroke="{Binding SelectedIndex, Converter={StaticResource idToColor}, Source={x:Reference pckStartingRoomId}, Mode=OneWay}">
                 <Picker x:Name="pckStartingRoomId"
                         ItemsSource="{Binding Rooms}"
-                        SelectedItem="{Binding StartingRoomId, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckStartingRoomId}, x:DataType=Picker}, Mode=TwoWay}"
+                        SelectedItem="{Binding StartingRoomId, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckStartingRoomId}}, Mode=TwoWay}"
                         WidthRequest="200">
                     <Picker.ItemDisplayBinding>
                         <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}" TargetNullValue="">
@@ -75,10 +75,10 @@
             </Border>
 
             <Label Grid.Row="3" Grid.Column="0" Text="Treasure Room ID:" />
-            <Border Grid.Row="3" Grid.Column="1" Stroke="{Binding SelectedIndex, Converter={StaticResource idToColor}, Source={x:Reference pckTreasureRoomId}, Mode=OneWay, x:DataType=Picker}">
+            <Border Grid.Row="3" Grid.Column="1" Stroke="{Binding SelectedIndex, Converter={StaticResource idToColor}, Source={x:Reference pckTreasureRoomId}, Mode=OneWay}">
                 <Picker x:Name="pckTreasureRoomId"
                         ItemsSource="{Binding Rooms}"
-                        SelectedItem="{Binding TreasureRoomId, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckTreasureRoomId}, x:DataType=Picker}, Mode=TwoWay}"
+                        SelectedItem="{Binding TreasureRoomId, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckTreasureRoomId}}, Mode=TwoWay}"
                         WidthRequest="200">
                     <Picker.ItemDisplayBinding>
                         <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}" TargetNullValue="">

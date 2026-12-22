@@ -5,7 +5,6 @@ namespace GameDatabaseEditor.Views;
 public partial class WordEditorView : ContentView
 {
     private Word? _editedWord;
-    private string _aliasesText = string.Empty;
 
     /// <summary>
     /// Gets or sets the <c>Word</c> to be added/edited.
@@ -16,33 +15,19 @@ public partial class WordEditorView : ContentView
         set
         {
             _editedWord = value;
+
+            // Word does not implement INotifyPropertyChanged, so bindings to its
+            // Id/Name will not refresh on their own. Set the BindingContext first,
+            // then select the Type picker explicitly and force the plain bindings to
+            // re-read. The Aliases entry is handled by a two-way converter bound
+            // directly to Word.Aliases. See readme "Upcoming work" for the proper
+            // model-wide fix planned for later.
+            this.BindingContext = value;
+
             if (value != null)
             {
-                AliasesText = string.Join(", ", value.Aliases);
-            }
-            this.BindingContext = value;
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets the comma-separated aliases shown in the editor. Setting it
-    /// updates the edited word's alias list.
-    /// </summary>
-    public string AliasesText
-    {
-        get => _aliasesText;
-        set
-        {
-            if (_aliasesText == value)
-            {
-                return;
-            }
-            _aliasesText = value;
-            base.OnPropertyChanged(nameof(AliasesText));
-
-            if (_editedWord != null)
-            {
-                _editedWord.Aliases = SplitAliases(value);
+                SelectWordType(value.WordType);
+                RefreshScalarBindings();
             }
         }
     }
@@ -61,10 +46,25 @@ public partial class WordEditorView : ContentView
         };
     }
 
-    private static List<string> SplitAliases(string? text)
+    /// <summary>
+    /// Selects the Type picker entry matching the given word type without triggering
+    /// the SelectedChanged handler's write-back (the value already matches).
+    /// </summary>
+    private void SelectWordType(WordTypes wordType)
     {
-        return string.IsNullOrWhiteSpace(text)
-            ? new List<string>()
-            : text.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
+        var values = (WordTypes[])Enum.GetValues(typeof(WordTypes));
+        pckWordType.SelectedIndex = Array.IndexOf(values, wordType);
+    }
+
+    /// <summary>
+    /// Re-pushes the Id and Name bindings. Because <see cref="Word"/> does not raise
+    /// PropertyChanged, temporarily clearing and restoring the BindingContext forces
+    /// the plain bindings to re-read the current values.
+    /// </summary>
+    private void RefreshScalarBindings()
+    {
+        var context = this.BindingContext;
+        this.BindingContext = null;
+        this.BindingContext = context;
     }
 }

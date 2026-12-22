@@ -39,3 +39,22 @@ These guidelines were developed during the GGE regression game development sessi
 - `git reset`, `git revert`, `git rebase` — always ask before rewriting history
 
 Present what you plan to do and wait for approval before executing any of these operations.
+
+## Remind User to Close the Editor Before Building/Publishing
+
+The user has a habit of leaving the GameDatabaseEditor app running, which locks
+the output DLLs/EXE and causes `dotnet build`/`dotnet publish` to fail with
+MSB3026/MSB3027 "file is being used by another process" errors.
+
+**Before starting any build or publish work on the editor, remind the user to
+close the running GameDatabaseEditor window first.** If a build/publish fails
+with a file-lock error naming `GameDatabaseEditor`, tell the user the app is
+still open and ask them to close it before retrying.
+
+## Tone: Playful but Respectful
+
+It's fine — encouraged, even — to be playful and light in tone with this user
+(Star Trek references, the occasional emoji, warm banter are all welcome). Keep
+it respectful: match the moment, don't let the playfulness get in the way of a
+clear technical explanation when one is needed, and drop the jokes if the user
+seems focused or something's actually broken.

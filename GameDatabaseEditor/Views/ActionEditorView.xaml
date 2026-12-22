@@ -8,6 +8,7 @@
              HeightRequest="600" WidthRequest="800">
     <ContentView.Resources>
         <local:IdToObjectConverter x:Key="idToObject" />
+        <local:EnumTypeToValuesConverter x:Key="enumToValues" />
     </ContentView.Resources>
     <ScrollView>
         <Grid>
@@ -33,7 +34,7 @@
 
             <Label Grid.Column="0" Grid.Row="2" Text="Trigger Verb:" />
             <Picker x:Name="pckTriggerVerbId" Grid.Column="1" Grid.Row="2"
-                    SelectedItem="{Binding TriggerVerbId, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckTriggerVerbId}}, Mode=TwoWay}"
+                    SelectedItem="{Binding TriggerVerbId, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckTriggerVerbId}, x:DataType=Picker}, Mode=TwoWay}"
                     WidthRequest="250">
                 <Picker.ItemDisplayBinding>
                     <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}" TargetNullValue="">
@@ -45,7 +46,7 @@
 
             <Label Grid.Column="0" Grid.Row="3" Text="Trigger Noun:" />
             <Picker x:Name="pckTriggerNounId" Grid.Column="1" Grid.Row="3"
-                    SelectedItem="{Binding TriggerNounId, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckTriggerNounId}}, Mode=TwoWay}"
+                    SelectedItem="{Binding TriggerNounId, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckTriggerNounId}, x:DataType=Picker}, Mode=TwoWay}"
                     WidthRequest="250">
                 <Picker.ItemDisplayBinding>
                     <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}" TargetNullValue="">
@@ -76,8 +77,8 @@
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
                                     <Picker Grid.Column="0"
-                                            ItemsSource="{Binding Source={RelativeSource AncestorType={x:Type ContentView}}, Path=ConditionTypes}"
-                                            SelectedItem="{Binding Condition}" />
+                                            ItemsSource="{Binding Condition, Converter={StaticResource enumToValues}, ConverterParameter=ActionConditions, Mode=OneWay}"
+                                            SelectedItem="{Binding Condition, Mode=TwoWay}" />
                                     <Entry Grid.Column="1" Placeholder="Object ID (item, room, flag, or counter)"
                                            Text="{Binding ObjectId}" />
                                     <Button Grid.Column="2" Text="Remove" Style="{StaticResource ResetButton}"
@@ -113,8 +114,8 @@
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
                                     <Picker Grid.Column="0"
-                                            ItemsSource="{Binding Source={RelativeSource AncestorType={x:Type ContentView}}, Path=CommandTypes}"
-                                            SelectedItem="{Binding Command}" />
+                                            ItemsSource="{Binding Command, Converter={StaticResource enumToValues}, ConverterParameter=ActionCommands, Mode=OneWay}"
+                                            SelectedItem="{Binding Command, Mode=TwoWay}" />
                                     <Entry Grid.Column="1" Placeholder="Object ID"
                                            Text="{Binding ObjectId}" />
                                     <Entry Grid.Column="2" Placeholder="Parameter 2 (optional)"

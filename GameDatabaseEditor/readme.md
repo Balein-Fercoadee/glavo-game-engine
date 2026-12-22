@@ -24,12 +24,25 @@ alternative to editing `.gge` database files by hand.
   commands that refer to it; removing a message clears `DisplayMessage` commands
   that refer to it.
 
-## Current limitations
+## Known build warnings
 
-Words, items, messages, and actions can be added, edited, and removed, but the
-editors are still basic: action conditions and commands take raw object IDs
-rather than pickers for items, messages, and flags, and there is no validation
-yet (duplicate IDs, required fields, or dangling references).
+Publishing the editor produces `XC0045` compiled-binding warnings related to the
+room ID picker bindings in `MainPage.xaml` (Starting/Treasure Room) and
+`RoomEditorView.xaml` (the six exit dropdowns). These warnings are **harmless** —
+the bindings work correctly at runtime in both Debug and Release builds.
+
+### What was tried
+
+Adding `x:DataType=Picker` annotations to suppress these warnings caused the room
+ID dropdowns to stop populating in Release builds (while continuing to work in
+Debug builds). The annotations broke the converter parameter resolution under
+Release optimization. In `MainPage.xaml` they were added in commit `2d716cd`; in
+`RoomEditorView.xaml` they had been present since commit `61fbad2`.
+
+The annotations have been removed from both files to restore correct runtime
+behavior. The warnings remain as an accepted trade-off: they are false positives
+from the compiled binding checker, which cannot verify bindings that use
+`x:Reference` to access Picker properties through a converter parameter.
 
 ## Upcoming work
 
@@ -44,6 +57,20 @@ Planned polish items, roughly in priority order:
 3. **Validation and general polish** — guard against duplicate IDs, validate
    required fields (room names, exit targets, action trigger words), and add
    quality-of-life touches such as keyboard shortcuts.
+4. **Make the data models notify on change** — `Word`, `Item`, `Message`, and
+   `Action` implement only `IIdentifiable`; unlike `Room` and `GameDatabase` they
+   do not extend `BaseGameObject` and their properties are plain auto-properties
+   with no `INotifyPropertyChanged`. As a result, editor bindings to these types
+   do not refresh when the bound object is assigned after the view is constructed.
+   The Word editor currently works around this for the Id and Name fields in
+   code-behind (`WordEditorView` forces a BindingContext refresh in its
+   `EditedWord` setter) and selects the Type picker explicitly; the Aliases field
+   is handled cleanly by a two-way `AliasesConverter` bound directly to
+   `Word.Aliases`. The proper fix is to make these four types extend
+   `BaseGameObject` and convert their properties to backing-field + notify
+   patterns, then remove the remaining per-view workarounds. Verify `.gge`
+   serialization round-trips afterward (events are ignored by `System.Text.Json`,
+   so this is expected to be safe, but confirm with a save/load test).
 
 See the [repository README](../README.md) for requirements and Windows
 publishing instructions.
