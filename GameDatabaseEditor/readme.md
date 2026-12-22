@@ -18,23 +18,26 @@ alternative to editing `.gge` database files by hand.
 - Add a new room with **Add Room**. It is assigned the lowest unused room ID.
 - Remove a selected room from the in-memory database. Exits, the starting and
   treasure rooms, and `MoveToRoom` action commands that refer to it are cleared.
+- Add, edit, and remove words, items, messages, and actions following the same
+  popup editor pattern as rooms. Removing a word clears action triggers that
+  refer to it; removing an item clears room contents and action conditions and
+  commands that refer to it; removing a message clears `DisplayMessage` commands
+  that refer to it.
 
 ## Current limitations
 
-Managing words, items, messages, and actions is not yet implemented: the
-editor's Add/Edit/Remove buttons for these object types have no handlers, and
-**Add Word** does nothing. Only rooms can be created, edited, and removed.
+Words, items, messages, and actions can be added, edited, and removed, but the
+editors are still basic: action conditions and commands take raw object IDs
+rather than pickers for items, messages, and flags, and there is no validation
+yet (duplicate IDs, required fields, or dangling references).
 
 ## Upcoming work
 
 Planned polish items, roughly in priority order:
 
-1. **CRUD for the remaining object types** — Items, Words, Messages, and
-   Actions. The room editor (popup + draft edit session that commits on Save)
-   already establishes the pattern; each new type mostly replicates it. Items
-   are the simplest warm-up; Actions are the most complex (verb/noun triggers,
-   conditions, and commands with object references) but deliver the most
-   value.
+1. **Object pickers for action conditions and commands** — replace the raw
+   object ID entries with pickers populated from the database's items, messages,
+   rooms, and words, keyed by the condition or command type.
 2. **Save/load safety** — warn about unsaved changes before opening a new or
    different database, and consider a recent-files list so playtesting doesn't
    require re-picking the `.gge` file every time.

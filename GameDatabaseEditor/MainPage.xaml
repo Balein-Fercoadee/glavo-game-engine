@@ -168,6 +168,9 @@
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="gameData:Word">
                             <Label Style="{StaticResource sacredWordHighlight}">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer NumberOfTapsRequired="2" Tapped="Word_DoubleTapped" />
+                                </Label.GestureRecognizers>
                                 <Label.Text>
                                     <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}">
                                         <Binding Path="Id" />
@@ -182,10 +185,12 @@
 
             <Button Grid.Row="2" Grid.Column="0" x:Name="btnEditWord"
                     IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, ConverterParameter='word', Source={x:Reference lstWords}, x:DataType=CollectionView}"
-                    Text="Edit Word" />
+                    Text="Edit Word"
+                    Clicked="btnEditWord_Clicked" />
             <Button Grid.Row="2" Grid.Column="2" x:Name="btnRemoveWord"
                     IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, ConverterParameter='word', Source={x:Reference lstWords}, x:DataType=CollectionView}"
-                    Text="Remove Word" />
+                    Text="Remove Word"
+                    Clicked="btnRemoveWord_Clicked" />
         </Grid>
 
         <!-- Item Section -->
@@ -202,12 +207,15 @@
             </Grid.RowDefinitions>
 
             <Label Grid.Row="0" Grid.Column="0" Text="Items"/>
-            <Button Grid.Row="0" Grid.Column="2" x:Name="btnAddItem" Text="Add Item" />
+            <Button Grid.Row="0" Grid.Column="2" x:Name="btnAddItem" Text="Add Item" Clicked="btnAddItem_Clicked" />
             <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3">
                 <CollectionView x:Name="lstItems" ItemsSource="{Binding Items}" SelectionMode="Single">
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="gameData:Item">
                             <Label Style="{StaticResource treasureItem}">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer NumberOfTapsRequired="2" Tapped="Item_DoubleTapped" />
+                                </Label.GestureRecognizers>
                                 <Label.Text>
                                     <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}">
                                         <Binding Path="Id" />
@@ -222,10 +230,12 @@
 
             <Button Grid.Row="2" Grid.Column="0" x:Name="btnEditItem"
                     IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstItems}, x:DataType=CollectionView}"
-                    Text="Edit Item" />
+                    Text="Edit Item"
+                    Clicked="btnEditItem_Clicked" />
             <Button Grid.Row="2" Grid.Column="2" x:Name="btnRemoveItem"
                     IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstItems}, x:DataType=CollectionView}"
-                    Text="Remove Item" />
+                    Text="Remove Item"
+                    Clicked="btnRemoveItem_Clicked" />
         </Grid>
 
         <!-- Message Section -->
@@ -242,12 +252,15 @@
             </Grid.RowDefinitions>
 
             <Label Grid.Row="0" Grid.Column="0" Text="Messages"/>
-            <Button Grid.Row="0" Grid.Column="2" x:Name="btnAddMessage" Text="Add Message" />
+            <Button Grid.Row="0" Grid.Column="2" x:Name="btnAddMessage" Text="Add Message" Clicked="btnAddMessage_Clicked" />
             <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3">
                 <CollectionView x:Name="lstMessages" ItemsSource="{Binding Messages}" SelectionMode="Single">
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="gameData:Message">
                             <Label>
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer NumberOfTapsRequired="2" Tapped="Message_DoubleTapped" />
+                                </Label.GestureRecognizers>
                                 <Label.Text>
                                     <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}">
                                         <Binding Path="Id" />
@@ -262,10 +275,12 @@
 
             <Button Grid.Row="2" Grid.Column="0" x:Name="btnEditMessage"
                     IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstMessages}, x:DataType=CollectionView}"
-                    Text="Edit Message" />
+                    Text="Edit Message"
+                    Clicked="btnEditMessage_Clicked" />
             <Button Grid.Row="2" Grid.Column="2" x:Name="btnRemoveMessage"
                     IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstMessages}, x:DataType=CollectionView}"
-                    Text="Remove Message" />
+                    Text="Remove Message"
+                    Clicked="btnRemoveMessage_Clicked" />
         </Grid>
 
         <!-- Action Section -->
@@ -282,12 +297,15 @@
             </Grid.RowDefinitions>
 
             <Label Grid.Row="0" Grid.Column="0" Text="Actions"/>
-            <Button Grid.Row="0" Grid.Column="2" x:Name="btnAddAction" Text="Add Action" />
+            <Button Grid.Row="0" Grid.Column="2" x:Name="btnAddAction" Text="Add Action" Clicked="btnAddAction_Clicked" />
             <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3">
                 <CollectionView x:Name="lstActions" ItemsSource="{Binding Actions}" SelectionMode="Single">
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="gameData:Action">
                             <Label>
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer NumberOfTapsRequired="2" Tapped="Action_DoubleTapped" />
+                                </Label.GestureRecognizers>
                                 <Label.Text>
                                     <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}">
                                         <Binding Path="Id" />
@@ -302,10 +320,12 @@
 
             <Button Grid.Row="2" Grid.Column="0" x:Name="btnEditAction"
                     IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstActions}, x:DataType=CollectionView}"
-                    Text="Edit Action" />
+                    Text="Edit Action"
+                    Clicked="btnEditAction_Clicked" />
             <Button Grid.Row="2" Grid.Column="2" x:Name="btnRemoveAction"
                     IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstActions}, x:DataType=CollectionView}"
-                    Text="Remove Action" />
+                    Text="Remove Action"
+                    Clicked="btnRemoveAction_Clicked" />
         </Grid>
     </Grid>
 

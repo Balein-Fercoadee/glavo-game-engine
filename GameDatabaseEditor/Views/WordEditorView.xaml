@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:gameData="clr-namespace:GameEngine.GameData;assembly=GameEngine"
+             x:Class="GameDatabaseEditor.Views.WordEditorView"
+             x:DataType="gameData:Word"
+             HeightRequest="600" WidthRequest="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Label Grid.Column="0" Grid.Row="0" Text="ID:" />
+        <Label Grid.Column="1" Grid.Row="0" Text="{Binding Id}" />
+
+        <Label Grid.Column="0" Grid.Row="1" Text="Name:" />
+        <Entry Grid.Column="1" Grid.Row="1" Text="{Binding Name}" />
+
+        <Label Grid.Column="0" Grid.Row="2" Text="Type:" />
+        <Picker x:Name="pckWordType" Grid.Column="1" Grid.Row="2" WidthRequest="200" />
+
+        <Label Grid.Column="0" Grid.Row="3" Text="Aliases:" />
+        <Entry Grid.Column="1" Grid.Row="3" Text="{Binding AliasesText, Mode=TwoWay}" />
+        <Label Grid.Column="0" Grid.Row="4" Grid.ColumnSpan="2"
+               Text="Comma-separated alternate spellings the player can type (for example: n, ex, examine)."
+               FontSize="Micro" />
+    </Grid>
+</ContentView>
