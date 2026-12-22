@@ -81,35 +81,96 @@ public class GameDatabase : BaseGameObject
         }
     }
 
+    private ObservableCollection<Action> _actions = new();
+    private ObservableCollection<Item> _items = new();
+    private ObservableCollection<Message> _messages = new();
+    private ObservableCollection<Room> _rooms = new();
+    private ObservableCollection<Word> _words = new();
+
     /// <summary>
     /// Gets a collection of <c>Actions</c> available in the game.
     /// </summary>
     [JsonInclude]
-    public ObservableCollection<Action> Actions { get; set; }
+    public ObservableCollection<Action> Actions
+    {
+        get => _actions;
+        set
+        {
+            if (!ReferenceEquals(_actions, value))
+            {
+                _actions = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     /// <summary>
     /// Gets or sets a collection of <c>Items</c> available in the game.
     /// </summary>
     [JsonInclude]
-    public ObservableCollection<Item> Items { get; set; }
+    public ObservableCollection<Item> Items
+    {
+        get => _items;
+        set
+        {
+            if (!ReferenceEquals(_items, value))
+            {
+                _items = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     /// <summary>
     /// Gets or sets a collection of <c>Messages</c> available in the game.
     /// </summary>
     [JsonInclude]
-    public ObservableCollection<Message> Messages { get; set; }
+    public ObservableCollection<Message> Messages
+    {
+        get => _messages;
+        set
+        {
+            if (!ReferenceEquals(_messages, value))
+            {
+                _messages = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     /// <summary>
     /// Gets or sets a collection of <c>Rooms</c> available in the game.
     /// </summary>
     [JsonInclude]
-    public ObservableCollection<Room> Rooms { get; set; }
+    public ObservableCollection<Room> Rooms
+    {
+        get => _rooms;
+        set
+        {
+            if (!ReferenceEquals(_rooms, value))
+            {
+                _rooms = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     /// <summary>
     /// Gets or sets a collection of <c>Words</c> available in the game.
     /// </summary>
     [JsonInclude]
-    public ObservableCollection<Word> Words { get; set; }
+    public ObservableCollection<Word> Words
+    {
+        get => _words;
+        set
+        {
+            if (!ReferenceEquals(_words, value))
+            {
+                _words = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     /// <summary>
     /// Gets all <c>Words</c> that are nouns.
@@ -136,11 +197,6 @@ public class GameDatabase : BaseGameObject
         StartingRoomId = Constants.ROOM_ID_UNSET;
         TreasureRoomId = Constants.ROOM_ID_UNSET;
 
-        Actions = new ObservableCollection<Action>();
-        Items = new ObservableCollection<Item>();
-        Messages = new ObservableCollection<Message>();
-        Rooms = new ObservableCollection<Room>();
-        Words = new ObservableCollection<Word>();
     }
 
     /// <summary>

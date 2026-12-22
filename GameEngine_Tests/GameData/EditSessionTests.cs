@@ -60,6 +60,34 @@ public class EditSessionTests
     }
 
     [TestMethod]
+    public void GameDatabaseRaisesPropertyChangedWhenCollectionsReplaced()
+    {
+        var db = new GameDatabase();
+        var raised = new List<string?>();
+        ((System.ComponentModel.INotifyPropertyChanged)db).PropertyChanged +=
+            (sender, args) => raised.Add(args.PropertyName);
+
+        db.Rooms = new System.Collections.ObjectModel.ObservableCollection<Room>();
+        db.Words = new System.Collections.ObjectModel.ObservableCollection<Word>();
+
+        CollectionAssert.AreEqual(
+            new[] { nameof(GameDatabase.Rooms), nameof(GameDatabase.Words) }, raised);
+    }
+
+    [TestMethod]
+    public void GameDatabaseDoesNotRaiseWhenSameCollectionAssigned()
+    {
+        var db = new GameDatabase();
+        var raised = new List<string?>();
+        ((System.ComponentModel.INotifyPropertyChanged)db).PropertyChanged +=
+            (sender, args) => raised.Add(args.PropertyName);
+
+        db.Rooms = db.Rooms;
+
+        Assert.AreEqual(0, raised.Count);
+    }
+
+    [TestMethod]
     public void ItemRaisesPropertyChangedForEditedProperties()
     {
         var item = new Item { Id = 7, Name = "Lamp", ShortName = "lamp", Description = "A brass lamp" };
