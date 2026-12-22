@@ -1,3 +1,4 @@
+using System.Text.Json;
 using GameDatabaseEditor.Utilities;
 using GameEngine.GameData;
 using GgeAction = GameEngine.GameData.Action;
@@ -7,6 +8,56 @@ namespace GameEngine_Tests.GameData;
 [TestClass]
 public class EditSessionTests
 {
+    [TestMethod]
+    public void WordRaisesPropertyChangedForEditedProperties()
+    {
+        var word = new Word { Id = 20, Name = "shake", WordType = WordTypes.Verb };
+        var raised = new List<string?>();
+        ((System.ComponentModel.INotifyPropertyChanged)word).PropertyChanged +=
+            (sender, args) => raised.Add(args.PropertyName);
+
+        word.Name = "shaken";
+        word.WordType = WordTypes.Noun;
+        word.Aliases = new List<string> { "sh" };
+
+        CollectionAssert.AreEqual(
+            new[] { nameof(Word.Name), nameof(Word.WordType), nameof(Word.Aliases) }, raised);
+    }
+
+    [TestMethod]
+    public void WordDoesNotRaisePropertyChangedWhenValueUnchanged()
+    {
+        var word = new Word { Id = 20, Name = "shake", WordType = WordTypes.Verb };
+        var raised = new List<string?>();
+        ((System.ComponentModel.INotifyPropertyChanged)word).PropertyChanged +=
+            (sender, args) => raised.Add(args.PropertyName);
+
+        word.Name = "shake";
+        word.WordType = WordTypes.Verb;
+
+        Assert.AreEqual(0, raised.Count);
+    }
+
+    [TestMethod]
+    public void WordRoundTripsThroughJsonWithNotifyProperties()
+    {
+        var word = new Word
+        {
+            Id = 20,
+            Name = "shake",
+            WordType = WordTypes.Verb,
+            Aliases = new List<string> { "sh", "rattle" }
+        };
+
+        var json = JsonSerializer.Serialize(word);
+        var deserialized = JsonSerializer.Deserialize<Word>(json);
+
+        Assert.IsNotNull(deserialized);
+        Assert.AreEqual(20, deserialized.Id);
+        Assert.AreEqual("shake", deserialized.Name);
+        Assert.AreEqual(WordTypes.Verb, deserialized.WordType);
+        CollectionAssert.AreEqual(new[] { "sh", "rattle" }, deserialized.Aliases.ToArray());
+    }
     [TestMethod]
     public void ItemDraftChangesDoNotAffectOriginalUntilSaved()
     {

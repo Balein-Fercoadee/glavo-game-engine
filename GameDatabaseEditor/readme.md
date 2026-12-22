@@ -57,20 +57,19 @@ Planned polish items, roughly in priority order:
 3. **Validation and general polish** — guard against duplicate IDs, validate
    required fields (room names, exit targets, action trigger words), and add
    quality-of-life touches such as keyboard shortcuts.
-4. **Make the data models notify on change** — `Word`, `Item`, `Message`, and
-   `Action` implement only `IIdentifiable`; unlike `Room` and `GameDatabase` they
-   do not extend `BaseGameObject` and their properties are plain auto-properties
-   with no `INotifyPropertyChanged`. As a result, editor bindings to these types
-   do not refresh when the bound object is assigned after the view is constructed.
-   The Word editor currently works around this for the Id and Name fields in
-   code-behind (`WordEditorView` forces a BindingContext refresh in its
-   `EditedWord` setter) and selects the Type picker explicitly; the Aliases field
-   is handled cleanly by a two-way `AliasesConverter` bound directly to
-   `Word.Aliases`. The proper fix is to make these four types extend
-   `BaseGameObject` and convert their properties to backing-field + notify
-   patterns, then remove the remaining per-view workarounds. Verify `.gge`
-   serialization round-trips afterward (events are ignored by `System.Text.Json`,
-   so this is expected to be safe, but confirm with a save/load test).
+4. **Make the data models notify on change** — `Item`, `Message`, and
+   `Action` implement only `IIdentifiable`; unlike `Room`, `GameDatabase`, and
+   (as of this pass) `Word` they do not extend `BaseGameObject` and their
+   properties are plain auto-properties with no `INotifyPropertyChanged`. As a
+   result, editor bindings to these types do not refresh when the bound object
+   is assigned after the view is constructed. `Word` has been converted: it now
+   extends `BaseGameObject` with backing-field + notify properties, which let
+   `WordEditorView` drop its BindingContext-refresh workaround (the Type picker
+   is still selected in code-behind because its items come from an enum list).
+   The same conversion remains for `Item`, `Message`, and `Action`. Verify
+   `.gge` serialization round-trips afterward (events are ignored by
+   `System.Text.Json`, so this is expected to be safe, but confirm with a
+   save/load test).
 
 See the [repository README](../README.md) for requirements and Windows
 publishing instructions.
