@@ -53,9 +53,13 @@
                 <Label Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="6" Text="Exits" FontAttributes="Bold" />
 
                 <Label Grid.Column="0" Grid.Row="1" Text="North:" />
-                <Picker x:Name="pckNorthExitRoomId" Grid.Column="1" Grid.Row="1"
-                        SelectedItem="{Binding ExitIdNorth, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckNorthExitRoomId}}, Mode=TwoWay}"
-                        WidthRequest="200">
+                <Picker x:Name="pckNorthExitRoomId" Grid.Column="1" Grid.Row="1" WidthRequest="200">
+                    <Picker.SelectedItem>
+                        <Binding Path="ExitIdNorth" x:DataType="gameData:Room"
+                                 Converter="{StaticResource idToObject}"
+                                 ConverterParameter="{x:Reference pckNorthExitRoomId}"
+                                 Mode="TwoWay" />
+                    </Picker.SelectedItem>
                     <Picker.ItemDisplayBinding>
                         <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}" TargetNullValue="">
                             <Binding Path="Id" x:DataType="gameData:Room" />
@@ -65,9 +69,13 @@
                 </Picker>
 
                 <Label Grid.Column="0" Grid.Row="2" Text="South:" />
-                <Picker x:Name="pckSouthExitRoomId" Grid.Column="1" Grid.Row="2"
-                        SelectedItem="{Binding ExitIdSouth, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckSouthExitRoomId}}, Mode=TwoWay}"
-                        WidthRequest="200">
+                <Picker x:Name="pckSouthExitRoomId" Grid.Column="1" Grid.Row="2" WidthRequest="200">
+                    <Picker.SelectedItem>
+                        <Binding Path="ExitIdSouth" x:DataType="gameData:Room"
+                                 Converter="{StaticResource idToObject}"
+                                 ConverterParameter="{x:Reference pckSouthExitRoomId}"
+                                 Mode="TwoWay" />
+                    </Picker.SelectedItem>
                     <Picker.ItemDisplayBinding>
                         <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}" TargetNullValue="">
                             <Binding Path="Id" x:DataType="gameData:Room" />
@@ -77,9 +85,13 @@
                 </Picker>
                 
                 <Label Grid.Column="0" Grid.Row="3" Text="East:" />
-                <Picker x:Name="pckEastExitRoomId" Grid.Column="1" Grid.Row="3"
-                        SelectedItem="{Binding ExitIdEast, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckEastExitRoomId}}, Mode=TwoWay}"
-                        WidthRequest="200">
+                <Picker x:Name="pckEastExitRoomId" Grid.Column="1" Grid.Row="3" WidthRequest="200">
+                    <Picker.SelectedItem>
+                        <Binding Path="ExitIdEast" x:DataType="gameData:Room"
+                                 Converter="{StaticResource idToObject}"
+                                 ConverterParameter="{x:Reference pckEastExitRoomId}"
+                                 Mode="TwoWay" />
+                    </Picker.SelectedItem>
                     <Picker.ItemDisplayBinding>
                         <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}" TargetNullValue="">
                             <Binding Path="Id" x:DataType="gameData:Room" />
@@ -89,9 +101,13 @@
                 </Picker>
                 
                 <Label Grid.Column="0" Grid.Row="4" Text="West:" />
-                <Picker x:Name="pckWestExitRoomId" Grid.Column="1" Grid.Row="4"
-                        SelectedItem="{Binding ExitIdWest, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckWestExitRoomId}}, Mode=TwoWay}"
-                        WidthRequest="200">
+                <Picker x:Name="pckWestExitRoomId" Grid.Column="1" Grid.Row="4" WidthRequest="200">
+                    <Picker.SelectedItem>
+                        <Binding Path="ExitIdWest" x:DataType="gameData:Room"
+                                 Converter="{StaticResource idToObject}"
+                                 ConverterParameter="{x:Reference pckWestExitRoomId}"
+                                 Mode="TwoWay" />
+                    </Picker.SelectedItem>
                     <Picker.ItemDisplayBinding>
                         <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}" TargetNullValue="">
                             <Binding Path="Id" x:DataType="gameData:Room" />
@@ -101,9 +117,13 @@
                 </Picker>
                 
                 <Label Grid.Column="3" Grid.Row="1" Text="Up:" />
-                <Picker x:Name="pckUpExitRoomId" Grid.Column="4" Grid.Row="1"
-                        SelectedItem="{Binding ExitIdUp, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckUpExitRoomId}}, Mode=TwoWay}"
-                        WidthRequest="200">
+                <Picker x:Name="pckUpExitRoomId" Grid.Column="4" Grid.Row="1" WidthRequest="200">
+                    <Picker.SelectedItem>
+                        <Binding Path="ExitIdUp" x:DataType="gameData:Room"
+                                 Converter="{StaticResource idToObject}"
+                                 ConverterParameter="{x:Reference pckUpExitRoomId}"
+                                 Mode="TwoWay" />
+                    </Picker.SelectedItem>
                     <Picker.ItemDisplayBinding>
                         <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}" TargetNullValue="">
                             <Binding Path="Id" x:DataType="gameData:Room" />
@@ -113,9 +133,13 @@
                 </Picker>
                 
                 <Label Grid.Column="3" Grid.Row="2" Text="Down:" />
-                <Picker x:Name="pckDownExitRoomId" Grid.Column="4" Grid.Row="2"
-                        SelectedItem="{Binding ExitIdDown, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckDownExitRoomId}}, Mode=TwoWay}"
-                        WidthRequest="200">
+                <Picker x:Name="pckDownExitRoomId" Grid.Column="4" Grid.Row="2" WidthRequest="200">
+                    <Picker.SelectedItem>
+                        <Binding Path="ExitIdDown" x:DataType="gameData:Room"
+                                 Converter="{StaticResource idToObject}"
+                                 ConverterParameter="{x:Reference pckDownExitRoomId}"
+                                 Mode="TwoWay" />
+                    </Picker.SelectedItem>
                     <Picker.ItemDisplayBinding>
                         <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}" TargetNullValue="">
                             <Binding Path="Id" x:DataType="gameData:Room" />

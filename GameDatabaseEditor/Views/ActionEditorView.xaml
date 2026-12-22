@@ -33,9 +33,13 @@
             <Entry Grid.Column="1" Grid.Row="1" Text="{Binding Description}" />
 
             <Label Grid.Column="0" Grid.Row="2" Text="Trigger Verb:" />
-            <Picker x:Name="pckTriggerVerbId" Grid.Column="1" Grid.Row="2"
-                    SelectedItem="{Binding TriggerVerbId, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckTriggerVerbId}, x:DataType=Picker}, Mode=TwoWay}"
-                    WidthRequest="250">
+            <Picker x:Name="pckTriggerVerbId" Grid.Column="1" Grid.Row="2" WidthRequest="250">
+                <Picker.SelectedItem>
+                    <Binding Path="TriggerVerbId" x:DataType="gameData:Action"
+                             Converter="{StaticResource idToObject}"
+                             ConverterParameter="{x:Reference pckTriggerVerbId}"
+                             Mode="TwoWay" />
+                </Picker.SelectedItem>
                 <Picker.ItemDisplayBinding>
                     <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}" TargetNullValue="">
                         <Binding Path="Id" x:DataType="gameData:Word" />
@@ -45,9 +49,13 @@
             </Picker>
 
             <Label Grid.Column="0" Grid.Row="3" Text="Trigger Noun:" />
-            <Picker x:Name="pckTriggerNounId" Grid.Column="1" Grid.Row="3"
-                    SelectedItem="{Binding TriggerNounId, Converter={StaticResource idToObject}, ConverterParameter={Binding Path=ItemsSource, Source={x:Reference pckTriggerNounId}, x:DataType=Picker}, Mode=TwoWay}"
-                    WidthRequest="250">
+            <Picker x:Name="pckTriggerNounId" Grid.Column="1" Grid.Row="3" WidthRequest="250">
+                <Picker.SelectedItem>
+                    <Binding Path="TriggerNounId" x:DataType="gameData:Action"
+                             Converter="{StaticResource idToObject}"
+                             ConverterParameter="{x:Reference pckTriggerNounId}"
+                             Mode="TwoWay" />
+                </Picker.SelectedItem>
                 <Picker.ItemDisplayBinding>
                     <MultiBinding Mode="OneWay" StringFormat="{}{0,3} - {1}" TargetNullValue="">
                         <Binding Path="Id" x:DataType="gameData:Word" />
