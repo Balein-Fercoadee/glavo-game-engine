@@ -5,8 +5,12 @@ namespace GameEngine.GameData;
 /// <summary>
 /// Verbs and Nouns that the game understands. There are certain Words that are common within every GGE game.
 /// </summary>
-public class Word : IIdentifiable
+public class Word : BaseGameObject, IIdentifiable
 {
+    private string _name = string.Empty;
+    private WordTypes _wordType;
+    private List<string> _aliases = new();
+
     /// <summary>
     /// Gets or sets the internal ID of the Word. Players never know about these.
     /// </summary>
@@ -16,22 +20,53 @@ public class Word : IIdentifiable
     /// Gets or sets the alternate spellings or abbreviations the player can type for the Word
     /// (for example, <c>n</c> for <c>north</c>).
     /// </summary>
-    public List<string> Aliases { get; set; }
+    public List<string> Aliases
+    {
+        get => _aliases;
+        set
+        {
+            if (!ReferenceEquals(_aliases, value))
+            {
+                _aliases = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     /// <summary>
     /// Gets or sets the Word as it is known by the game.
     /// </summary>
-    public string Name { get; set; }
+    public string Name
+    {
+        get => _name;
+        set
+        {
+            if (_name != value)
+            {
+                _name = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     /// <summary>
     /// Gets or sets whether the Word is a Noun or a Verb.
     /// </summary>
-    public WordTypes WordType { get; set; }
+    public WordTypes WordType
+    {
+        get => _wordType;
+        set
+        {
+            if (_wordType != value)
+            {
+                _wordType = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     public Word()
     {
-        Aliases = new List<string>();
-        Name = string.Empty;
     }
 }
 

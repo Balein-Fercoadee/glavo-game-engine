@@ -15,19 +15,14 @@ public partial class WordEditorView : ContentView
         set
         {
             _editedWord = value;
-
-            // Word does not implement INotifyPropertyChanged, so bindings to its
-            // Id/Name will not refresh on their own. Set the BindingContext first,
-            // then select the Type picker explicitly and force the plain bindings to
-            // re-read. The Aliases entry is handled by a two-way converter bound
-            // directly to Word.Aliases. See readme "Upcoming work" for the proper
-            // model-wide fix planned for later.
             this.BindingContext = value;
 
+            // Word now raises PropertyChanged, but the Picker's SelectedItem is not
+            // bound in XAML because its ItemsSource is populated from an enum list in
+            // code-behind; select the matching entry here instead.
             if (value != null)
             {
                 SelectWordType(value.WordType);
-                RefreshScalarBindings();
             }
         }
     }
@@ -54,17 +49,5 @@ public partial class WordEditorView : ContentView
     {
         var values = (WordTypes[])Enum.GetValues(typeof(WordTypes));
         pckWordType.SelectedIndex = Array.IndexOf(values, wordType);
-    }
-
-    /// <summary>
-    /// Re-pushes the Id and Name bindings. Because <see cref="Word"/> does not raise
-    /// PropertyChanged, temporarily clearing and restoring the BindingContext forces
-    /// the plain bindings to re-read the current values.
-    /// </summary>
-    private void RefreshScalarBindings()
-    {
-        var context = this.BindingContext;
-        this.BindingContext = null;
-        this.BindingContext = context;
     }
 }
