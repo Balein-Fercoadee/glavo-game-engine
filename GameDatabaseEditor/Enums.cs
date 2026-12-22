@@ -27,8 +27,24 @@ namespace GameDatabaseEditor
     public enum EditorTypes
     {
         /// <summary>
+        /// A game Action.
+        /// </summary>
+        Action,
+        /// <summary>
+        /// A game Item.
+        /// </summary>
+        Item,
+        /// <summary>
+        /// A game Message.
+        /// </summary>
+        Message,
+        /// <summary>
         /// A game Room.
         /// </summary>
         Room,
+        /// <summary>
+        /// A game Word.
+        /// </summary>
+        Word,
     }
 }

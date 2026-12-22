@@ -65,6 +65,10 @@ public partial class GenericEditorPopup : Popup
         switch (_editorType)
         {
             case EditorTypes.Room:
+            case EditorTypes.Word:
+            case EditorTypes.Item:
+            case EditorTypes.Message:
+            case EditorTypes.Action:
                 editorType = _editorType.ToString();
                 break;
 

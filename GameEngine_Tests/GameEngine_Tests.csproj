@@ -26,6 +26,11 @@
 
   <ItemGroup>
     <Compile Include="..\GameDatabaseEditor\Utilities\RoomEditSession.cs" Link="RoomEditSession.cs" />
+    <Compile Include="..\GameDatabaseEditor\Utilities\ItemEditSession.cs" Link="ItemEditSession.cs" />
+    <Compile Include="..\GameDatabaseEditor\Utilities\WordEditSession.cs" Link="WordEditSession.cs" />
+    <Compile Include="..\GameDatabaseEditor\Utilities\MessageEditSession.cs" Link="MessageEditSession.cs" />
+    <Compile Include="..\GameDatabaseEditor\Utilities\ActionEditSession.cs" Link="ActionEditSession.cs" />
+    <Compile Include="..\GameDatabaseEditor\Utilities\GeneralUtilities.cs" Link="GeneralUtilities.cs" />
   </ItemGroup>
 
   <ItemGroup>

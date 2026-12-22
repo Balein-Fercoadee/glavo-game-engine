@@ -1,6 +1,7 @@
 ﻿using GameEngine.GameData;
 using System.Collections.ObjectModel;
 using System.Text.Json;
+using GgeAction = GameEngine.GameData.Action;
 
 namespace GameDatabaseEditor.Utilities
 {
@@ -64,10 +65,85 @@ namespace GameDatabaseEditor.Utilities
             if (database.StartingRoomId == roomId) database.StartingRoomId = unsetRoomId;
             if (database.TreasureRoomId == roomId) database.TreasureRoomId = unsetRoomId;
 
-            foreach (GameEngine.GameData.Action action in database.Actions)
+            foreach (GgeAction action in database.Actions)
             {
                 var staleCommands = action.Commands
                     .Where(c => c.Command == ActionCommands.MoveToRoom && c.ObjectId == roomId)
+                    .ToList();
+                foreach (ActionCommand command in staleCommands)
+                {
+                    action.Commands.Remove(command);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Removes a <c>Word</c> from the database and clears every reference to it:
+        /// action trigger words and any commands that refer to it by id.
+        /// </summary>
+        public static void RemoveWord(GameDatabase database, Word word)
+        {
+            int wordId = word.Id;
+
+            database.Words.Remove(word);
+
+            foreach (GgeAction action in database.Actions)
+            {
+                if (action.TriggerVerbId == wordId) action.TriggerVerbId = -1;
+                if (action.TriggerNounId == wordId) action.TriggerNounId = -1;
+            }
+        }
+
+        /// <summary>
+        /// Removes an <c>Item</c> from the database and clears every reference to it:
+        /// room contents, the player's starting inventory is not touched here, and any
+        /// action conditions or commands that refer to it by id.
+        /// </summary>
+        public static void RemoveItem(GameDatabase database, Item item)
+        {
+            int itemId = item.Id;
+
+            database.Items.Remove(item);
+
+            foreach (Room room in database.Rooms)
+            {
+                room.ContainedItemIds.Remove(itemId);
+            }
+
+            foreach (GgeAction action in database.Actions)
+            {
+                var staleConditions = action.Conditions
+                    .Where(c => c.Condition != ActionConditions.Parameter && c.ObjectId == itemId)
+                    .ToList();
+                foreach (ActionCondition condition in staleConditions)
+                {
+                    action.Conditions.Remove(condition);
+                }
+
+                var staleCommands = action.Commands
+                    .Where(c => c.ObjectId == itemId || c.Parameter2 == itemId)
+                    .ToList();
+                foreach (ActionCommand command in staleCommands)
+                {
+                    action.Commands.Remove(command);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Removes a <c>Message</c> from the database and clears every reference to it:
+        /// any DisplayMessage commands that refer to it by id.
+        /// </summary>
+        public static void RemoveMessage(GameDatabase database, Message message)
+        {
+            int messageId = message.Id;
+
+            database.Messages.Remove(message);
+
+            foreach (GgeAction action in database.Actions)
+            {
+                var staleCommands = action.Commands
+                    .Where(c => c.Command == ActionCommands.DisplayMessage && c.ObjectId == messageId)
                     .ToList();
                 foreach (ActionCommand command in staleCommands)
                 {
