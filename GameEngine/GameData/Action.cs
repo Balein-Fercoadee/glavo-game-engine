@@ -6,8 +6,14 @@ namespace GameEngine.GameData;
 /// <summary>
 /// The <c>Action</c> class is used to define interactions beyond the built-in words.
 /// </summary>
-public class Action : IIdentifiable
+public class Action : BaseGameObject, IIdentifiable
 {
+    private string _description = string.Empty;
+    private int _triggerNounId;
+    private int _triggerVerbId;
+    private ObservableCollection<ActionCommand> _commands = new();
+    private ObservableCollection<ActionCondition> _conditions = new();
+
     /// <summary>
     /// Gets or sets the internal ID of the Action. Players never know about these.
     /// </summary>
@@ -17,79 +23,192 @@ public class Action : IIdentifiable
     /// Gets or sets the description of the Action.
     /// <para>The description is purely for documentation purposes. It won't be displayed in-game.</para>
     /// </summary>
-    public string Description { get; set; }
+    public string Description
+    {
+        get => _description;
+        set
+        {
+            if (_description != value)
+            {
+                _description = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     /// <summary>
     /// Gets or sets the <c>Word.Id</c> of the Noun that triggers the Action. A value of -1 means unset.
     /// </summary>
-    public int TriggerNounId { get; set; }
+    public int TriggerNounId
+    {
+        get => _triggerNounId;
+        set
+        {
+            if (_triggerNounId != value)
+            {
+                _triggerNounId = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     /// <summary>
     /// Gets or sets the <c>Word.Id</c> of the Verb that triggers the Action. A value of -1 means unset.
     /// </summary>
-    public int TriggerVerbId { get; set; }
+    public int TriggerVerbId
+    {
+        get => _triggerVerbId;
+        set
+        {
+            if (_triggerVerbId != value)
+            {
+                _triggerVerbId = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     /// <summary>
     /// Gets a collection of <c>ActionCommands</c>.
     /// </summary>
     [JsonInclude]
-    public ObservableCollection<ActionCommand> Commands { get; set; }
+    public ObservableCollection<ActionCommand> Commands
+    {
+        get => _commands;
+        set
+        {
+            if (!ReferenceEquals(_commands, value))
+            {
+                _commands = value;
+                OnPropertyChanged();
+            }
+        }
+    }
     /// <summary>
     /// Gets a collection of <c>ActionConditions</c>.
     /// </summary>
     [JsonInclude]
-    public ObservableCollection<ActionCondition> Conditions { get; set; }
+    public ObservableCollection<ActionCondition> Conditions
+    {
+        get => _conditions;
+        set
+        {
+            if (!ReferenceEquals(_conditions, value))
+            {
+                _conditions = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     public Action()
     {
         TriggerNounId = Constants.WORD_ID_UNSET;
         TriggerVerbId = Constants.WORD_ID_UNSET;
-
-        Commands = new ObservableCollection<ActionCommand>();
-        Conditions = new ObservableCollection<ActionCondition>();
-        Description = string.Empty;
     }
 }
 
 /// <summary>
 /// <c>ActionCommand</c> defines a command which is executed when all of an <c>Action's ActionConditions</c> are true.
 /// </summary>
-public class ActionCommand
+public class ActionCommand : BaseGameObject
 {
+    private ActionCommands _command;
+    private int _objectId;
+    private int _parameter2 = Constants.WORD_ID_UNSET;
+
     /// <summary>
     /// Gets or sets which command to execute. Defined in the <c>ActionCommands</c> enum.
     /// </summary>
-    public ActionCommands Command { get; set; }
+    public ActionCommands Command
+    {
+        get => _command;
+        set
+        {
+            if (_command != value)
+            {
+                _command = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     /// <summary>
     /// Gets or sets the object this command operates on. Its meaning depends on the <c>Command</c>:
     /// a <c>Message.Id</c>, an <c>Item.Id</c>, a <c>Room.Id</c>, a flag id, or a counter value.
     /// </summary>
-    public int ObjectId { get; set; }
+    public int ObjectId
+    {
+        get => _objectId;
+        set
+        {
+            if (_objectId != value)
+            {
+                _objectId = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     /// <summary>
     /// Gets or sets the command's second parameter. For commands that move or exchange items,
     /// it holds the destination <c>Room.Id</c>. A value of -1 means unset.
     /// </summary>
-    public int Parameter2 { get; set; } = Constants.WORD_ID_UNSET;
+    public int Parameter2
+    {
+        get => _parameter2;
+        set
+        {
+            if (_parameter2 != value)
+            {
+                _parameter2 = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 }
 
 /// <summary>
 /// <c>ActionCondition</c> defines a condition, when true, allows the <c>Action</c> to execute its <c>ActionCommands</c>.
 /// <para>Conditions are defined in the <c>ActionConditions</c> enum.</para>
 /// </summary>
-public class ActionCondition
+public class ActionCondition : BaseGameObject
 {
+    private ActionConditions _condition;
+    private int _objectId;
+
     /// <summary>
     /// Gets or sets which condition to evaluate. Defined in the <c>ActionConditions</c> enum.
     /// </summary>
-    public ActionConditions Condition { get; set; }
+    public ActionConditions Condition
+    {
+        get => _condition;
+        set
+        {
+            if (_condition != value)
+            {
+                _condition = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     /// <summary>
     /// Gets or sets the object this condition evaluates against. Its meaning depends on the
     /// <c>Condition</c>: an <c>Item.Id</c>, a <c>Room.Id</c>, a flag id, or a counter value.
     /// </summary>
-    public int ObjectId { get; set; }
+    public int ObjectId
+    {
+        get => _objectId;
+        set
+        {
+            if (_objectId != value)
+            {
+                _objectId = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 }
 
 /// <summary>

@@ -58,6 +58,114 @@ public class EditSessionTests
         Assert.AreEqual(WordTypes.Verb, deserialized.WordType);
         CollectionAssert.AreEqual(new[] { "sh", "rattle" }, deserialized.Aliases.ToArray());
     }
+
+    [TestMethod]
+    public void ItemRaisesPropertyChangedForEditedProperties()
+    {
+        var item = new Item { Id = 7, Name = "Lamp", ShortName = "lamp", Description = "A brass lamp" };
+        var raised = new List<string?>();
+        ((System.ComponentModel.INotifyPropertyChanged)item).PropertyChanged +=
+            (sender, args) => raised.Add(args.PropertyName);
+
+        item.Name = "Oiled Lamp";
+        item.ShortName = "oiled";
+        item.Description = "Shiny";
+        item.CanTake = true;
+        item.IsTreasure = true;
+
+        CollectionAssert.AreEqual(
+            new[]
+            {
+                nameof(Item.Name), nameof(Item.ShortName), nameof(Item.Description),
+                nameof(Item.CanTake), nameof(Item.IsTreasure)
+            }, raised);
+    }
+
+    [TestMethod]
+    public void MessageRaisesPropertyChangedForText()
+    {
+        var message = new Message { Id = 3, Text = "You feel a draft." };
+        var raised = new List<string?>();
+        ((System.ComponentModel.INotifyPropertyChanged)message).PropertyChanged +=
+            (sender, args) => raised.Add(args.PropertyName);
+
+        message.Text = "Cold air flows past you.";
+
+        CollectionAssert.AreEqual(new[] { nameof(Message.Text) }, raised);
+    }
+
+    [TestMethod]
+    public void ActionAndNestedTypesRaisePropertyChangedForEditedProperties()
+    {
+        // Start from defaults so every assignment below is a real change.
+        var action = new GgeAction { Id = 1, Description = "Pull the lever." };
+        var command = new ActionCommand();
+        var condition = new ActionCondition();
+
+        var raised = new List<string>();
+        ((System.ComponentModel.INotifyPropertyChanged)action).PropertyChanged +=
+            (sender, args) => raised.Add($"action:{args.PropertyName}");
+        ((System.ComponentModel.INotifyPropertyChanged)command).PropertyChanged +=
+            (sender, args) => raised.Add($"command:{args.PropertyName}");
+        ((System.ComponentModel.INotifyPropertyChanged)condition).PropertyChanged +=
+            (sender, args) => raised.Add($"condition:{args.PropertyName}");
+
+        action.Description = "Yank the lever.";
+        action.TriggerVerbId = 99;
+        command.Command = ActionCommands.DisplayMessage;
+        command.ObjectId = 10;
+        command.Parameter2 = 3;
+        condition.Condition = ActionConditions.PlayerHasItem;
+        condition.ObjectId = 5;
+
+        CollectionAssert.AreEqual(
+            new[]
+            {
+                "action:Description", "action:TriggerVerbId",
+                "command:Command", "command:ObjectId", "command:Parameter2",
+                "condition:Condition", "condition:ObjectId"
+            }, raised);
+    }
+
+    [TestMethod]
+    public void ItemMessageActionRoundTripThroughJsonWithNotifyProperties()
+    {
+        var item = new Item
+        {
+            Id = 7, Name = "Lamp", ShortName = "lamp", Description = "A brass lamp",
+            CanTake = true, IsTreasure = true, OriginalRoomId = 3
+        };
+        var itemJson = JsonSerializer.Serialize(item);
+        var itemBack = JsonSerializer.Deserialize<Item>(itemJson);
+        Assert.IsNotNull(itemBack);
+        Assert.AreEqual("Lamp", itemBack.Name);
+        Assert.AreEqual("lamp", itemBack.ShortName);
+        Assert.IsTrue(itemBack.CanTake);
+        Assert.IsTrue(itemBack.IsTreasure);
+        Assert.AreEqual(3, itemBack.OriginalRoomId);
+
+        var message = new Message { Id = 3, Text = "You feel a draft." };
+        var messageBack = JsonSerializer.Deserialize<Message>(JsonSerializer.Serialize(message));
+        Assert.IsNotNull(messageBack);
+        Assert.AreEqual("You feel a draft.", messageBack.Text);
+
+        var action = new GgeAction
+        {
+            Id = 1,
+            Description = "Pull the lever.",
+            TriggerVerbId = 99,
+            Commands = { new ActionCommand { Command = ActionCommands.DisplayMessage, ObjectId = 10 } },
+            Conditions = { new ActionCondition { Condition = ActionConditions.PlayerHasItem, ObjectId = 5 } }
+        };
+        var actionBack = JsonSerializer.Deserialize<GgeAction>(JsonSerializer.Serialize(action));
+        Assert.IsNotNull(actionBack);
+        Assert.AreEqual("Pull the lever.", actionBack.Description);
+        Assert.AreEqual(99, actionBack.TriggerVerbId);
+        Assert.AreEqual(1, actionBack.Commands.Count);
+        Assert.AreEqual(ActionCommands.DisplayMessage, actionBack.Commands[0].Command);
+        Assert.AreEqual(1, actionBack.Conditions.Count);
+        Assert.AreEqual(ActionConditions.PlayerHasItem, actionBack.Conditions[0].Condition);
+    }
     [TestMethod]
     public void ItemDraftChangesDoNotAffectOriginalUntilSaved()
     {
