@@ -8,9 +8,10 @@ internal class EngineSetup
     }
 
     /// <summary>
-    /// 
+    /// Validates and parses the command-line arguments used to start a game.
     /// </summary>
-    /// <param name="args"></param>
+    /// <param name="args">The command-line arguments. The first is the path to the game database.</param>
+    /// <returns>The result of the setup, including any error messages.</returns>
     public static EngineSetupReturn StartSetup(string[] args)
     {
         EngineSetupReturn setupReturn = new EngineSetupReturn();

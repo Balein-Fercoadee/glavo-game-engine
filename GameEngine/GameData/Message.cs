@@ -1,7 +1,13 @@
 namespace GameEngine.GameData;
 
+/// <summary>
+/// A string that will be displayed to the player. Usually triggered as part of an <c>Action</c>.
+/// </summary>
 public class Message : IIdentifiable
 {
+    /// <summary>
+    /// Gets or sets the internal ID of the Message. Players never know about these.
+    /// </summary>
     public int Id { get; set; }
 
     /// <summary>

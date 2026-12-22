@@ -26,8 +26,8 @@ internal static class MessageFormatter
     /// <summary>
     /// Creates a formatted message that contains the game database name and description.
     /// </summary>
-    /// <param name="gameDatabase"></param>
-    /// <returns></returns>
+    /// <param name="gameDatabase">The game database whose name and description to display.</param>
+    /// <returns>A nicely formatted string.</returns>
     public static string GameLoaded(GameDatabase gameDatabase)
     {
         string message = string.Empty;
@@ -41,6 +41,10 @@ internal static class MessageFormatter
         return message;
     }
 
+    /// <summary>
+    /// Creates a formatted help message listing the standard words the player can try.
+    /// </summary>
+    /// <returns>A nicely formatted string.</returns>
     public static string Help()
     {
         string helpMessage = string.Empty;
@@ -58,9 +62,9 @@ internal static class MessageFormatter
     /// <summary>
     /// Creates a formatted message of what the player has in their inventory.
     /// </summary>
-    /// <param name="player"></param>
-    /// <param name="gameDb"></param>
-    /// <returns></returns>
+    /// <param name="player">The player whose inventory to display.</param>
+    /// <param name="gameDb">The game database containing the items.</param>
+    /// <returns>A nicely formatted string.</returns>
     public static string Inventory(Player player, GameDatabase gameDb)
     {
         string inv = string.Empty;
@@ -85,8 +89,8 @@ internal static class MessageFormatter
     /// <param name="currentRoomId">The <c>Room.Id</c> of the room where the player is currently at.</param>
     /// <param name="gameDb">The game database containing the room and items.</param>
     /// <param name="player">The player whose visited rooms determine the displayed description.</param>
-    /// <param name="overrideToFullDescription">Should the full description be returned regardless if the <c>Player</c> has arleady visited the <c>Room</c>.</param>
-    /// <returns></returns>
+    /// <param name="overrideToFullDescription">Whether the full description should be returned regardless of whether the <c>Player</c> has already visited the <c>Room</c>.</param>
+    /// <returns>A nicely formatted string.</returns>
     public static string Look(int currentRoomId, GameDatabase gameDb, Player player, bool overrideToFullDescription = false)
     {
         // Check for darkness first - if player is in darkness without light, show limited info
@@ -113,8 +117,8 @@ internal static class MessageFormatter
     /// <summary>
     /// Creates a formatted message with a Room's available exits.
     /// </summary>
-    /// <param name="exits"></param>
-    /// <returns></returns>
+    /// <param name="exits">The short names of the Room's available exits.</param>
+    /// <returns>A nicely formatted string.</returns>
     public static string RoomAvailableExits(List<string> exits)
     {
         string formattedExits = string.Empty;

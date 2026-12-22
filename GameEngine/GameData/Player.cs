@@ -34,14 +34,26 @@ internal class Player
     [JsonInclude]
     public List<int> VisitedRoomIds { get; set; }
 
+    /// <summary>
+    /// Gets or sets the set of flag ids that are active for the player.
+    /// </summary>
     [JsonInclude]
     public HashSet<int> Flags { get; set; }
 
+    /// <summary>
+    /// Gets or sets the player's counter value, used by counter conditions and commands.
+    /// </summary>
     public int Counter { get; set; }
 
+    /// <summary>
+    /// Gets the registers that store and restore counter values via the ExchangeCounter command.
+    /// </summary>
     [JsonInclude]
     public List<int> AlternateCounters { get; set; }
 
+    /// <summary>
+    /// Gets the registers that store and restore room locations via the ExchangeRoomRegister command.
+    /// </summary>
     [JsonInclude]
     public List<int> AlternateRooms { get; set; }
 

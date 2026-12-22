@@ -11,7 +11,7 @@ namespace GameDatabaseEditor.Utilities
         /// <summary>
         /// Gets a list of the base 16 'sacred' words. These words are the only words that the GGE understands innately.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>A collection of the sacred Words.</returns>
         public static ObservableCollection<Word> GetSacredWords()
         {
             return JsonSerializer.Deserialize<ObservableCollection<Word>>(sacredWordJson)
@@ -21,8 +21,8 @@ namespace GameDatabaseEditor.Utilities
         /// <summary>
         /// Given a list of <c>IIdentifiable</c> objects, this method returns the lowest integer available for an id.
         /// </summary>
-        /// <param name="identifiableList"></param>
-        /// <returns></returns>
+        /// <param name="identifiableList">The list of identifiable objects whose ids are already in use.</param>
+        /// <returns>The lowest integer not present in the list.</returns>
         public static int GetIdNumber(List<IIdentifiable> identifiableList)
         {
             List<int> ids = identifiableList.Select(item => item.Id).ToList();
@@ -99,7 +99,7 @@ namespace GameDatabaseEditor.Utilities
         /// <summary>
         /// Creates a new <c>GameDatabase</c> that contains only the 'sacred' <c>Words</c>.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>A fresh game database containing the sacred Words.</returns>
         public static GameDatabase GetFreshDatabase()
         {
             var db = new GameDatabase();

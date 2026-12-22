@@ -4,6 +4,9 @@ using System.Text.Json.Serialization;
 
 namespace GameEngine.GameData;
 
+/// <summary>
+/// Holds all of the game's data in memory and is what is saved to and loaded from a <c>.gge</c> file.
+/// </summary>
 public class GameDatabase : BaseGameObject
 {
     private string _description;
@@ -12,7 +15,7 @@ public class GameDatabase : BaseGameObject
     private int _treasureRoomId;
 
     /// <summary>
-    /// Gets or set the name of the Game.
+    /// Gets or sets the name of the Game.
     /// </summary>
     public string Name
     {
@@ -161,6 +164,13 @@ public class GameDatabase : BaseGameObject
         File.WriteAllText(fileFullPath, gameDatabaseJson);
     }
 
+    /// <summary>
+    /// Load the <c>GameDatabase</c> object from a JSON file.
+    /// </summary>
+    /// <param name="saveDirectory">The directory to load the file from.</param>
+    /// <param name="databaseFileName">The file name for the database.</param>
+    /// <param name="debug">Whether to write a summary of the loaded database to the console.</param>
+    /// <param name="output">The output surface for debug statements. Defaults to the console.</param>
     public void Load(string saveDirectory, string databaseFileName, bool debug = false, IGameOutput? output = null)
     {
         string fileFullPath = Path.Join(saveDirectory, databaseFileName);

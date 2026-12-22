@@ -8,8 +8,8 @@ internal static class GeneralUtilities
     /// <summary>
     /// Given a list of integers, this method returns the lowest integer available for an id.
     /// </summary>
-    /// <param name="listOfInt"></param>
-    /// <returns></returns>
+    /// <param name="listOfInt">The list of integers already in use.</param>
+    /// <returns>The lowest integer not present in the list.</returns>
     public static int GetNextIdNumber(List<int> listOfInt)
     {
         int count = listOfInt.Count();

@@ -4,10 +4,16 @@ using System.Text.Json.Serialization;
 
 namespace GameEngine.GameData;
 
+/// <summary>
+/// A location within the game that the player can visit. Rooms are the basis of a GGE game.
+/// </summary>
 public class Room : BaseGameObject, IIdentifiable
 {
     private string _name = string.Empty;
 
+    /// <summary>
+    /// Gets or sets the internal ID of the Room. Players never know about these.
+    /// </summary>
     public int Id { get; set; }
 
     /// <summary>
@@ -17,7 +23,7 @@ public class Room : BaseGameObject, IIdentifiable
     public ObservableCollection<int> ContainedItemIds { get; set; }
 
     /// <summary>
-    /// Gets or sets the descriptionf of the <c>Room</c>.
+    /// Gets or sets the description of the <c>Room</c>.
     /// </summary>
     public string Description { get; set; }
 
@@ -84,7 +90,7 @@ public class Room : BaseGameObject, IIdentifiable
     /// <summary>
     /// Gets a list of string that represent the Room's available exits.
     /// </summary>
-    /// <returns></returns>
+    /// <returns>The short names of the exits that lead to another Room.</returns>
     internal List<string> AvailableExits()
     {
         List<string> exits = new List<string>();

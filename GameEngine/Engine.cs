@@ -9,7 +9,7 @@ namespace GameEngine;
 /// <list type="bullet">
 /// <item>Loading of a game database.</item>
 /// <item>Loading and saving of a game session.</item>
-/// <item>Iterpreting user input into game actions.</item>
+/// <item>Interpreting user input into game actions.</item>
 /// </list>
 /// </summary>
 public class Engine
@@ -35,7 +35,8 @@ public class Engine
     /// <summary>
     /// The main game loop. I.e The code that actually drives the game.
     /// </summary>
-    /// <param name="args"></param>
+    /// <param name="args">The command-line arguments. The first is the path to the game database.</param>
+    /// <returns>0 when the game ends normally, or 1 if startup failed.</returns>
     public int GameLoop(string[] args)
     {
         // Check if the console output is redirected (happens when debugging). If it is, we don't want to clear the screen.

@@ -52,6 +52,9 @@ public class EngineSetupTests
 
     }
 
+    /// <summary>
+    /// Test when an unexpected extra argument is passed after the game file path.
+    /// </summary>
     [TestMethod]
     public void ArgsWithUnexpectedExtraArgument()
     {
@@ -65,6 +68,9 @@ public class EngineSetupTests
         Assert.IsTrue(result.ErrorMessages.Count == 1);
     }
 
+    /// <summary>
+    /// Test when the debug flag (-d) is passed.
+    /// </summary>
     [TestMethod]
     public void ArgsWithDebugFlag()
     {
@@ -80,6 +86,9 @@ public class EngineSetupTests
         Assert.IsTrue(result.ErrorMessages.Count == 0);
     }
 
+    /// <summary>
+    /// Test when a bad flag is passed.
+    /// </summary>
     [TestMethod]
     public void ArgsWithBadFlag()
     {

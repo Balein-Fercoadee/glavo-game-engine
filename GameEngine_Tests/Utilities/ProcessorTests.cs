@@ -1155,11 +1155,11 @@ public class ProcessorTests
     }
 
     /// <summary>
-    /// Takes <c>Console</c> output and removes the trailing EOL character(s).
+    /// Takes recorded game output and removes the trailing EOL character(s).
     /// <para>EOL characters differ between Linux and Windows OSes. The removal makes output comparison possible.</para>
     /// </summary>
-    /// <param name="consoleOutput"></param>
-    /// <returns></returns>
+    /// <param name="consoleOutput">The recorded game output to clean.</param>
+    /// <returns>The output without its trailing EOL character(s).</returns>
     [ExcludeFromCodeCoverage]
     private string CleanConsoleOutput(string consoleOutput)
     {

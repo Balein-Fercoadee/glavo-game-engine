@@ -20,6 +20,9 @@ public partial class RoomEditorView : ContentView
         }
     }
 
+    /// <summary>
+    /// Gets or sets the collection of Rooms shown in the editor, including an "Unset" entry.
+    /// </summary>
     public IEnumerable<Room>? Rooms
     {
         get { return _rooms; }
@@ -31,6 +34,9 @@ public partial class RoomEditorView : ContentView
         }
     }
 
+    /// <summary>
+    /// Gets or sets the collection of Items available to the editor.
+    /// </summary>
     public IEnumerable<Item>? Items { get; set; }
 
     public RoomEditorView()

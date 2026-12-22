@@ -19,6 +19,9 @@ public partial class GenericEditorPopup : Popup
         }
     }
 
+    /// <summary>
+    /// Sets whether the popup is adding a new object or editing an existing one. Used to build the popup header.
+    /// </summary>
     public EditorModes EditorMode
     {
         set
@@ -27,6 +30,10 @@ public partial class GenericEditorPopup : Popup
             lblTitle.Text = BuildPopupHeader();
         }
     }
+
+    /// <summary>
+    /// Sets the type of object being edited, which is used to build the popup header.
+    /// </summary>
     public EditorTypes EditorType
     {
         set
