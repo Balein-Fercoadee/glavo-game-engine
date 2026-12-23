@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:GameDatabaseEditor"
@@ -26,6 +26,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition />
         </Grid.RowDefinitions>
 
@@ -40,8 +41,12 @@
             <Label x:Name="lblDatabaseHealth" VerticalOptions="Center" Margin="8,0,0,0" />
         </StackLayout>
         
+        <!-- Current File -->
+        <Label x:Name="lblCurrentFile" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="5"
+               Text="No file — unsaved database" FontAttributes="Italic" />
+
         <!-- General Database Information -->
-        <Grid Grid.Row="1" Grid.Column="0">
+        <Grid Grid.Row="2" Grid.Column="0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
@@ -105,7 +110,7 @@
         </Grid>
 
         <!-- Room Section -->
-        <Grid Grid.Row="2" Grid.Column="0">
+        <Grid Grid.Row="3" Grid.Column="0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
@@ -139,18 +144,18 @@
                 </CollectionView>
             </Border>
 
-            <Button Grid.Row="2" Grid.Column="0" x:Name="btnEditRoom"
+            <Button Grid.Row="3" Grid.Column="0" x:Name="btnEditRoom"
                     IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstRooms}, x:DataType=CollectionView}"
                     Text="Edit Room"
                     Clicked="btnEditRoom_Clicked" />
-            <Button Grid.Row="2" Grid.Column="2" x:Name="btnRemoveRoom"
+            <Button Grid.Row="3" Grid.Column="2" x:Name="btnRemoveRoom"
                     IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstRooms}, x:DataType=CollectionView}"
                     Text="Remove Room"
                     Clicked="btnRemoveRoom_Clicked" />
         </Grid>
 
         <!-- Word Section -->
-        <Grid Grid.Row="2" Grid.Column="1">
+        <Grid Grid.Row="3" Grid.Column="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
@@ -184,18 +189,18 @@
                 </CollectionView>
             </Border>
 
-            <Button Grid.Row="2" Grid.Column="0" x:Name="btnEditWord"
+            <Button Grid.Row="3" Grid.Column="0" x:Name="btnEditWord"
                     IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, ConverterParameter='word', Source={x:Reference lstWords}, x:DataType=CollectionView}"
                     Text="Edit Word"
                     Clicked="btnEditWord_Clicked" />
-            <Button Grid.Row="2" Grid.Column="2" x:Name="btnRemoveWord"
+            <Button Grid.Row="3" Grid.Column="2" x:Name="btnRemoveWord"
                     IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, ConverterParameter='word', Source={x:Reference lstWords}, x:DataType=CollectionView}"
                     Text="Remove Word"
                     Clicked="btnRemoveWord_Clicked" />
         </Grid>
 
         <!-- Item Section -->
-        <Grid Grid.Row="2" Grid.Column="2">
+        <Grid Grid.Row="3" Grid.Column="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
@@ -229,18 +234,18 @@
                 </CollectionView>
             </Border>
 
-            <Button Grid.Row="2" Grid.Column="0" x:Name="btnEditItem"
+            <Button Grid.Row="3" Grid.Column="0" x:Name="btnEditItem"
                     IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstItems}, x:DataType=CollectionView}"
                     Text="Edit Item"
                     Clicked="btnEditItem_Clicked" />
-            <Button Grid.Row="2" Grid.Column="2" x:Name="btnRemoveItem"
+            <Button Grid.Row="3" Grid.Column="2" x:Name="btnRemoveItem"
                     IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstItems}, x:DataType=CollectionView}"
                     Text="Remove Item"
                     Clicked="btnRemoveItem_Clicked" />
         </Grid>
 
         <!-- Message Section -->
-        <Grid Grid.Row="2" Grid.Column="3">
+        <Grid Grid.Row="3" Grid.Column="3">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
@@ -274,18 +279,18 @@
                 </CollectionView>
             </Border>
 
-            <Button Grid.Row="2" Grid.Column="0" x:Name="btnEditMessage"
+            <Button Grid.Row="3" Grid.Column="0" x:Name="btnEditMessage"
                     IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstMessages}, x:DataType=CollectionView}"
                     Text="Edit Message"
                     Clicked="btnEditMessage_Clicked" />
-            <Button Grid.Row="2" Grid.Column="2" x:Name="btnRemoveMessage"
+            <Button Grid.Row="3" Grid.Column="2" x:Name="btnRemoveMessage"
                     IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstMessages}, x:DataType=CollectionView}"
                     Text="Remove Message"
                     Clicked="btnRemoveMessage_Clicked" />
         </Grid>
 
         <!-- Action Section -->
-        <Grid Grid.Row="2" Grid.Column="4">
+        <Grid Grid.Row="3" Grid.Column="4">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
@@ -319,11 +324,11 @@
                 </CollectionView>
             </Border>
 
-            <Button Grid.Row="2" Grid.Column="0" x:Name="btnEditAction"
+            <Button Grid.Row="3" Grid.Column="0" x:Name="btnEditAction"
                     IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstActions}, x:DataType=CollectionView}"
                     Text="Edit Action"
                     Clicked="btnEditAction_Clicked" />
-            <Button Grid.Row="2" Grid.Column="2" x:Name="btnRemoveAction"
+            <Button Grid.Row="3" Grid.Column="2" x:Name="btnRemoveAction"
                     IsEnabled="{Binding SelectedItem, Converter={x:StaticResource objectToBool}, Source={x:Reference lstActions}, x:DataType=CollectionView}"
                     Text="Remove Action"
                     Clicked="btnRemoveAction_Clicked" />

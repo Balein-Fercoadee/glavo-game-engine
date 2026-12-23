@@ -9,6 +9,7 @@ namespace GameDatabaseEditor;
 public partial class MainPage : ContentPage
 {
     public GameDatabase _gameDatabase;
+    private string? _currentFilePath;
     private bool _roomEditorOpen;
     private bool _wordEditorOpen;
     private bool _itemEditorOpen;
@@ -22,6 +23,7 @@ public partial class MainPage : ContentPage
         _gameDatabase = new GameDatabase();
         this.BindingContext = _gameDatabase;
         UpdateSaveButtonState();
+        UpdateCurrentFileLabel();
     }
 
     /// <summary>
@@ -40,6 +42,22 @@ public partial class MainPage : ContentPage
             ? "Database is ready to save."
             : $"{problemCount} problem(s) — see Check Database.";
         lblDatabaseHealth.TextColor = problemCount == 0 ? Colors.Green : Colors.Red;
+    }
+
+    /// <summary>
+    /// Updates the label that shows which file the current database came from,
+    /// or that no file has been opened or saved yet.
+    /// </summary>
+    private void UpdateCurrentFileLabel()
+    {
+        if (string.IsNullOrEmpty(_currentFilePath))
+        {
+            lblCurrentFile.Text = "No file — unsaved database";
+        }
+        else
+        {
+            lblCurrentFile.Text = _currentFilePath;
+        }
     }
 
     private async void btnAddRoom_Clicked(object sender, EventArgs e)
@@ -496,10 +514,12 @@ public partial class MainPage : ContentPage
             {
                 _gameDatabase = new GameDatabase();
                 _gameDatabase.Load(filePath, fileName);
+                _currentFilePath = Path.Join(filePath, fileName);
             }
 
             this.BindingContext = _gameDatabase;
             UpdateSaveButtonState();
+            UpdateCurrentFileLabel();
         }
     }
 
@@ -516,9 +536,11 @@ public partial class MainPage : ContentPage
         if (setupNewDatabase)
         {
             _gameDatabase = GeneralUtilities.GetFreshDatabase();
+            _currentFilePath = null;
 
             this.BindingContext = _gameDatabase;
             UpdateSaveButtonState();
+            UpdateCurrentFileLabel();
         }
     }
 
@@ -568,6 +590,8 @@ public partial class MainPage : ContentPage
             if (filePath != null)
             {
                 _gameDatabase.Save(filePath, fileName);
+                _currentFilePath = Path.Join(filePath, fileName);
+                UpdateCurrentFileLabel();
             }
         }
     }
