@@ -31,6 +31,9 @@
     <Compile Include="..\GameDatabaseEditor\Utilities\MessageEditSession.cs" Link="MessageEditSession.cs" />
     <Compile Include="..\GameDatabaseEditor\Utilities\ActionEditSession.cs" Link="ActionEditSession.cs" />
     <Compile Include="..\GameDatabaseEditor\Utilities\GeneralUtilities.cs" Link="GeneralUtilities.cs" />
+    <Compile Include="..\GameDatabaseEditor\Utilities\DatabaseValidator.cs" Link="DatabaseValidator.cs" />
+    <Compile Include="..\GameDatabaseEditor\Utilities\DraftValidator.cs" Link="DraftValidator.cs" />
+    <Compile Include="..\GameDatabaseEditor\Utilities\ValidationRules.cs" Link="ValidationRules.cs" />
   </ItemGroup>
 
   <ItemGroup>

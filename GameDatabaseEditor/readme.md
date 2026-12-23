@@ -9,7 +9,9 @@ alternative to editing `.gge` database files by hand.
 - Start a new in-memory database with the engine's built-in words, or open an
   existing `.gge` file using the Windows file picker.
 - Save the database and its changes to a `.gge` file using the Windows file
-  picker.
+  picker. Saving is blocked when the whole-database check (`DatabaseValidator`)
+  finds duplicate IDs, dangling references (exits, starting/treasure room,
+  action conditions and commands), or missing required data.
 - View and edit the database name, description, starting room, and treasure room.
 - View rooms, words, items, messages, and actions.
 - Edit an existing room by double-clicking it or selecting it and choosing
@@ -22,7 +24,9 @@ alternative to editing `.gge` database files by hand.
   popup editor pattern as rooms. Removing a word clears action triggers that
   refer to it; removing an item clears room contents and action conditions and
   commands that refer to it; removing a message clears `DisplayMessage` commands
-  that refer to it.
+  that refer to it. Each popup validates its draft (`DraftValidator`) before
+  Save: required fields must be filled and references must point at objects that
+  exist in the database.
 
 ## Resolved build warnings
 
@@ -62,9 +66,12 @@ Planned polish items, roughly in priority order:
 2. **Save/load safety** — warn about unsaved changes before opening a new or
    different database, and consider a recent-files list so playtesting doesn't
    require re-picking the `.gge` file every time.
-3. **Validation and general polish** — guard against duplicate IDs, validate
-   required fields (room names, exit targets, action trigger words), and add
-   quality-of-life touches such as keyboard shortcuts.
+3. **Validation and general polish** — Edit checks are in: popup editors validate
+   their draft before Save (required names/short names/text, unique word terms,
+   exits and action references must point at existing objects), and saving a
+   database runs a whole-database check (`DatabaseValidator`) that blocks the save
+   when it finds duplicate IDs, dangling references, or missing required data.
+   Remaining polish: quality-of-life touches such as keyboard shortcuts.
 4. ~~**Make the data models notify on change**~~ — Done. `Word`, `Item`,
    `Message`, `Action`, and the nested `ActionCommand`/`ActionCondition` types
    now extend `BaseGameObject` with backing-field + notify properties, joining

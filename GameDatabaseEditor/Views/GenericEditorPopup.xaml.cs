@@ -8,6 +8,12 @@ public partial class GenericEditorPopup : Popup
     private EditorTypes _editorType;
 
     /// <summary>
+    /// Gets or sets the validation callback run when Save is clicked. When it returns
+    /// problems, the popup stays open and shows them instead of closing.
+    /// </summary>
+    public Func<List<string>>? Validator { get; set; }
+
+    /// <summary>
     /// Sets the editor view for the popup
     /// </summary>
     public ContentView EditorView
@@ -52,9 +58,32 @@ public partial class GenericEditorPopup : Popup
     {
         Close(false);
     }
-    private void btnSave_Clicked(object sender, EventArgs e)
+    private async void btnSave_Clicked(object sender, EventArgs e)
     {
+        if (Validator != null)
+        {
+            var problems = Validator();
+            if (problems.Count > 0)
+            {
+                await DisplayProblemsAsync(problems);
+                return;
+            }
+        }
+
         Close(true);
+    }
+
+    private async Task DisplayProblemsAsync(List<string> problems)
+    {
+        string message = "Fix these before saving:\n\n" + string.Join("\n", problems);
+
+        // Popups have no DisplayAlert; route the alert through the hosting page.
+        if (Parent is Page page)
+        {
+#pragma warning disable CS0618 // DisplayAlertAsync is not available on every target framework
+            await page.DisplayAlert("Cannot save yet", message, "OK");
+#pragma warning restore CS0618
+        }
     }
 
     private string BuildPopupHeader()
