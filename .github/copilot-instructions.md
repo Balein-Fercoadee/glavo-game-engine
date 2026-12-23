@@ -40,6 +40,22 @@ These guidelines were developed during the GGE regression game development sessi
 
 Present what you plan to do and wait for approval before executing any of these operations.
 
+## Delete Feature Branches After PR Merge
+
+When a pull request has been successfully merged, delete its feature branch
+once the merge is confirmed:
+
+- Local branch: check out the default branch (usually `main`) and run
+  `git branch -d <feature-branch>` (use `-D` only if `-d` refuses because the
+  merge was squashed and git can't trace it — verify the PR shows as MERGED first).
+- Remote branch: if it still exists after merge (`gh pr view <n> --json state,headRefName`),
+  delete it with `git push origin --delete <feature-branch>`.
+- Then `git pull` so the local default branch includes the merge commit.
+
+This cleanup is expected as part of finishing PR work; still confirm with the
+user before deleting if the branch contains unmerged commits or the PR state
+is anything other than MERGED.
+
 ## Remind User to Close the Editor Before Building/Publishing
 
 The user has a habit of leaving the GameDatabaseEditor app running, which locks
