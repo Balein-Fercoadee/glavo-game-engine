@@ -21,6 +21,16 @@ public partial class MainPage : ContentPage
 
         _gameDatabase = new GameDatabase();
         this.BindingContext = _gameDatabase;
+        UpdateSaveButtonState();
+    }
+
+    /// <summary>
+    /// Enables or disables the Save button based on whether the current database
+    /// passes every edit check. Called whenever the database is replaced or edited.
+    /// </summary>
+    private void UpdateSaveButtonState()
+    {
+        btnSaveDatabase.IsEnabled = DatabaseValidator.Validate(_gameDatabase).Count == 0;
     }
 
     private async void btnAddRoom_Clicked(object sender, EventArgs e)
@@ -36,12 +46,14 @@ public partial class MainPage : ContentPage
 
 
         var popup = SetupEditorPopup(roomView, EditorTypes.Room, EditorModes.Add);
+        AttachValidator(popup, _gameDatabase, newRoom);
 
         await this.ShowPopupAsync(popup);
 
         if (popup.Result?.Result is true)
         {
             _gameDatabase.Rooms.Add(newRoom);
+            UpdateSaveButtonState();
         }
     }
 
@@ -61,12 +73,34 @@ public partial class MainPage : ContentPage
         return popup;
     }
 
+    /// <summary>
+    /// Attaches a draft validator to a popup so Save is blocked while the draft has problems.
+    /// </summary>
+    private static void AttachValidator(Popup popup, GameDatabase database, object draft)
+    {
+        if (popup is not GenericEditorPopup genericPopup)
+        {
+            return;
+        }
+
+        genericPopup.Validator = draft switch
+        {
+            Room room => () => DraftValidator.Validate(room, database),
+            Word word => () => DraftValidator.Validate(word, database),
+            Item item => () => DraftValidator.Validate(item, database),
+            Message message => () => DraftValidator.Validate(message, database),
+            GgeAction action => () => DraftValidator.Validate(action, database),
+            _ => throw new ArgumentException($"Unsupported draft type {draft.GetType().Name}.", nameof(draft))
+        };
+    }
+
     private void btnRemoveRoom_Clicked(object sender, EventArgs e)
     {
         Room? removedRoom = lstRooms.SelectedItem as Room;
         if (removedRoom != null)
         {
             GeneralUtilities.RemoveRoom(_gameDatabase, removedRoom);
+            UpdateSaveButtonState();
         }
     }
 
@@ -104,11 +138,13 @@ public partial class MainPage : ContentPage
                 EditedRoom = editSession.Draft
             };
             var popup = SetupEditorPopup(roomView, EditorTypes.Room, EditorModes.Edit);
+            AttachValidator(popup, _gameDatabase, editSession.Draft);
             await this.ShowPopupAsync(popup);
 
             if (popup.Result?.Result is true)
             {
                 editSession.Save();
+                UpdateSaveButtonState();
             }
         }
         finally
@@ -127,12 +163,14 @@ public partial class MainPage : ContentPage
         wordView.EditedWord = newWord;
 
         var popup = SetupEditorPopup(wordView, EditorTypes.Word, EditorModes.Add);
+        AttachValidator(popup, _gameDatabase, newWord);
 
         await this.ShowPopupAsync(popup);
 
         if (popup.Result?.Result is true)
         {
             _gameDatabase.Words.Add(newWord);
+            UpdateSaveButtonState();
         }
     }
 
@@ -152,11 +190,13 @@ public partial class MainPage : ContentPage
                 EditedWord = editSession.Draft
             };
             var popup = SetupEditorPopup(wordView, EditorTypes.Word, EditorModes.Edit);
+            AttachValidator(popup, _gameDatabase, editSession.Draft);
             await this.ShowPopupAsync(popup);
 
             if (popup.Result?.Result is true)
             {
                 editSession.Save();
+                UpdateSaveButtonState();
             }
         }
         finally
@@ -171,6 +211,7 @@ public partial class MainPage : ContentPage
         if (removedWord != null)
         {
             GeneralUtilities.RemoveWord(_gameDatabase, removedWord);
+            UpdateSaveButtonState();
         }
     }
 
@@ -200,12 +241,14 @@ public partial class MainPage : ContentPage
         itemView.EditedItem = newItem;
 
         var popup = SetupEditorPopup(itemView, EditorTypes.Item, EditorModes.Add);
+        AttachValidator(popup, _gameDatabase, newItem);
 
         await this.ShowPopupAsync(popup);
 
         if (popup.Result?.Result is true)
         {
             _gameDatabase.Items.Add(newItem);
+            UpdateSaveButtonState();
         }
     }
 
@@ -225,11 +268,13 @@ public partial class MainPage : ContentPage
                 EditedItem = editSession.Draft
             };
             var popup = SetupEditorPopup(itemView, EditorTypes.Item, EditorModes.Edit);
+            AttachValidator(popup, _gameDatabase, editSession.Draft);
             await this.ShowPopupAsync(popup);
 
             if (popup.Result?.Result is true)
             {
                 editSession.Save();
+                UpdateSaveButtonState();
             }
         }
         finally
@@ -244,6 +289,7 @@ public partial class MainPage : ContentPage
         if (removedItem != null)
         {
             GeneralUtilities.RemoveItem(_gameDatabase, removedItem);
+            UpdateSaveButtonState();
         }
     }
 
@@ -273,12 +319,14 @@ public partial class MainPage : ContentPage
         messageView.EditedMessage = newMessage;
 
         var popup = SetupEditorPopup(messageView, EditorTypes.Message, EditorModes.Add);
+        AttachValidator(popup, _gameDatabase, newMessage);
 
         await this.ShowPopupAsync(popup);
 
         if (popup.Result?.Result is true)
         {
             _gameDatabase.Messages.Add(newMessage);
+            UpdateSaveButtonState();
         }
     }
 
@@ -298,11 +346,13 @@ public partial class MainPage : ContentPage
                 EditedMessage = editSession.Draft
             };
             var popup = SetupEditorPopup(messageView, EditorTypes.Message, EditorModes.Edit);
+            AttachValidator(popup, _gameDatabase, editSession.Draft);
             await this.ShowPopupAsync(popup);
 
             if (popup.Result?.Result is true)
             {
                 editSession.Save();
+                UpdateSaveButtonState();
             }
         }
         finally
@@ -317,6 +367,7 @@ public partial class MainPage : ContentPage
         if (removedMessage != null)
         {
             GeneralUtilities.RemoveMessage(_gameDatabase, removedMessage);
+            UpdateSaveButtonState();
         }
     }
 
@@ -347,12 +398,14 @@ public partial class MainPage : ContentPage
         actionView.EditedAction = newAction;
 
         var popup = SetupEditorPopup(actionView, EditorTypes.Action, EditorModes.Add);
+        AttachValidator(popup, _gameDatabase, newAction);
 
         await this.ShowPopupAsync(popup);
 
         if (popup.Result?.Result is true)
         {
             _gameDatabase.Actions.Add(newAction);
+            UpdateSaveButtonState();
         }
     }
 
@@ -373,11 +426,13 @@ public partial class MainPage : ContentPage
                 EditedAction = editSession.Draft
             };
             var popup = SetupEditorPopup(actionView, EditorTypes.Action, EditorModes.Edit);
+            AttachValidator(popup, _gameDatabase, editSession.Draft);
             await this.ShowPopupAsync(popup);
 
             if (popup.Result?.Result is true)
             {
                 editSession.Save();
+                UpdateSaveButtonState();
             }
         }
         finally
@@ -392,6 +447,7 @@ public partial class MainPage : ContentPage
         if (removedAction != null)
         {
             _gameDatabase.Actions.Remove(removedAction);
+            UpdateSaveButtonState();
         }
     }
 
@@ -434,6 +490,7 @@ public partial class MainPage : ContentPage
             }
 
             this.BindingContext = _gameDatabase;
+            UpdateSaveButtonState();
         }
     }
 
@@ -452,7 +509,23 @@ public partial class MainPage : ContentPage
             _gameDatabase = GeneralUtilities.GetFreshDatabase();
 
             this.BindingContext = _gameDatabase;
+            UpdateSaveButtonState();
         }
+    }
+
+    private async void btnCheckDatabase_Clicked(object sender, EventArgs e)
+    {
+        var problems = DatabaseValidator.Validate(_gameDatabase);
+
+        if (problems.Count == 0)
+        {
+            await DisplayAlertAsync("Database check", "No problems found. The database is ready to save.", "OK");
+            return;
+        }
+
+        await DisplayAlertAsync("Database check",
+            $"Found {problems.Count} problem(s):\n\n" + string.Join("\n", problems),
+            "OK");
     }
 
     private async void btnSaveDatabase_Clicked(object sender, EventArgs e)
@@ -470,6 +543,18 @@ public partial class MainPage : ContentPage
         {
             string? filePath = Path.GetDirectoryName(file.FullPath);
             string fileName = file.FileName;
+
+            // Safety net: the Save button is disabled while the database has
+            // problems, but re-check in case state changed since the last refresh.
+            var problems = DatabaseValidator.Validate(_gameDatabase);
+            if (problems.Count > 0)
+            {
+                await DisplayAlertAsync("Cannot save database",
+                    "The database has problems that must be fixed first:\n\n" + string.Join("\n", problems),
+                    "OK");
+                UpdateSaveButtonState();
+                return;
+            }
 
             if (filePath != null)
             {
