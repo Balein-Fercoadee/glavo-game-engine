@@ -112,7 +112,7 @@ public class DatabaseValidatorTests
         db.Rooms[0].Name = "  ";
 
         var problems = DatabaseValidator.Validate(db);
-        Assert.IsTrue(problems.Any(p => p.Contains("Room 0") && p.Contains("name")));
+        Assert.IsTrue(problems.Any(p => p.Contains("Room-0") && p.Contains("name")), string.Join(" | ", problems));
     }
 
     [TestMethod]
@@ -367,5 +367,66 @@ public class DraftValidatorTests
         };
 
         CollectionAssert.AreEqual(new string[0], DraftValidator.Validate(draft, db));
+    }
+
+    [TestMethod]
+    public void ActionDraftAllowsGoWordAsTriggerNoun()
+    {
+        // Noun id 0 is the sacred 'go' word (a Verb); continuation actions use
+        // it as a wildcard trigger and must not be flagged.
+        var db = BuildDatabase();
+        var draft = new GgeAction
+        {
+            Id = 1,
+            TriggerVerbId = 0,
+            TriggerNounId = 0,
+            Commands = { new ActionCommand { Command = ActionCommands.NewLine } }
+        };
+
+        CollectionAssert.AreEqual(new string[0], DraftValidator.Validate(draft, db));
+    }
+
+    [TestMethod]
+    public void ActionDraftRejectsNonNounTriggerNoun()
+    {
+        var db = BuildDatabase();
+        // The fixture has only one verb ('go'); add another to misuse as a noun.
+        db.Words.Add(new Word { Id = 2, Name = "push", WordType = WordTypes.Verb });
+
+        var draft = new GgeAction
+        {
+            Id = 1,
+            TriggerVerbId = 0,
+            // 'go' (id 0) is allowed as a wildcard; 'push' is not a valid noun.
+            TriggerNounId = 2,
+            Commands = { new ActionCommand { Command = ActionCommands.NewLine } }
+        };
+
+        var problems = DraftValidator.Validate(draft, db);
+        Assert.IsTrue(problems.Any(p => p.Contains("not a Noun")), string.Join(" | ", problems));
+    }
+
+    [TestMethod]
+    public void ExchangeItemRoomsTreatsParameter2AsItemId()
+    {
+        var db = BuildDatabase();
+        db.Items.Add(new Item { Id = 6, Name = "Goblet", ShortName = "goblet" });
+
+        var valid = new GgeAction
+        {
+            Id = 1,
+            TriggerVerbId = 0,
+            Commands = { new ActionCommand { Command = ActionCommands.ExchangeItemRooms, ObjectId = 5, Parameter2 = 6 } }
+        };
+        CollectionAssert.AreEqual(new string[0], DraftValidator.Validate(valid, db));
+
+        var invalid = new GgeAction
+        {
+            Id = 2,
+            TriggerVerbId = 0,
+            Commands = { new ActionCommand { Command = ActionCommands.ExchangeItemRooms, ObjectId = 5, Parameter2 = 99 } }
+        };
+        var problems = DraftValidator.Validate(invalid, db);
+        Assert.IsTrue(problems.Any(p => p.Contains("item id 99")), string.Join(" | ", problems));
     }
 }

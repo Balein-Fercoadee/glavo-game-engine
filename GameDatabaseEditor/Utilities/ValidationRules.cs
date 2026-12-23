@@ -9,6 +9,11 @@ namespace GameDatabaseEditor.Utilities;
 /// whole-database check (<see cref="DatabaseValidator"/>) and the per-popup
 /// draft check (<see cref="DraftValidator"/>) evaluate drafts through these
 /// rules, so a draft that passes a popup can never fail the save-time check.
+/// <para>
+/// Every problem message is prefixed with the type of the object it came from
+/// (for example "Action-26:") so the user can tell at a glance which object
+/// each problem belongs to.
+/// </para>
 /// </summary>
 internal static class ValidationRules
 {
@@ -24,12 +29,11 @@ internal static class ValidationRules
     /// draft is already part of <paramref name="roomIds"/> (save-time check), or
     /// -1 for a new draft that is not yet in the database.
     /// </param>
-    /// <param name="scope">
-    /// Sentence prefix for problems, e.g. "Room 3" or "The room". Must end with a space.
-    /// </param>
     public static void ValidateRoom(
-        List<string> problems, Room draft, HashSet<int> roomIds, HashSet<int> itemIds, int selfId, string scope)
+        List<string> problems, Room draft, HashSet<int> roomIds, HashSet<int> itemIds, int selfId)
     {
+        string scope = Scope("Room", draft.Id);
+
         if (string.IsNullOrWhiteSpace(draft.Name))
         {
             problems.Add($"{scope}has no name.");
@@ -59,12 +63,13 @@ internal static class ValidationRules
     /// <param name="problems">Accumulator for human-readable problem descriptions.</param>
     /// <param name="others">All words except the draft being validated.</param>
     /// <param name="draft">The word being validated.</param>
-    /// <param name="draftScope">Label used for the draft in collision messages.</param>
-    public static void ValidateWord(List<string> problems, IEnumerable<Word> others, Word draft, string draftScope)
+    public static void ValidateWord(List<string> problems, IEnumerable<Word> others, Word draft)
     {
+        string scope = Scope("Word", draft.Id);
+
         if (string.IsNullOrWhiteSpace(draft.Name))
         {
-            problems.Add("The word needs a name.");
+            problems.Add($"{scope}has no name.");
             return;
         }
 
@@ -72,26 +77,26 @@ internal static class ValidationRules
 
         foreach (var word in others)
         {
-            RegisterTerm(problems, $"word {word.Id}", word.Name, seen);
+            RegisterTerm(problems, scope, $"Word-{word.Id}", word.Name, seen);
             foreach (var alias in word.Aliases)
             {
                 if (!string.IsNullOrWhiteSpace(alias))
                 {
-                    RegisterTerm(problems, $"word {word.Id}", alias.Trim(), seen);
+                    RegisterTerm(problems, scope, $"Word-{word.Id}", alias.Trim(), seen);
                 }
             }
         }
 
-        RegisterTerm(problems, draftScope, draft.Name.Trim(), seen);
+        RegisterTerm(problems, scope, scope, draft.Name.Trim(), seen);
         foreach (var alias in draft.Aliases)
         {
             if (string.IsNullOrWhiteSpace(alias))
             {
-                problems.Add("The word has an empty alias; remove it or fill it in.");
+                problems.Add($"{scope}has an empty alias; remove it or fill it in.");
                 continue;
             }
 
-            RegisterTerm(problems, draftScope, alias.Trim(), seen);
+            RegisterTerm(problems, scope, scope, alias.Trim(), seen);
         }
     }
 
@@ -100,19 +105,21 @@ internal static class ValidationRules
     /// </summary>
     public static void ValidateItem(List<string> problems, Item draft, HashSet<int> roomIds)
     {
+        string scope = Scope("Item", draft.Id);
+
         if (string.IsNullOrWhiteSpace(draft.Name))
         {
-            problems.Add("The item needs a name.");
+            problems.Add($"{scope}has no name.");
         }
 
         if (string.IsNullOrWhiteSpace(draft.ShortName))
         {
-            problems.Add("The item needs a short name; the parser cannot match it without one.");
+            problems.Add($"{scope}has no short name; the parser cannot match it without one.");
         }
 
         if (draft.OriginalRoomId != Constants.ROOM_ID_UNSET && !roomIds.Contains(draft.OriginalRoomId))
         {
-            problems.Add($"Original room id {draft.OriginalRoomId} does not exist.");
+            problems.Add($"{scope}original room id {draft.OriginalRoomId} does not exist.");
         }
     }
 
@@ -121,9 +128,11 @@ internal static class ValidationRules
     /// </summary>
     public static void ValidateMessage(List<string> problems, Message draft)
     {
+        string scope = Scope("Message", draft.Id);
+
         if (string.IsNullOrWhiteSpace(draft.Text))
         {
-            problems.Add("The message needs text.");
+            problems.Add($"{scope}has no text.");
         }
     }
 
@@ -134,12 +143,20 @@ internal static class ValidationRules
         List<string> problems, GgeAction draft,
         Dictionary<int, Word> wordIds, HashSet<int> roomIds, HashSet<int> itemIds, HashSet<int> messageIds)
     {
-        ValidateTrigger(problems, draft.TriggerVerbId, WordTypes.Verb, "verb", wordIds);
-        ValidateTrigger(problems, draft.TriggerNounId, WordTypes.Noun, "noun", wordIds);
+        string scope = Scope("Action", draft.Id);
+
+        ValidateTrigger(problems, scope, draft.TriggerVerbId, WordTypes.Verb, "verb", wordIds);
+
+        // The trigger noun is optional and may be 0 (the sacred 'go' word) for
+        // continuation actions; only a real noun reference is type-checked.
+        if (draft.TriggerNounId != Constants.WORD_ID_UNSET && draft.TriggerNounId != 0)
+        {
+            ValidateTrigger(problems, scope, draft.TriggerNounId, WordTypes.Noun, "noun", wordIds);
+        }
 
         if (draft.Commands.Count == 0)
         {
-            problems.Add("The action has no commands; it will do nothing when triggered.");
+            problems.Add($"{scope}has no commands; it will do nothing when triggered.");
         }
 
         foreach (var condition in draft.Conditions)
@@ -162,12 +179,12 @@ internal static class ValidationRules
 
             if (usesItem && condition.ObjectId != Constants.WORD_ID_UNSET && !itemIds.Contains(condition.ObjectId))
             {
-                problems.Add($"Condition {condition.Condition} refers to nonexistent item id {condition.ObjectId}.");
+                problems.Add($"{scope}condition {condition.Condition} refers to nonexistent item id {condition.ObjectId}.");
             }
 
             if (usesRoom && condition.ObjectId != Constants.WORD_ID_UNSET && !roomIds.Contains(condition.ObjectId))
             {
-                problems.Add($"Condition {condition.Condition} refers to nonexistent room id {condition.ObjectId}.");
+                problems.Add($"{scope}condition {condition.Condition} refers to nonexistent room id {condition.ObjectId}.");
             }
         }
 
@@ -176,11 +193,11 @@ internal static class ValidationRules
             switch (command.Command)
             {
                 case ActionCommands.DisplayMessage:
-                    RequireExisting(problems, "message", command.ObjectId, messageIds);
+                    RequireExisting(problems, scope, "message", command.ObjectId, messageIds);
                     break;
                 case ActionCommands.MoveToRoom:
                 case ActionCommands.GoToRoom:
-                    RequireExisting(problems, "room", command.ObjectId, roomIds);
+                    RequireExisting(problems, scope, "room", command.ObjectId, roomIds);
                     break;
                 case ActionCommands.PutItemInRoom:
                 case ActionCommands.RemoveItemFromRoom:
@@ -192,30 +209,41 @@ internal static class ValidationRules
                 case ActionCommands.MoveItemToRoom:
                 case ActionCommands.ExchangeItemRooms:
                 case ActionCommands.PutItemWhereOtherItemIs:
-                    RequireExisting(problems, "item", command.ObjectId, itemIds);
+                    RequireExisting(problems, scope, "item", command.ObjectId, itemIds);
                     break;
             }
 
-            // Parameter2 holds a destination room for move/exchange commands and an
-            // item for PutItemWhereOtherItemIs; -1 means unset.
+            // Parameter2 holds a destination room for MoveItemToRoom, an item for
+            // PutItemWhereOtherItemIs, and a second item for ExchangeItemRooms;
+            // -1 means unset.
             switch (command.Command)
             {
                 case ActionCommands.MoveItemToRoom:
-                case ActionCommands.ExchangeItemRooms:
                     if (command.Parameter2 != Constants.ROOM_ID_UNSET && !roomIds.Contains(command.Parameter2))
                     {
-                        problems.Add($"Command {command.Command} parameter 2 refers to nonexistent room id {command.Parameter2}.");
+                        problems.Add($"{scope}command {command.Command} parameter 2 refers to nonexistent room id {command.Parameter2}.");
+                    }
+                    break;
+                case ActionCommands.ExchangeItemRooms:
+                    if (command.Parameter2 != Constants.WORD_ID_UNSET && !itemIds.Contains(command.Parameter2))
+                    {
+                        problems.Add($"{scope}command {command.Command} parameter 2 refers to nonexistent item id {command.Parameter2}.");
                     }
                     break;
                 case ActionCommands.PutItemWhereOtherItemIs:
                     if (command.Parameter2 != Constants.WORD_ID_UNSET && !itemIds.Contains(command.Parameter2))
                     {
-                        problems.Add($"Command {command.Command} parameter 2 refers to nonexistent item id {command.Parameter2}.");
+                        problems.Add($"{scope}command {command.Command} parameter 2 refers to nonexistent item id {command.Parameter2}.");
                     }
                     break;
             }
         }
     }
+
+    /// <summary>
+    /// Builds the message prefix for an object, e.g. "Action-26: ".
+    /// </summary>
+    private static string Scope(string typeName, int id) => $"{typeName}-{id}: ";
 
     private static void CheckExit(List<string> problems, string scope, string direction, int exitId, int selfId, HashSet<int> roomIds)
     {
@@ -234,11 +262,11 @@ internal static class ValidationRules
         }
     }
 
-    private static void RegisterTerm(List<string> problems, string ownerLabel, string term, Dictionary<string, string> seen)
+    private static void RegisterTerm(List<string> problems, string scope, string ownerLabel, string term, Dictionary<string, string> seen)
     {
         if (seen.TryGetValue(term, out var owner))
         {
-            problems.Add($"'{term}' is already used by {owner}; word terms must be unique.");
+            problems.Add($"{scope}'{term}' is already used by {owner}; word terms must be unique.");
         }
         else
         {
@@ -246,7 +274,7 @@ internal static class ValidationRules
         }
     }
 
-    private static void ValidateTrigger(List<string> problems, int wordId, WordTypes expectedType, string typeName, Dictionary<int, Word> wordIds)
+    private static void ValidateTrigger(List<string> problems, string scope, int wordId, WordTypes expectedType, string typeName, Dictionary<int, Word> wordIds)
     {
         if (wordId == Constants.WORD_ID_UNSET)
         {
@@ -255,21 +283,21 @@ internal static class ValidationRules
 
         if (!wordIds.TryGetValue(wordId, out var word))
         {
-            problems.Add($"Trigger {typeName} id {wordId} does not exist.");
+            problems.Add($"{scope}trigger {typeName} id {wordId} does not exist.");
             return;
         }
 
         if (word.WordType != expectedType)
         {
-            problems.Add($"Trigger {typeName} '{word.Name}' is a {word.WordType}, not a {expectedType}.");
+            problems.Add($"{scope}trigger {typeName} '{word.Name}' is a {word.WordType}, not a {expectedType}.");
         }
     }
 
-    private static void RequireExisting(List<string> problems, string kind, int id, HashSet<int> existingIds)
+    private static void RequireExisting(List<string> problems, string scope, string kind, int id, HashSet<int> existingIds)
     {
         if (id != Constants.WORD_ID_UNSET && !existingIds.Contains(id))
         {
-            problems.Add($"A command refers to nonexistent {kind} id {id}.");
+            problems.Add($"{scope}a command refers to nonexistent {kind} id {id}.");
         }
     }
 }

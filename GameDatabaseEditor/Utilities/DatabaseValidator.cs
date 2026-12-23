@@ -43,7 +43,7 @@ public static class DatabaseValidator
 
         foreach (var room in database.Rooms)
         {
-            ValidationRules.ValidateRoom(problems, room, roomIds, itemIds, room.Id, $"Room {room.Id} ");
+            ValidationRules.ValidateRoom(problems, room, roomIds, itemIds, room.Id);
         }
 
         foreach (var item in database.Items)
@@ -83,7 +83,8 @@ public static class DatabaseValidator
     /// <summary>
     /// Checks name/alias uniqueness across every word. Names and aliases share one
     /// lookup space because the parser matches player input against both. Empty
-    /// names are skipped here; they are reported per word elsewhere.
+    /// names are skipped here; they are reported per word elsewhere. Messages are
+    /// prefixed with the offending word's id.
     /// </summary>
     private static void ValidateWordTerms(List<string> problems, GameDatabase database)
     {
@@ -96,23 +97,23 @@ public static class DatabaseValidator
                 continue;
             }
 
-            RegisterTerm(problems, $"Word {word.Id}", word.Name, seen);
+            RegisterTerm(problems, $"Word-{word.Id}: ", $"Word-{word.Id}", word.Name, seen);
 
             foreach (var alias in word.Aliases)
             {
                 if (!string.IsNullOrWhiteSpace(alias))
                 {
-                    RegisterTerm(problems, $"Word {word.Id}", alias.Trim(), seen);
+                    RegisterTerm(problems, $"Word-{word.Id}: ", $"Word-{word.Id}", alias.Trim(), seen);
                 }
             }
         }
     }
 
-    private static void RegisterTerm(List<string> problems, string ownerLabel, string term, Dictionary<string, string> seen)
+    private static void RegisterTerm(List<string> problems, string scope, string ownerLabel, string term, Dictionary<string, string> seen)
     {
         if (seen.TryGetValue(term, out var owner))
         {
-            problems.Add($"'{term}' is already used by {owner}; word terms must be unique.");
+            problems.Add($"{scope}'{term}' is already used by {owner}; word terms must be unique.");
         }
         else
         {

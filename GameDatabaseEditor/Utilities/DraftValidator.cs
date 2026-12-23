@@ -28,7 +28,7 @@ public static class DraftValidator
         // for existence.
         int selfId = roomIds.Contains(draft.Id) ? draft.Id : -1;
 
-        ValidationRules.ValidateRoom(problems, draft, roomIds, itemIds, selfId, "The room ");
+        ValidationRules.ValidateRoom(problems, draft, roomIds, itemIds, selfId);
         return problems;
     }
 
@@ -40,7 +40,7 @@ public static class DraftValidator
         var problems = new List<string>();
         var others = database.Words.Where(w => w.Id != draft.Id);
 
-        ValidationRules.ValidateWord(problems, others, draft, "this word");
+        ValidationRules.ValidateWord(problems, others, draft);
         return problems;
     }
 
