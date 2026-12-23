@@ -26,11 +26,20 @@ public partial class MainPage : ContentPage
 
     /// <summary>
     /// Enables or disables the Save button based on whether the current database
-    /// passes every edit check. Called whenever the database is replaced or edited.
+    /// passes every edit check, and updates the health indicator next to the
+    /// Check Database button. Called whenever the database is replaced or edited.
     /// </summary>
     private void UpdateSaveButtonState()
     {
-        btnSaveDatabase.IsEnabled = DatabaseValidator.Validate(_gameDatabase).Count == 0;
+        int problemCount = DatabaseValidator.Validate(_gameDatabase).Count;
+
+        btnSaveDatabase.IsEnabled = problemCount == 0;
+
+        borderCheckDatabase.Stroke = problemCount == 0 ? Colors.Green : Colors.Red;
+        lblDatabaseHealth.Text = problemCount == 0
+            ? "Database is ready to save."
+            : $"{problemCount} problem(s) — see Check Database.";
+        lblDatabaseHealth.TextColor = problemCount == 0 ? Colors.Green : Colors.Red;
     }
 
     private async void btnAddRoom_Clicked(object sender, EventArgs e)

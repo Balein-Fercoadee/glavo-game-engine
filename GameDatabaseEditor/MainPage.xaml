@@ -34,7 +34,10 @@
             <Button x:Name="btnNewDatabase" Text="New Database" Clicked="btnNewDatabase_Clicked" />
             <Button x:Name="btnOpenDatabase" Text="Open Database" Clicked="btnOpenDatabase_Clicked" />
             <Button x:Name="btnSaveDatabase" Text="Save Database" IsEnabled="False" Clicked="btnSaveDatabase_Clicked" />
-            <Button x:Name="btnCheckDatabase" Text="Check Database" Clicked="btnCheckDatabase_Clicked" />
+            <Border x:Name="borderCheckDatabase" StrokeThickness="3" Stroke="Red" Padding="2,0,2,0" VerticalOptions="Center">
+                <Button x:Name="btnCheckDatabase" Text="Check Database" Clicked="btnCheckDatabase_Clicked" />
+            </Border>
+            <Label x:Name="lblDatabaseHealth" VerticalOptions="Center" Margin="8,0,0,0" />
         </StackLayout>
         
         <!-- General Database Information -->
