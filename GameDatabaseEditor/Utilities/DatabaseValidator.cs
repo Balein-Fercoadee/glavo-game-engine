@@ -26,6 +26,16 @@ public static class DatabaseValidator
 
         ValidateDuplicates(database, problems);
 
+        if (database.Rooms.Count == 0)
+        {
+            problems.Add("The game needs at least one room.");
+        }
+
+        if (!database.Items.Any(i => i.IsTreasure))
+        {
+            problems.Add("The game needs at least one treasure item; scoring is treasure-based, so the player cannot win without one.");
+        }
+
         var roomIds = database.Rooms.Select(r => r.Id).ToHashSet();
         var itemIds = database.Items.Select(i => i.Id).ToHashSet();
         var messageIds = database.Messages.Select(m => m.Id).ToHashSet();
@@ -113,6 +123,16 @@ public static class DatabaseValidator
     private static void ValidateDatabaseFields(GameDatabase database, List<string> problems)
     {
         var roomIds = database.Rooms.Select(r => r.Id).ToHashSet();
+
+        if (string.IsNullOrWhiteSpace(database.Name))
+        {
+            problems.Add("The game needs a name.");
+        }
+
+        if (string.IsNullOrWhiteSpace(database.Description))
+        {
+            problems.Add("The game needs a description. It is shown before the first room.");
+        }
 
         if (database.StartingRoomId == Constants.ROOM_ID_UNSET)
         {

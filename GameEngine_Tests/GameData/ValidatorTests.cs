@@ -12,6 +12,7 @@ public class DatabaseValidatorTests
         var db = new GameDatabase
         {
             Name = "Test",
+            Description = "A test game.",
             StartingRoomId = 0,
             TreasureRoomId = 1
         };
@@ -29,9 +30,20 @@ public class DatabaseValidatorTests
     }
 
     [TestMethod]
+    public void DatabaseWithTreasureItemPassesTreasureRule()
+    {
+        var db = BuildDatabase();
+        db.Items[0].IsTreasure = true;
+
+        var problems = DatabaseValidator.Validate(db);
+        Assert.IsFalse(problems.Any(p => p.Contains("treasure item")), string.Join(" | ", problems));
+    }
+
+    [TestMethod]
     public void ConsistentDatabaseHasNoProblems()
     {
         var db = BuildDatabase();
+        db.Items[0].IsTreasure = true;
         db.Actions.Add(new GgeAction
         {
             Id = 0,
@@ -89,6 +101,7 @@ public class DatabaseValidatorTests
     public void UnsetExitsAreNotReported()
     {
         var db = BuildDatabase();
+        db.Items[0].IsTreasure = true;
         CollectionAssert.AreEqual(new string[0], DatabaseValidator.Validate(db));
     }
 
@@ -172,6 +185,35 @@ public class DatabaseValidatorTests
         var problems = DatabaseValidator.Validate(db);
         Assert.IsTrue(problems.Any(p => p.Contains("starting room")), string.Join(" | ", problems));
         Assert.IsTrue(problems.Any(p => p.Contains("treasure room")), string.Join(" | ", problems));
+        Assert.IsTrue(problems.Any(p => p.Contains("needs a name")), string.Join(" | ", problems));
+        Assert.IsTrue(problems.Any(p => p.Contains("needs a description")), string.Join(" | ", problems));
+        Assert.IsTrue(problems.Any(p => p.Contains("at least one room")), string.Join(" | ", problems));
+        Assert.IsTrue(problems.Any(p => p.Contains("treasure item")), string.Join(" | ", problems));
+    }
+
+    [TestMethod]
+    public void DatabaseWithoutRoomsIsReported()
+    {
+        var db = BuildDatabase();
+        db.Rooms.Clear();
+        db.StartingRoomId = -1;
+        db.TreasureRoomId = -1;
+
+        var problems = DatabaseValidator.Validate(db);
+        Assert.IsTrue(problems.Any(p => p.Contains("at least one room")), string.Join(" | ", problems));
+    }
+
+    [TestMethod]
+    public void DatabaseWithoutTreasureItemIsReported()
+    {
+        var db = BuildDatabase();
+        foreach (var item in db.Items)
+        {
+            item.IsTreasure = false;
+        }
+
+        var problems = DatabaseValidator.Validate(db);
+        Assert.IsTrue(problems.Any(p => p.Contains("treasure item")), string.Join(" | ", problems));
     }
 }
 
