@@ -1,3 +1,6 @@
 {
-    "dotnet.defaultSolution": "glavo-game-engine.sln"
+    "dotnet.defaultSolution": "glavo-game-engine.sln",
+    "files.associations": {
+        "*.gge": "json"
+    }
 }
